@@ -14,7 +14,7 @@ with (obj_teleporter)
 with (obj_pizzaball)
 {
 	visible = true;
-	if (place_meeting(x, y, obj_solid))
+	if (scr_meeting(x, y, obj_solid))
 	{
 		y--;
 	}

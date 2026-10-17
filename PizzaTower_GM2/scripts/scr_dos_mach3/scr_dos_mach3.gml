@@ -243,11 +243,11 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
                 if (character == "V")
                     sprite_index = spr_playerV_divekickstart
             }
-            if (grounded && sprite_index == spr_dos_unhingedrun && place_meeting((x + sign(hsp)), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + hsp), y, obj_mach3solid))))
+            if (grounded && sprite_index == spr_dos_unhingedrun && ((scr_meeting((x + sign(hsp)), y, obj_solid)) && !place_meeting((x + sign(hsp)), y, obj_invertedplatform)) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + hsp), y, obj_mach3solid))))
             {
                 var gap = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_solid, 0, 1)
                 var dx = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_destructibles, 0, 1)
-                if ((gap == -4 || dx != -4) && sprite_index == spr_dos_unhingedrun)
+                if ((gap == -4 || gap.object_index == obj_invertedplatform || dx != -4) && sprite_index == spr_dos_unhingedrun)
                 {
                     mask_index = spr_crouchmask
                     state = states.tumble
@@ -272,7 +272,7 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
                 fmod_event_one_shot_3d("event:/sfx/misc/superspring", x, y)
                 return;
             }
-            if (((!grounded) && (place_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock)))) || (grounded && (place_meeting((x + sign(hsp)), (y - 16), obj_solid) || scr_solid_slope((x + sign(hsp)), (y - 16))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))) && place_meeting(x, (y + 1), obj_slope)))
+            if (((!grounded) && ((scr_meeting((x + hsp), y, obj_solid)) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock)))) || (grounded && ((scr_meeting((x + sign(hsp)), (y - 16), obj_solid)) || scr_solid_slope((x + sign(hsp)), (y - 16))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))) && place_meeting(x, (y + 1), obj_slope)))
             {
                 _climb = 1
                 if (!ispeppino)
@@ -346,7 +346,7 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
                 else if global.pistol
                     scr_pistolshoot(states.mach3)
             }
-            if (scr_solid((x + sign(hsp)), y) && (!(place_meeting((x + sign(hsp)), y, obj_mach3solid))) && (!scr_slope()) && (scr_solid_slope((x + sign(hsp)), y) || place_meeting((x + sign(hsp)), y, obj_solid)) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_climbablewall))) && grounded)
+            if (scr_solid((x + sign(hsp)), y) && (!(place_meeting((x + sign(hsp)), y, obj_mach3solid))) && (!scr_slope()) && (scr_solid_slope((x + sign(hsp)), y) || (scr_meeting((x + sign(hsp)), y, obj_solid))) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_climbablewall))) && grounded)
             {
                 var _bump = 1
                 if (ispeppino || noisemachcancelbuffer <= 0)

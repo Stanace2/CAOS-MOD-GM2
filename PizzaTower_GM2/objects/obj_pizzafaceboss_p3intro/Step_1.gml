@@ -76,7 +76,7 @@ switch (introstate)
 			}
 		}
 		hsp = 7;
-		if (place_meeting(x + 64, y, obj_solid))
+		if (scr_meeting(x + 64, y, obj_solid))
 		{
 			hsp = 0;
 			sprite_index = spr_pizzahead_grabitem;

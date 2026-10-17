@@ -65,7 +65,7 @@ if (activated == true)
 						if (!shot)
 						{
 							image_index = 8;
-							if (!place_meeting(x, y, obj_solid) && !place_meeting(x, y, obj_slope) && _col == noone)
+							if (!scr_meeting(x, y, obj_solid) && !place_meeting(x, y, obj_slope) && _col == noone)
 							{
 								shot = true;
 								var n = irandom(array_length(content) - 1);

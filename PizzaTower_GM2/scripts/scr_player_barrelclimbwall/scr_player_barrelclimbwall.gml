@@ -8,7 +8,7 @@ function scr_player_barrelclimbwall()
 		if ((!key_attack && !place_meeting(x, y + 1, obj_current)) && !scr_solid(x, y - 16) && !scr_solid(x, y - 32))
 		{
 			mask_index = spr_player_mask;
-			if (!place_meeting(x, y, obj_solid))
+			if (!scr_meeting(x, y, obj_solid))
 			{
 				movespeed = 0;
 				state = states.barreljump;
@@ -21,7 +21,7 @@ function scr_player_barrelclimbwall()
 			state = states.barreljump;
 			sprite_index = spr_barrelfall;
 			mask_index = spr_player_mask;
-			while (place_meeting(x, y, obj_solid))
+			while (scr_meeting(x, y, obj_solid))
 			{
 				y++;
 			}
@@ -66,7 +66,7 @@ function scr_player_barrelclimbwall()
 	if ((!key_attack && !place_meeting(x, y + 1, obj_current)) && !scr_solid(x, y - 16) && !scr_solid(x, y - 32))
 	{
 		mask_index = spr_player_mask;
-		if (!place_meeting(x, y, obj_solid))
+		if (!scr_meeting(x, y, obj_solid))
 		{
 			movespeed = 0;
 			state = states.barreljump;

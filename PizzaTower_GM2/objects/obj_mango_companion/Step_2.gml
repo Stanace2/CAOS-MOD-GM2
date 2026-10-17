@@ -64,9 +64,9 @@ else
 }  
 // Grounded and flash manager
 var off = 0  
-if place_meeting(x, (y + 1), obj_solid)  
+if scr_meeting(x, (y + 1), obj_solid)  
     off = 1  
-if place_meeting(x, y, obj_solid)  
+if scr_meeting(x, y, obj_solid)  
     off = 0  
 if place_meeting(x, (y + 1), obj_slope)  
     off = 1  

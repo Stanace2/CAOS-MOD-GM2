@@ -8,9 +8,9 @@ if (state == states.tube)
 			state = states.freefall;
 			vsp = 10;
 			sprite_index = spr_rockethitwall;
-			if (place_meeting(x, y, obj_solid))
+			if (scr_meeting(x, y, obj_solid))
 			{
-				while (place_meeting(x, y, obj_solid))
+				while (scr_meeting(x, y, obj_solid))
 				{
 					y--;
 				}

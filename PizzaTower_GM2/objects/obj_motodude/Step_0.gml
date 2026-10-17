@@ -8,7 +8,7 @@ if (vsp > 0 && grounded)
 {
 	with (instance_place(x, y + 16, obj_slope))
 	{
-		if (other.y <= (y - 20) && other.image_xscale == sign(image_xscale) && !place_meeting(x + sign(image_xscale), y, obj_solid))
+		if (other.y <= (y - 20) && other.image_xscale == sign(image_xscale) && !scr_meeting(x + sign(image_xscale), y, obj_solid))
 		{
 			other.vsp = -11;
 			other.sprite_index = spr_pizzacar_jump;
@@ -28,7 +28,7 @@ if (stationned == false)
 		spewcrap = 100;
 	}
 }
-if ((place_meeting(x + sign(hsp), y, obj_solid) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x + sign(hsp), y, obj_destructibles) && !place_meeting(x + sign(hsp), y, obj_slope))
+if ((scr_meeting(x + sign(hsp), y, obj_solid) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x + sign(hsp), y, obj_destructibles) && !place_meeting(x + sign(hsp), y, obj_slope))
 {
 	image_xscale *= -1;
 }

@@ -27,7 +27,7 @@ function scr_player_cheesepepjump()
 	{
 		movespeed = Approach(movespeed, 0, 0.25);
 	}
-	if (place_meeting(x + sign(movespeed), y, obj_solid) && !place_meeting(x, y + 1, obj_slope) && !place_meeting(x + sign(movespeed), y, obj_ratblock))
+	if (scr_meeting(x + sign(movespeed), y, obj_solid) && !place_meeting(x, y + 1, obj_slope) && !place_meeting(x + sign(movespeed), y, obj_ratblock))
 	{
 		state = states.cheesepepstick;
 		fmod_event_one_shot_3d("event:/sfx/cheese/step", x, y);

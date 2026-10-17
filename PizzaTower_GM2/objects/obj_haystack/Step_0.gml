@@ -99,7 +99,7 @@ else if (sprite_index == spr_haystackburning)
 if (state == states.transitioncutscene)
 {
 	hsp = movespeed * dir;
-	if (place_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
+	if (scr_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_meeting(x + sign(hsp), y - 4, obj_solid)))
 	{
 		x_to = x;
 	}

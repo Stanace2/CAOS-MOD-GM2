@@ -22,7 +22,7 @@ function scr_player_grind()
 			sprite_index = spr_mach4;
 		}
 	}
-	if (place_meeting(x + xscale, y, obj_solid) && !place_meeting(x, y + 18, obj_grindrailslope) && !place_meeting(x, y + 1, obj_slope))
+	if (scr_meeting(x + xscale, y, obj_solid) && !place_meeting(x, y + 18, obj_grindrailslope) && !place_meeting(x, y + 1, obj_slope))
 	{
 		if (ispeppino && characterID != characters.noise)
 		{

@@ -1,5 +1,5 @@
 function scr_wm_dodoublejump() {
-	if (place_meeting(x, (y + 16), obj_solid) || place_meeting(x, (y + 16), obj_slope))  
+	if (scr_meeting(x, (y + 16), obj_solid) || place_meeting(x, (y + 16), obj_slope))  
         return;  
     if (key_jump && (!grounded) && (brick || instance_exists(obj_mango_companion)) && sprite_index != spr_wm_djump)  
     {  

@@ -36,7 +36,7 @@ function scr_player_knightpepattack()
 		sprite_index = spr_knightpepdownslope;
 		slope_buffer = 20;
 	}
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
 	{
 		movespeed = 0;
 	}

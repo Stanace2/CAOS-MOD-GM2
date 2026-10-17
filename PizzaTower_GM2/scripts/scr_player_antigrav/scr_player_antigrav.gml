@@ -61,7 +61,7 @@ function scr_player_antigrav()
 				vsp = random_range(-10, 10);
 			}
 		}
-		if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_ratblock) && !place_meeting(x + hsp, y, obj_destructibles))
+		if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_ratblock) && !place_meeting(x + hsp, y, obj_destructibles))
 		{
 			GamepadSetVibration(0, 0.6, 0.6, 0.2);
 			fmod_event_one_shot_3d("event:/sfx/antigrav/bump", x, y);
@@ -122,7 +122,7 @@ function scr_player_antigrav()
 			vsp = random_range(-10, 10);
 		}
 	}
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_ratblock) && !place_meeting(x + hsp, y, obj_destructibles))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_ratblock) && !place_meeting(x + hsp, y, obj_destructibles))
 	{
 		GamepadSetVibration(0, 0.6, 0.6, 0.2);
 		fmod_event_one_shot_3d("event:/sfx/antigrav/bump", x, y);

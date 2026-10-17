@@ -14,7 +14,7 @@ if (fall == true)
 {
 	y += 9;
 }
-if (place_meeting(x, y + 1, obj_solid) && fall == true)
+if (scr_meeting(x, y + 1, obj_solid) && fall == true)
 {
 	fmod_event_one_shot_3d("event:/sfx/pepperman/statuedestroy", x, y);
 	destroy = true;

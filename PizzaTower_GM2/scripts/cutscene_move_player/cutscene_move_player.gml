@@ -38,7 +38,7 @@ function cutscene_move_player(_player, _x_to, _max_hsp, _threshold)
 			hsp = 0;
 			finish = true;
 		}
-		if (place_meeting(x + hsp, y, obj_solid))
+		if (scr_meeting(x + hsp, y, obj_solid))
 		{
 			finish = true;
 		}

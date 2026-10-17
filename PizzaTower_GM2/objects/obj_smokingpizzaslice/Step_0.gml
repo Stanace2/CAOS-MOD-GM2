@@ -49,7 +49,7 @@ switch (state)
 					image_index = 0;
 					sprite_index = spr_pizzaslug_walk;
 				}
-				if (place_meeting(x, y, obj_solid))
+				if (scr_meeting(x, y, obj_solid))
 				{
 					y--;
 				}

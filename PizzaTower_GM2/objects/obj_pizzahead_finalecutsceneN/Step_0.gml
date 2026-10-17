@@ -93,7 +93,7 @@ switch (state)
 			{
 				vsp += grav;
 			}
-			if (vsp > 0 && y > 400 && place_meeting(x, y + 1, obj_solid))
+			if (vsp > 0 && y > 400 && scr_meeting(x, y + 1, obj_solid))
 			{
 				with (other)
 				{

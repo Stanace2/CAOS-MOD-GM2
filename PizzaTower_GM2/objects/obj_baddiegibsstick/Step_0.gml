@@ -1,6 +1,6 @@
 if (!collisioned)
 {
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x, y, obj_solid))
+	if (scr_meeting(x + hsp, y, obj_solid) && !scr_meeting(x, y, obj_solid))
 	{
 		hsp *= -1;
 	}

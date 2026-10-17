@@ -137,7 +137,7 @@ if (state == states.ram && alarm[4] < 0)
 mask_index = spr_pizzahead_idle;
 if (state == states.stun && thrown)
 {
-	while (place_meeting(x, y, obj_solid))
+	while (scr_meeting(x, y, obj_solid))
 	{
 		y--;
 	}

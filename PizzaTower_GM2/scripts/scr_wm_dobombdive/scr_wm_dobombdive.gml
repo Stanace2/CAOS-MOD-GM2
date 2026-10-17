@@ -17,7 +17,7 @@ function scr_wm_dobombdive(force = false) //gml_Script_scr_wm_dobombdive
             state = states.ratmountbounce 
             scr_wmp_ballmode()  
         }  
-        while place_meeting(x, y, obj_solid)  
+        while scr_meeting(x, y, obj_solid)  
             y++  
         if instance_exists(obj_mango_companion)  
         {  

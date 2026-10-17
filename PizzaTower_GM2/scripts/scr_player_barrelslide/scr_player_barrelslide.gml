@@ -56,7 +56,7 @@ function scr_player_barrelslide()
 	if ((!key_attack && !place_meeting(x, y + 1, obj_current)) && !scr_solid(x, y - 16) && !scr_solid(x, y - 32))
 	{
 		mask_index = spr_player_mask;
-		if (!place_meeting(x, y, obj_solid))
+		if (!scr_meeting(x, y, obj_solid))
 		{
 			if (grounded)
 			{
@@ -73,7 +73,7 @@ function scr_player_barrelslide()
 	{
 		instance_destroy();
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		if (scr_slope())
 		{

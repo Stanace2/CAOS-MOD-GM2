@@ -22,7 +22,7 @@ function scr_wmp_katana()
         owbc = true
     var cockblock = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_destructibles, 0, 1)  
     var cockblock2 = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_slope, 0, 1)  
-    var checkclash = ((wall != obj_grindrailslope && wall != noone && (cockblock == -4 || cockblock == 4) && (cockblock2 == -4 || cockblock2 == 4)) || owbc)  
+    var checkclash = ((wall != obj_grindrailslope && wall != noone && wall.object_index != obj_invertedplatform && (cockblock == -4 || cockblock == 4) && (cockblock2 == -4 || cockblock2 == 4)) || owbc)  
     if (checkclash && floor(image_index) < 2 && sprite_index != spr_wethamclash && grounded && (!(place_meeting(x, (y + 1), obj_slope))))  
     {  
         if (xscale == 1)  
@@ -132,9 +132,9 @@ function scr_wmp_katana()
         return;  
     }  
     scr_wm_dokatana()  
-    if (place_meeting((x + hsp), y, obj_solid) && place_meeting((x + hsp), y, obj_slope))  
+    if (scr_meeting((x + hsp), y, obj_solid) && place_meeting((x + hsp), y, obj_slope))  
         ledge_bump(40)  
-    if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
+    if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
     {  
         slashstored = 0  
         with (instance_create(x, (y - 35 + vsp), obj_wethamtornado))  

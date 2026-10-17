@@ -70,7 +70,7 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
     }
     if (grounded && poundbuffer < 13)
         poundbuffer = 0
-    if ((!grounded) && (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (place_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
+    if ((!grounded) && (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
     {
         var _climb = 1
         if (!ispeppino)
@@ -155,7 +155,7 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
             else if global.pistol
                 scr_pistolshoot(states.mach3)
         }
-        if ((!grounded) && (place_meeting((x + xscale), y, obj_solid) || place_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
+        if ((!grounded) && ((scr_meeting((x + xscale), y, obj_solid)) || scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
         {
             _climb = 1
             if (!ispeppino)
@@ -220,7 +220,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                 }
             }
         }
-        if ((!grounded) && (!key_down) && (key_slap2 || key_shoot2) && (place_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + xscale), y, obj_destructibles))) && (!(place_meeting((x + xscale), y, obj_metalblock))))
+        if ((!grounded) && (!key_down) && (key_slap2 || key_shoot2) && ((scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + xscale), y, obj_destructibles))) && (!(place_meeting((x + xscale), y, obj_metalblock))))
         {
             input_buffer_slap = 0
             if (movespeed < 12 && snapjumps < 2)
@@ -238,7 +238,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
         {
             if (!key_down)
             {
-                if ((!grounded) && (place_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
+                if ((!grounded) && (scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
                 {
                     _climb = 1
                     if (!ispeppino)
@@ -466,7 +466,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
             else
             {
                 var machExit = 0
-                var fw = (place_meeting((x + xscale), y, obj_solid) || place_meeting((x + hsp), y, obj_solid))
+                var fw = (scr_meeting((x + xscale), y, obj_solid) || scr_meeting((x + hsp), y, obj_solid))
                 var gap = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_solid, 0, 1)
                 var metal = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_metalblock, 0, 1)
                 if ((fw && (movespeed >= 9 || snapjumps > 0) && metal != -4) || place_meeting(x, (y + 1), obj_water))

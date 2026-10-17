@@ -6,7 +6,7 @@ function scr_wmp_Sjump() //gml_Script_scr_wmp_Sjump
         vsp = tornadospeed  
         if (tornadospeed > -30)  
             tornadospeed -= 0.25  
-        if place_meeting(x, (y - 1), obj_solid)  
+        if scr_meeting(x, (y - 1), obj_solid)  
             hsp = Approach(hsp, (3 * move), 0.25)  
         else  
             hsp = Approach(hsp, (8 * move), 2)  
@@ -18,7 +18,7 @@ function scr_wmp_Sjump() //gml_Script_scr_wmp_Sjump
     }  
     if (sprite_index != spr_m_call)  
     {  
-        if place_meeting(x, (y - 25), obj_solid)  
+        if scr_meeting(x, (y - 25), obj_solid)  
         {  
             sprite_index = spr_m_lastbreath_ceiling  
             vsp = -16  

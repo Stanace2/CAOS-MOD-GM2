@@ -38,7 +38,7 @@ function scr_player_chainsawbump()
 	{
 		movespeed += 0.1;
 	}
-	if (place_meeting(x + xscale, y, obj_solid) && !place_meeting(x + xscale, y, obj_destructibles))
+	if (scr_meeting(x + xscale, y, obj_solid) && !place_meeting(x + xscale, y, obj_destructibles))
 	{
 		if (sprite_index != spr_player_chainsawhitwall)
 		{

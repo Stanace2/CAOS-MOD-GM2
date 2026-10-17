@@ -14,7 +14,7 @@ switch (state)
 					playerid = other.id;
 					playerxoffset = other.x - x;
 					state = states.walk;
-					if (place_meeting(x + (dir * 32), y, obj_solid))
+					if (scr_meeting(x + (dir * 32), y, obj_solid))
 					{
 						dir *= -1;
 					}
@@ -27,7 +27,7 @@ switch (state)
 		playerid.x = x + playerxoffset;
 		playerid.hsp = 0;
 		playerid.vsp = 0;
-		if (place_meeting(x + dir, y, obj_solid))
+		if (scr_meeting(x + dir, y, obj_solid))
 		{
 			with (playerid)
 			{

@@ -57,7 +57,7 @@ switch (state)
 		{
 			instance_destroy();
 		}
-		if (place_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x, y, obj_destructibles))
+		if (scr_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x, y, obj_destructibles))
 		{
 			fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y);
 			state = states.stun;
@@ -88,7 +88,7 @@ switch (state)
 			railspeed = 0;
 			sprite_index = walkspr;
 		}
-		if (place_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x, y, obj_destructibles))
+		if (scr_meeting(x + sign(hsp), y, obj_solid) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_solid_slope(x + sign(hsp), y)) && !place_meeting(x, y, obj_destructibles))
 		{
 			fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y);
 			state = states.stun;

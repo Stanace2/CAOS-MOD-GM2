@@ -501,7 +501,7 @@ function scr_pepperman_rolling()
 		image_speed = 0.35;
 		sprite_index = spr_pepperman_rolling;
 		hsp = image_xscale * 10;
-		if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
+		if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
 		{
 			instance_create(x + (image_xscale * 20), y, obj_bangeffect);
 			image_xscale *= -1;
@@ -600,7 +600,7 @@ function scr_pepperman_shoulderbash()
 			}
 			woosh = true;
 		}
-		if (place_meeting(x + image_xscale, y, obj_solid) && !place_meeting(x + image_xscale, y, obj_slope) && !place_meeting(x + image_xscale, y, obj_destructibles))
+		if (scr_meeting(x + image_xscale, y, obj_solid) && !place_meeting(x + image_xscale, y, obj_slope) && !place_meeting(x + image_xscale, y, obj_destructibles))
 		{
 			fmod_event_one_shot_3d("event:/sfx/pep/groundpound", x, y);
 			fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y);
@@ -794,7 +794,7 @@ function scr_pepperman_mini()
 			}
 			else if (minibuffer > 0)
 			{
-				if (place_meeting(x + (image_xscale * 18), y, obj_solid) && distance_to_object(targetplayer) < 100)
+				if (scr_meeting(x + (image_xscale * 18), y, obj_solid) && distance_to_object(targetplayer) < 100)
 				{
 					ministate = states.jump;
 					vsp = -15;

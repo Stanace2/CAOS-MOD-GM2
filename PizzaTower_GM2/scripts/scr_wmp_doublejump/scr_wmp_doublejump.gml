@@ -1,6 +1,6 @@
 function scr_wmp_doublejump() //gml_Script_scr_wmp_doublejump  
 {  
-    if place_meeting((x + move), y, obj_solid)  
+    if scr_meeting((x + move), y, obj_solid)  
     {  
         if (xscale != move)  
             xscale = move  

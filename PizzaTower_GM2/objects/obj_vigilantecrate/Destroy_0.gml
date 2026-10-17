@@ -9,9 +9,9 @@ if (cow)
 	{
 		vsp = -16;
 		bounce = 4;
-		if (place_meeting(x, y, obj_solid))
+		if (scr_meeting(x, y, obj_solid))
 		{
-			while (place_meeting(x, y, obj_solid))
+			while (scr_meeting(x, y, obj_solid))
 			{
 				if (x < (room_width / 2))
 				{

@@ -187,7 +187,7 @@ function scr_puppet_appear(_obj)
 	state = states.monsterchase;
 	substate = states.fall;
 	playerid = _obj;
-	while (place_meeting(x, y, obj_solid))
+	while (scr_meeting(x, y, obj_solid))
 	{
 		x += ((_obj.x > x) ? 1 : -1);
 		i++;
@@ -200,7 +200,7 @@ function scr_puppet_appear(_obj)
 	var _col = collision_line(x, y, x, y - room_height, obj_solid, true, false);
 	if (_col != noone)
 	{
-		while (!place_meeting(x, y - 1, obj_solid))
+		while (!scr_meeting(x, y - 1, obj_solid))
 		{
 			y--;
 		}
@@ -217,7 +217,7 @@ function scr_monsterinvestigate(_spd, _walkingspr, _idlespr)
 		case 1:
 			sprite_index = _walkingspr;
 			hsp = image_xscale * _spd;
-			if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
+			if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || scr_meeting(x + sign(hsp), y - 4, obj_solid)))
 			{
 				investigatestate++;
 				image_xscale *= -1;

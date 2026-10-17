@@ -5,7 +5,7 @@ function scr_player_ratmounthurt()
 	jumpAnim = false;
 	hurted = true;
 	gusdashpadbuffer = 0;
-	if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x, y + sign(hsp), obj_slope))
+	if (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x, y + sign(hsp), obj_slope))
 	{
 		movespeed = 0;
 	}

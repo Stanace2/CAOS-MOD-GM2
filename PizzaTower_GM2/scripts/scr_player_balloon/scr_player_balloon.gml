@@ -17,7 +17,7 @@ function scr_player_balloon()
 		{
 			movespeed = Approach(movespeed, 0, 0.35);
 		}
-		if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
+		if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
 		{
 			movespeed = 0;
 		}
@@ -107,7 +107,7 @@ function scr_player_balloon()
 	{
 		movespeed = Approach(movespeed, 0, 0.35);
 	}
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
 	{
 		movespeed = 0;
 	}

@@ -88,12 +88,12 @@ function scr_pizzaface_arenaintro()
 			case 1:
 				with (obj_player1)
 				{
-					if (place_meeting(x, y, obj_solid))
+					if (scr_meeting(x, y, obj_solid))
 					{
 						vsp = 0;
 						hsp = 0;
 						y += other.playervsp;
-						if (!place_meeting(x, y, obj_solid))
+						if (!scr_meeting(x, y, obj_solid))
 						{
 							vsp = other.playervsp;
 						}
@@ -277,7 +277,7 @@ function scr_pizzaface_normal()
 		elitehit = 0;
 		exit;
 	}
-	while (place_meeting(x, y, obj_solid))
+	while (scr_meeting(x, y, obj_solid))
 	{
 		x += ((x > (room_width / 2)) ? -1 : 1);
 	}
@@ -300,7 +300,7 @@ function scr_pizzaface_normal()
 				alarm[8] = 5;
 			}
 		}
-		if (place_meeting(x + floatdir, y, obj_solid))
+		if (scr_meeting(x + floatdir, y, obj_solid))
 		{
 			floatdir *= -1;
 		}
@@ -402,7 +402,7 @@ function scr_pizzaface_normal()
 		{
 			hsp = Approach(hsp, 0, 0.25);
 		}
-		if (place_meeting(x + hsp, y, obj_solid))
+		if (scr_meeting(x + hsp, y, obj_solid))
 		{
 			hsp *= -1;
 			image_xscale *= -1;
@@ -442,7 +442,7 @@ function scr_pizzaface_ram()
 			{
 				vsp = 12;
 			}
-			if ((vsp > 0 && grounded) || place_meeting(x + sign(hsp), y, obj_solid))
+			if ((vsp > 0 && grounded) || scr_meeting(x + sign(hsp), y, obj_solid))
 			{
 				fmod_event_one_shot_3d("event:/sfx/pep/groundpound", x, y);
 				substate = states.land;

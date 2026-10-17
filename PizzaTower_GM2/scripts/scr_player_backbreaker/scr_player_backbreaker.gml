@@ -20,7 +20,7 @@ function scr_player_backbreaker()
 		instance_destroy(parry_inst);
 	}
 	landAnim = false;
-	if (sprite_index == spr_player_machfreefall && place_meeting(x, y + 1, obj_solid))
+	if (sprite_index == spr_player_machfreefall && scr_meeting(x, y + 1, obj_solid))
 	{
 		state = states.machslide;
 		sprite_index = spr_player_crouchslide;

@@ -37,7 +37,7 @@ function scr_enemy_charge()
 		hsp = image_xscale * movespeed;
 		if (grounded && vsp > 0)
 		{
-			if (place_meeting(x + image_xscale, y, obj_solid))
+			if (scr_meeting(x + image_xscale, y, obj_solid))
 			{
 				image_xscale *= -1;
 			}
@@ -85,7 +85,7 @@ function scr_enemy_charge()
 	if (object_index == obj_ancho)
 	{
 		hsp = image_xscale * movespeed;
-		if (place_meeting(x + hsp, y, obj_solid))
+		if (scr_meeting(x + hsp, y, obj_solid))
 		{
 			state = states.stun;
 			stunned = 100;

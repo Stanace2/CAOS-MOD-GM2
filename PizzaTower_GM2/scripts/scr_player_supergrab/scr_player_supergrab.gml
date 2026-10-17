@@ -163,7 +163,7 @@ function scr_player_supergrab()
 							{
 								x = other.x + other.supergrabx;
 								y = other.y + other.supergraby;
-								if (place_meeting(x, y, obj_solid))
+								if (scr_meeting(x, y, obj_solid))
 								{
 									x = other.x;
 									y = other.y;
@@ -419,7 +419,7 @@ function scr_player_supergrab()
 							var old_x = x;
 							var old_y = y;
 							var i = 0;
-							while (place_meeting(x, y, obj_solid))
+							while (scr_meeting(x, y, obj_solid))
 							{
 								x += ((x > (room_width / 2)) ? -1 : 1);
 								if (i++ > 100)
@@ -429,7 +429,7 @@ function scr_player_supergrab()
 								}
 							}
 							i = 0;
-							while (place_meeting(x, y, obj_solid))
+							while (scr_meeting(x, y, obj_solid))
 							{
 								y--;
 								if (i++ > 100)

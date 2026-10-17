@@ -16,7 +16,7 @@ function scr_player_pogo()
 			movespeed += 0.5;
 		}
 	}
-	if (move != xscale || move == 0 || place_meeting(x + xscale, y, obj_solid))
+	if (move != xscale || move == 0 || scr_meeting(x + xscale, y, obj_solid))
 	{
 		movespeed = 0;
 		pogospeed = 6;

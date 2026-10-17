@@ -23,7 +23,7 @@ function scr_player_cheesepepstick()
 			fmod_event_one_shot_3d("event:/sfx/cheese/ground", x, y);
 		}
 	}
-	if (!grounded && !place_meeting(x + 1, y, obj_solid) && !place_meeting(x - 1, y, obj_solid))
+	if (!grounded && !scr_meeting(x + 1, y, obj_solid) && !scr_meeting(x - 1, y, obj_solid))
 	{
 		state = states.cheesepepjump;
 		jumpAnim = false;
@@ -95,11 +95,11 @@ function scr_player_cheesepepstickside()
 	{
 		movespeed = 0;
 	}
-	if (place_meeting(x - 1, y, obj_solid))
+	if (scr_meeting(x - 1, y, obj_solid))
 	{
 		xscale = 1;
 	}
-	else if (place_meeting(x + 1, y, obj_solid))
+	else if (scr_meeting(x + 1, y, obj_solid))
 	{
 		xscale = -1;
 	}
@@ -117,7 +117,7 @@ function scr_player_cheesepepstickside()
 		hsp = move * movespeed;
 		cheesepep_buffer = 0;
 	}
-	if (!place_meeting(x + 1, y, obj_solid) && !place_meeting(x - 1, y, obj_solid))
+	if (!scr_meeting(x + 1, y, obj_solid) && !scr_meeting(x - 1, y, obj_solid))
 	{
 		grav = 0.5;
 		state = states.cheesepep;
@@ -157,7 +157,7 @@ function scr_player_cheesepepstickside()
 	var stickside = (xscale > 0) ? bbox_left : bbox_right;
 	var bbox_y = (rvsp > 0) ? bbox_bottom : bbox_top;
 	var colside = collision_line(x, bbox_y + (sign(rvsp) * 2), stickside - (8 * xscale), bbox_y + (sign(rvsp) * 2), obj_solid, false, true);
-	if (rvsp != 0 && colside == noone && scr_solid(x - xscale, y) && !place_meeting(x, y + 1, obj_platform))
+	if (rvsp != 0 && (colside == noone || colside.object_index == obj_invertedplatform) && scr_solid(x - xscale, y) && !place_meeting(x, y + 1, obj_platform))
 	{
 		if (cheesepep_buffer <= 0)
 		{
@@ -232,19 +232,19 @@ function scr_player_cheesepepstickup()
 	{
 		movespeed = 0;
 	}
-	if (move == sign(hsp) && place_meeting(x + sign(hsp), y, obj_solid))
+	if (move == sign(hsp) && scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		sprite_index = spr_cheesepepstickside;
 		cheesepep_buffer = cheesepep_max;
 		state = states.cheesepepstickside;
 		vsp = move * movespeed;
 	}
-	if (input_buffer_jump > 0 && !(place_meeting(x, y + 1, obj_solid) && place_meeting(x, y - 1, obj_solid)))
+	if (input_buffer_jump > 0 && !(scr_meeting(x, y + 1, obj_solid) && scr_meeting(x, y - 1, obj_solid)))
 	{
 		mask_index = spr_player_mask;
-		if (place_meeting(x, y, obj_solid))
+		if (scr_meeting(x, y, obj_solid))
 		{
-			while (place_meeting(x, y, obj_solid))
+			while (scr_meeting(x, y, obj_solid))
 			{
 				y++;
 			}
@@ -255,15 +255,15 @@ function scr_player_cheesepepstickup()
 		vsp = 2;
 		hsp = move * movespeed;
 	}
-	if (!place_meeting(x, y - 1, obj_solid) && !place_meeting(x, y + 1, obj_solid))
+	if (!scr_meeting(x, y - 1, obj_solid) && !scr_meeting(x, y + 1, obj_solid))
 	{
 		state = states.cheesepep;
 		cheesepep_buffer = 0;
 		hsp = move * movespeed;
 	}
-	if (!place_meeting(x, y + (4 * stickdir), obj_solid))
+	if (!scr_meeting(x, y + (4 * stickdir), obj_solid))
 	{
-		if (!place_meeting(x, y - (4 * stickdir), obj_solid))
+		if (!scr_meeting(x, y - (4 * stickdir), obj_solid))
 		{
 			state = states.cheesepep;
 			cheesepep_buffer = 2;

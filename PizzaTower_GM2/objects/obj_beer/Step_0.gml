@@ -2,7 +2,7 @@ if (cooldown > 0)
 {
 	cooldown--;
 }
-if (place_meeting(x + hsp, y, obj_solid))
+if (scr_meeting(x + hsp, y, obj_solid))
 {
 	hsp *= -1;
 }

@@ -33,7 +33,7 @@ if (vsp < 20)
 {
 	vsp += 0.5;
 }
-if (place_meeting(x + (xscale * 4), y, obj_solid))
+if (scr_meeting(x + (xscale * 4), y, obj_solid))
 {
 	xscale *= -1;
 }

@@ -172,7 +172,7 @@ function scr_player_punch()
 						image_speed = abs(movespeed) / 15;
 					}
 				}
-				if (sprite_index != spr_kungfuwall && place_meeting(x + xscale, y, obj_solid) && !place_meeting(x + xscale, y, obj_destructibles) && !place_meeting(x + xscale, y, obj_slope))
+				if (sprite_index != spr_kungfuwall && scr_meeting(x + xscale, y, obj_solid) && !place_meeting(x + xscale, y, obj_destructibles) && !place_meeting(x + xscale, y, obj_slope))
 				{
 					vsp = -4;
 					sprite_index = spr_kungfuwall;

@@ -9,7 +9,7 @@ if (move)
 	if (!grabbed && !ratgrabbed && !thrown)
 	{
 		hsp = dir * spd;
-		if (place_meeting(x, y + 1, obj_solid) && vsp > 0)
+		if (scr_meeting(x, y + 1, obj_solid) && vsp > 0)
 		{
 			if (bounce > 0)
 			{
@@ -44,7 +44,7 @@ if (move)
 				alarm[0] = 150;
 			}
 		}
-		if (place_meeting(x + sign(hsp), y, obj_solid))
+		if (scr_meeting(x + sign(hsp), y, obj_solid))
 		{
 			fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y);
 			dir *= -1;

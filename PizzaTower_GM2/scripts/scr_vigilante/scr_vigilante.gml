@@ -375,7 +375,7 @@ function scr_vigilante_walk()
 			hsp = Approach(hsp, 0, 1);
 		}
 	}
-	if (flickertime > 0 && place_meeting(x + hsp, y, obj_solid))
+	if (flickertime > 0 && scr_meeting(x + hsp, y, obj_solid))
 	{
 		hsp = floor(hsp / 2.2);
 		hsp *= -1;
@@ -1240,7 +1240,7 @@ function scr_vigilante_flamethrower()
 				y = other.y;
 				image_xscale = other.image_xscale;
 			}
-			if (place_meeting(x + image_xscale, y, obj_solid))
+			if (scr_meeting(x + image_xscale, y, obj_solid))
 			{
 				sprite_index = spr_vigilante_flamethrowerturn;
 				image_index = 0;
@@ -1319,7 +1319,7 @@ function scr_vigilante_machinegun()
 		{
 			sprite_index = spr_vigilante_uzi;
 		}
-		if (place_meeting(x + hsp, y, obj_solid))
+		if (scr_meeting(x + hsp, y, obj_solid))
 		{
 			image_xscale *= -1;
 			if (sprite_index != spr_vigilante_uzi)

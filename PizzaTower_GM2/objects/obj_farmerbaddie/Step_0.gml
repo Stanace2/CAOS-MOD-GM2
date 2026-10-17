@@ -139,7 +139,7 @@ else if (state == states.charge)
 		state = states.walk;
 		sprite_index = walkspr;
 	}
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope))
 	{
 		image_xscale *= -1;
 	}

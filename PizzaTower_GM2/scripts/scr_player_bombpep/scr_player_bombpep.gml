@@ -271,7 +271,7 @@ function scr_player_bombpepside()
 	{
 		instance_destroy();
 	}
-	if (scr_solid(x + xscale, y) && (scr_solid_slope(x + sign(hsp), y) || place_meeting(x + sign(hsp), y, obj_solid)) && !place_meeting(x + sign(hsp), y, obj_metalblock) && !place_meeting(x + sign(hsp), y, obj_destructibles))
+	if (scr_solid(x + xscale, y) && (scr_solid_slope(x + sign(hsp), y) || scr_meeting(x + sign(hsp), y, obj_solid)) && !place_meeting(x + sign(hsp), y, obj_metalblock) && !place_meeting(x + sign(hsp), y, obj_destructibles))
 	{
 		sprite_index = spr_hitwall;
 		fmod_event_one_shot_3d("event:/sfx/pep/groundpound", x, y);

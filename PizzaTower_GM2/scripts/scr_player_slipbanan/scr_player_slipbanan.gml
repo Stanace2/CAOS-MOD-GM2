@@ -48,7 +48,7 @@ function scr_player_slipbanan()
 			state = states.normal;
 		}
 	}
-	if (scr_solid(x + xscale, y) && !scr_slope() && (scr_solid_slope(x + sign(hsp), y) || place_meeting(x + sign(hsp), y, obj_solid)) && !place_meeting(x + sign(hsp), y, obj_destructibles))
+	if (scr_solid(x + xscale, y) && !scr_slope() && (scr_solid_slope(x + sign(hsp), y) || scr_meeting(x + sign(hsp), y, obj_solid)) && !place_meeting(x + sign(hsp), y, obj_destructibles))
 	{
 		fmod_event_one_shot_3d("event:/sfx/pep/slipbump", x, y);
 		if (sprite_index == spr_slipbanan1)

@@ -9,11 +9,11 @@ objectlist = [obj_dashpad, obj_movingspike, obj_fakesuperspring, obj_pinballlaun
 use_left = true;
 use_right = true;
 draw = true;
-if (place_meeting(x + 1, y, obj_solid))
+if (scr_meeting(x + 1, y, obj_solid))
 {
 	use_right = false;
 }
-if (place_meeting(x - 1, y, obj_solid))
+if (scr_meeting(x - 1, y, obj_solid))
 {
 	use_left = false;
 }

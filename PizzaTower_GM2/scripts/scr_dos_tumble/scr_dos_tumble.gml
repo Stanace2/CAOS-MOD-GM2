@@ -58,9 +58,9 @@ function scr_dos_tumble() //gml_Script_scr_dos_tumble
         else
         {
             var frick = collision_line(x, (y + 50), x, (y + 75), obj_solid, 0, 1)
-            if (frick == 4 || frick == -4)
+            if (frick == -4 || frick.object_index == obj_invertedplatform)
             {
-                if (!(place_meeting(x, (y + 10), obj_solid)))
+                if (!(scr_meeting(x, (y + 10), obj_solid)))
                     y += 10
             }
             vsp = 7
@@ -172,7 +172,7 @@ function scr_dos_tumble() //gml_Script_scr_dos_tumble
         sprite_index = spr_tumble
         movespeed = 14
     }
-    if (grounded && gap != -4 && ispeppino && sprite_index != spr_tumble && (place_meeting((x + sign(hsp)), (y - 20), obj_solid) || place_meeting((x + xscale), (y - 20), obj_solid) || scr_solid_slope((x + sign(hsp)), (y - 16))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))) && place_meeting(x, (y + 1), obj_slope))
+    if (grounded && gap != -4 && ispeppino && sprite_index != spr_tumble && (scr_meeting((x + sign(hsp)), (y - 20), obj_solid) || scr_meeting((x + xscale), (y - 20), obj_solid) || scr_solid_slope((x + sign(hsp)), (y - 16))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))) && place_meeting(x, (y + 1), obj_slope))
     {
         fmod_event_one_shot_3d("event:/sfx/pep/splat", x, y)
         move *= -1
@@ -181,7 +181,7 @@ function scr_dos_tumble() //gml_Script_scr_dos_tumble
         sprite_index = spr_backslideland
         image_index = 0
     }
-    if ((state != states.freefall && grounded && sprite_index != spr_tumble && sprite_index != spr_dive && (place_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + hsp), y, obj_rollblock))) && ((!(place_meeting((x + hsp), y, obj_rattumble))) || sprite_index != spr_tumble) && (!(place_meeting((x + hsp), y, obj_destructibles)))) || place_meeting(x, y, obj_timedgate))
+    if ((state != states.freefall && grounded && sprite_index != spr_tumble && sprite_index != spr_dive && (scr_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + hsp), y, obj_rollblock))) && ((!(place_meeting((x + hsp), y, obj_rattumble))) || sprite_index != spr_tumble) && (!(place_meeting((x + hsp), y, obj_destructibles)))) || place_meeting(x, y, obj_timedgate))
     {
         hsp = 0
         movespeed = 0
@@ -197,7 +197,7 @@ function scr_dos_tumble() //gml_Script_scr_dos_tumble
         }
         return;
     }
-    if (((state != states.freefall && sprite_index != spr_dive && (place_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + hsp), y, obj_rollblock))) && ((!(place_meeting((x + hsp), y, obj_rattumble))) || sprite_index != spr_tumble) && (!(place_meeting((x + hsp), y, obj_destructibles)))) || place_meeting(x, y, obj_timedgate)) && (sprite_index == spr_tumble || sprite_index == spr_tumblestart))
+    if (((state != states.freefall && sprite_index != spr_dive && (scr_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + hsp), y, obj_rollblock))) && ((!(place_meeting((x + hsp), y, obj_rattumble))) || sprite_index != spr_tumble) && (!(place_meeting((x + hsp), y, obj_destructibles)))) || place_meeting(x, y, obj_timedgate)) && (sprite_index == spr_tumble || sprite_index == spr_tumblestart))
     {
         hsp = 0
         movespeed = 0
@@ -211,7 +211,7 @@ function scr_dos_tumble() //gml_Script_scr_dos_tumble
         jumpstop = 1
         return;
     }
-    if (ispeppino && (!grounded) && sprite_index != spr_tumble && /*dos*/ !global.manners && gap != -4 && (place_meeting((x + xscale), y, obj_solid) || place_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
+    if (ispeppino && (!grounded) && sprite_index != spr_tumble && /*dos*/ !global.manners && gap != -4 && (scr_meeting((x + xscale), y, obj_solid) || scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
     {
         var _climb = 1
         if (!ispeppino)

@@ -33,7 +33,7 @@ switch (state)
 		image_speed = 0.35;
 		sprite_index = walkspr;
 		hsp = image_xscale * 4;
-		if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
+		if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || scr_meeting(x + sign(hsp), y - 4, obj_solid)))
 		{
 			image_xscale *= -1;
 		}
@@ -157,7 +157,7 @@ switch (state)
 	case states.monsterrun:
 		targetplayer = instance_nearest(x, y, obj_player);
 		hsp = image_xscale * 6;
-		if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
+		if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || scr_meeting(x + sign(hsp), y - 4, obj_solid)))
 		{
 			state = states.monsterwalk;
 		}

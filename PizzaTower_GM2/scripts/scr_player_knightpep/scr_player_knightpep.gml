@@ -202,7 +202,7 @@ function scr_player_knightpep()
 			}
 		}
 	}
-	if (!grounded && place_meeting(x + sign(hsp), y, obj_solid) && !scr_slope())
+	if (!grounded && scr_meeting(x + sign(hsp), y, obj_solid) && !scr_slope())
 	{
 		movespeed = 0;
 	}

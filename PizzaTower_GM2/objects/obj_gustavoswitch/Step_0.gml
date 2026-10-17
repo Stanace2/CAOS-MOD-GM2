@@ -46,7 +46,7 @@ if (sprite_index == spr_noiseswitch1 && !collisioned)
 {
 	mask_index = spr_player_mask;
 	var xs = sign(x - obj_peppinoswitch.x);
-	while (!place_meeting(x - (1 * xs), y, obj_solid))
+	while (!scr_meeting(x - (1 * xs), y, obj_solid))
 	{
 		x -= (1 * xs);
 	}

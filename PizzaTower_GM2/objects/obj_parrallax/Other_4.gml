@@ -4,7 +4,7 @@ layer_depth("Assets_BG2", 203);
 layer_depth("Tiles_BG", 200);
 layer_depth("Tiles_BG2", 199);
 layer_depth("Tiles_BG3", 198);
-layer_depth("Tiles_1", 100);
+layer_depth("Tiles_1", 102);
 layer_depth("Tiles_2", 98);
 layer_depth("Tiles_3", 97);
 layer_depth("Tiles_4", 96);

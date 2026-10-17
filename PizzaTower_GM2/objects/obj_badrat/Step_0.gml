@@ -97,7 +97,7 @@ if (state == states.pizzagoblinthrow)
 		{
 			cooldown--;
 		}
-		else if (grounded || (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
+		else if (grounded || (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
 		{
 			sprite_index = spr_badrat_attack2end;
 		}

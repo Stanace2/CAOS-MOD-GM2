@@ -94,7 +94,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "Chaos",
-    "path": "folders/Sprites/World/Chaos.yy",
+    "name": "Sandbox",
+    "path": "folders/Sprites/World/Chaos/Sandbox.yy",
   },
 }

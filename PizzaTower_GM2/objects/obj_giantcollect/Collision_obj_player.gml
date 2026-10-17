@@ -41,13 +41,4 @@ if (other.state != states.gotoplayer)
 		number = string(val);
 	}
 	instance_destroy();
-	if (secret && !instance_exists(obj_fadeout))
-	{
-		with (obj_player)
-		{
-			targetRoom = lastroom;
-			targetDoor = "S";
-		}
-		instance_create(x, y, obj_fadeout);
-	}
 }

@@ -7,7 +7,7 @@ if (scr_solid(x + 1, y) || scr_solid(x - 1, y))
 {
 	drop = true;
 }
-if (place_meeting(x, y + 1, obj_solid))
+if (scr_meeting(x, y + 1, obj_solid))
 {
 	hsp = 0;
 }

@@ -74,7 +74,7 @@ function boss_mrstick_normal()
 	{
 		move = -sign(targetplayer.x - x);
 	}
-	if (place_meeting(x + -(image_xscale * 48), y, obj_solid))
+	if (scr_meeting(x + -(image_xscale * 48), y, obj_solid))
 	{
 		move = 0;
 	}

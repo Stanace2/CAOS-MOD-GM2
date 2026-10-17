@@ -36,11 +36,11 @@ function scr_wmp_crouch()
             }  
             scr_wm_dokatana()  
         }  
-        if (place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + xscale), y, obj_destructibles))))  
+        if (scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + xscale), y, obj_destructibles))))  
         {  
             if ((!(scr_solid(x, (y - 16)))) && (!(scr_solid(x, (y - 32)))))  
             {  
-                if place_meeting((x + xscale), y, obj_solid)  
+                if scr_meeting((x + xscale), y, obj_solid)  
                 {  
                     if (place_meeting((x + sign(hsp)), y, obj_metalblock) && movespeed >= 12)  
                     {  

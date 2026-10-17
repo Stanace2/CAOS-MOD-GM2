@@ -191,7 +191,7 @@ function scr_wmp_ballmode()
             image_index = 0  
             sprite_index = spr_player_mangoboostend  
         }  
-        if ((!ballvertical) && place_meeting((x + sign(hsp)), y, obj_solid) && (!(place_meeting((x + hsp), y, obj_metalblock))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))))  
+        if ((!ballvertical) && scr_meeting((x + sign(hsp)), y, obj_solid) && (!(place_meeting((x + hsp), y, obj_metalblock))) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))))  
         {  
             hoverspin = 15  
             if (ballspeed < 15)  

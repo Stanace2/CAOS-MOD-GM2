@@ -27,7 +27,7 @@ function scr_wmp_jump()
         movespeed += 0.5  
     if (movespeed == 0)  
         momemtum = 0  
-    if place_meeting((x + hsp), y, obj_solid)  
+    if scr_meeting((x + hsp), y, obj_solid)  
     {  
         movespeed = 0  
         mach2 = 0  
@@ -35,7 +35,7 @@ function scr_wmp_jump()
     if (move != 0)  
     {  
         xscale = move  
-        if (place_meeting((x + xscale), y, obj_solid) && move == xscale)  
+        if (scr_meeting((x + xscale), y, obj_solid) && move == xscale)  
             movespeed = 0  
     }  
     if (ladderbuffer > 0)  
@@ -122,7 +122,7 @@ function scr_wmp_jump()
         create_particle(x, y, particletypes.landcloud, 0)  
         return;  
     }  
-    var fw = (place_meeting((x + xscale), y, obj_solid) || place_meeting((x + hsp), y, obj_solid))  
+    var fw = (scr_meeting((x + xscale), y, obj_solid) || scr_meeting((x + hsp), y, obj_solid))  
     if (fw && xscale == move && key_attack)  
     {  
         var _climb = ledge_bump(40)  
@@ -380,7 +380,7 @@ function scr_wmp_jump()
         if (image_index > (image_number - 1))  
             sprite_index = spr_shotgunfall  
     }  
-    if place_meeting(x, y, obj_solid)  
+    if scr_meeting(x, y, obj_solid)  
     {  
         state = states.crouch
         landAnim = 0  

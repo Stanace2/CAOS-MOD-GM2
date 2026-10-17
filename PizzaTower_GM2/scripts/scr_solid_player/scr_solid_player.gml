@@ -14,6 +14,29 @@ function scr_solid_player(_x, _y)
 		{
 			switch (b.object_index)
 			{
+				case obj_invertedplatform:
+					if (y < old_y && place_meeting(x, y, obj_invertedplatform))
+					{
+						ds_list_clear(global.instancelist);
+						num = instance_place_list(x, y, obj_invertedplatform, global.instancelist, false);
+						_collided = false;
+						for (var i = 0; i < num; i++)
+						{
+							var b = ds_list_find_value(global.instancelist, i);
+							if (!place_meeting(x, old_y, b) && place_meeting(x, y, b))
+							{
+								_collided = true;
+							}
+						}
+						ds_list_clear(global.instancelist);
+						if (_collided)
+						{
+							x = old_x;
+							y = old_y;
+							return true;
+						}
+					}
+					break;
 				case obj_ghostwall:
 					if (state != states.ghost)
 					{
@@ -48,6 +71,7 @@ function scr_solid_player(_x, _y)
 		y = old_y;
 		return true;
 	}
+	// Normal platform case
 	if (y > old_y && state != states.ladder && place_meeting(x, y, obj_platform))
 	{
 		ds_list_clear(global.instancelist);

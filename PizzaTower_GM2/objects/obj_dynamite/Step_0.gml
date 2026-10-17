@@ -13,7 +13,7 @@ if (obj_explosion != obj_dynamiteexplosion_boss && obj_explosion != obj_canonexp
 	instance_destroy();
 	instance_create(x, y, obj_explosion);
 }
-if (place_meeting(x + hsp, y, obj_solid) || place_meeting(x + hsp, y + vsp, obj_destructibles) || (obj_explosion != obj_canonexplosion && place_meeting(x, y, obj_baddie)))
+if (scr_meeting(x + hsp, y, obj_solid) || place_meeting(x + hsp, y + vsp, obj_destructibles) || (obj_explosion != obj_canonexplosion && place_meeting(x, y, obj_baddie)))
 {
 	image_xscale *= -1;
 }

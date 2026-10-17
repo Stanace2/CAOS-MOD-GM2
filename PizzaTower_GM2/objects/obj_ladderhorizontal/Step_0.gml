@@ -1,7 +1,7 @@
 hsp = dir * spd;
-if (place_meeting(x + hsp, y, obj_solid))
+if (scr_meeting(x + hsp, y, obj_solid))
 {
-	while (!place_meeting(x + sign(hsp), y, obj_solid))
+	while (!scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		x += sign(hsp);
 	}

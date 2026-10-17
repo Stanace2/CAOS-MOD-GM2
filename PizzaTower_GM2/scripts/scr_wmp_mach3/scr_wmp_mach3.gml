@@ -58,7 +58,7 @@ function scr_wmp_mach3()
             sprite_index = spr_wethamwalljump  
             return;  
         }  
-        if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
+        if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
         {  
             slashstored = 0  
             with (instance_create(x, (y - 35 + vsp), obj_wethamtornado))  
@@ -75,7 +75,7 @@ function scr_wmp_mach3()
             if (movespeed < 16)  
                 movespeed = 16  
             wallclingpulse = 45  
-            if (place_meeting((x + hsp), y, obj_solid) && place_meeting((x + hsp), y, obj_slope))  
+            if (scr_meeting((x + hsp), y, obj_solid) && place_meeting((x + hsp), y, obj_slope))  
                 ledge_bump(40)  
             scr_wm_dowallcling()  
             vsp = -18.4  
@@ -229,7 +229,7 @@ function scr_wmp_mach3()
                 state = states.jump 
                 return;  
             }  
-            if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))))  
+            if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))))  
             {  
                 var _climb = ledge_bump(40)  
                 if _climb  
@@ -252,7 +252,7 @@ function scr_wmp_mach3()
                 else if global.pistol  
                     scr_pistolshoot(states.mach2)  
             }  
-            if (scr_solid((x + sign(hsp)), y) && (!(place_meeting((x + sign(hsp)), y, obj_mach3solid))) && (!scr_slope()) && (scr_solid_slope((x + sign(hsp)), y) || place_meeting((x + sign(hsp)), y, obj_solid)) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_climbablewall))) && grounded)  
+            if (scr_solid((x + sign(hsp)), y) && (!(place_meeting((x + sign(hsp)), y, obj_mach3solid))) && (!scr_slope()) && (scr_solid_slope((x + sign(hsp)), y) || scr_meeting((x + sign(hsp)), y, obj_solid)) && (!(place_meeting((x + sign(hsp)), y, obj_metalblock))) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && (!(place_meeting((x + sign(hsp)), y, obj_climbablewall))) && grounded)  
             {  
                 var _bump = 1  
                 if (ispeppino || noisemachcancelbuffer <= 0)  

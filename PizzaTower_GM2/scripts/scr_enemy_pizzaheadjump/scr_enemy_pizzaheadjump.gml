@@ -1,7 +1,7 @@
 function scr_enemy_pizzaheadjump()
 {
 	stompable = false;
-	if (place_meeting(x, y, obj_solid))
+	if (scr_meeting(x, y, obj_solid))
 	{
 		vsp = -12;
 	}

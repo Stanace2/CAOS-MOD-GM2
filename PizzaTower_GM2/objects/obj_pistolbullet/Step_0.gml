@@ -10,7 +10,7 @@ with (instance_place(x + spd, y, obj_destructibles))
 {
 	instance_destroy();
 }
-if (instance_place(x + spd, y, obj_solid) != noone)
+if (instance_place(x + spd, y, obj_solid) != noone && instance_place(x + spd, y, obj_solid).object_index != obj_invertedplatform)
 	instance_destroy();
 if (instance_place(x + spd, y, obj_slope) != noone)
 	instance_destroy();

@@ -62,7 +62,7 @@ switch (state)
 	case states.transitioncutscene:
 		flash = false;
 		sprite_index = spr_piraneapplewater;
-		if (place_meeting(x, y, obj_solid))
+		if (scr_meeting(x, y, obj_solid))
 		{
 			vsp = -11;
 			y += vsp;

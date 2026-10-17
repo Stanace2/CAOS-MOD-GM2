@@ -423,7 +423,7 @@ function state_player_normal()
 			}
 			freefallstart = 0;
 		}
-		if (key_down || (grounded && vsp > 0 && scr_solid(x, y - 3) && scr_solid(x, y)) || place_meeting(x, y, obj_solid))
+		if (key_down || (grounded && vsp > 0 && scr_solid(x, y - 3) && scr_solid(x, y)) || scr_meeting(x, y, obj_solid))
 		{
 			state = states.crouch;
 			landAnim = false;
@@ -517,7 +517,7 @@ function state_player_normal()
 	switch (character)
 	{
 		case "P":
-			if (key_attack && state != states.handstandjump && !place_meeting(x + xscale, y, obj_solid) && (!place_meeting(x, y + 1, obj_iceblockslope) || !place_meeting(x + (xscale * 5), y, obj_solid)) && !global.kungfu)
+			if (key_attack && state != states.handstandjump && !scr_meeting(x + xscale, y, obj_solid) && (!place_meeting(x, y + 1, obj_iceblockslope) || !scr_meeting(x + (xscale * 5), y, obj_solid)) && !global.kungfu)
 			{
 				if (!global.pistol || pistolanim == noone)
 				{
@@ -559,55 +559,6 @@ function state_player_normal()
 				sprite_index = spr_playerN_pogostart;
 				image_index = 0;
 				state = states.pogo;
-			}
-			break;
-		case "V":
-			if (key_attack && !place_meeting(x + xscale, y, obj_solid))
-			{
-				if (pizzapepper == 0)
-				{
-					movespeed = 6;
-					sprite_index = spr_mach1;
-					image_index = 0;
-					jumpAnim = true;
-					state = states.mach1;
-				}
-				else
-				{
-					movespeed = 21;
-					sprite_index = spr_crazyrun;
-					jumpAnim = true;
-					state = states.mach3;
-					movespeed = 20;
-				}
-			}
-			if (key_shoot2 && !instance_exists(dynamite_inst))
-			{
-				if (move == 0)
-				{
-					movespeed = 0;
-				}
-				state = states.dynamite;
-				sprite_index = spr_playerV_dynamitethrow;
-				image_index = 0;
-				with (instance_create(x, y, obj_dynamite))
-				{
-					image_xscale = other.xscale;
-					movespeed = 6;
-					vsp = -6;
-					other.dynamite_inst = id;
-					playerid = other.id;
-				}
-			}
-			if (key_slap2)
-			{
-				if (move == 0)
-				{
-					movespeed = 0;
-				}
-				sprite_index = spr_playerV_revolverstart;
-				image_index = 0;
-				state = states.revolver;
 			}
 			break;
 	}
@@ -682,7 +633,7 @@ function state_pepperman_normal()
 		state = states.jump;
 		sprite_index = spr_fall;
 	}
-	if (key_attack && (!place_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw)
+	if (key_attack && (!scr_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw)
 	{
 		if (move != 0)
 		{

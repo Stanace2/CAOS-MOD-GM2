@@ -334,7 +334,7 @@ function scr_pizzaface_p3_jump()
 		}
 	}
 	hsp = walkspeed * image_xscale;
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		image_xscale *= -1;
 	}
@@ -455,7 +455,7 @@ function scr_pizzaface_p3_swinging()
 		{
 			attackspeed += 0.5;
 		}
-		if (place_meeting(x + hsp, y, obj_solid))
+		if (scr_meeting(x + hsp, y, obj_solid))
 		{
 			state = states.walk;
 		}

@@ -79,7 +79,7 @@ switch state
                     sprite_index = spr_wm_djump  
                     image_index = 0  
                     vsp = -25  
-                    if place_meeting(x, (y - 1), obj_solid)  
+                    if scr_meeting(x, (y - 1), obj_solid)  
                         vsp = 25  
                 }  
             }  

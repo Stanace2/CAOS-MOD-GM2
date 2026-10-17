@@ -12,7 +12,7 @@ if (grounded && vsp > 0)
 	angle += (-dir * 20);
 	create_particle(x, y - 21, particletypes.landcloud);
 }
-if (place_meeting(x + sign(hsp), y, obj_solid))
+if (scr_meeting(x + sign(hsp), y, obj_solid))
 {
 	dir *= -1;
 }

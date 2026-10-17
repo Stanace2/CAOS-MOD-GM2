@@ -96,7 +96,7 @@ function state_player_jump()
 	{
 		if (key_jump && wallclingcooldown == 10)
 		{
-			if (place_meeting(x + xscale, y, obj_solid))
+			if (scr_meeting(x + xscale, y, obj_solid))
 			{
 				fmod_event_one_shot_3d("event:/sfx/pep/step", x, y);
 				sprite_index = spr_playerN_wallclingstart;
@@ -601,7 +601,7 @@ function state_player_jump()
 			sprite_index = spr_shotgunfall;
 		}
 	}
-	if (place_meeting(x, y, obj_solid))
+	if (scr_meeting(x, y, obj_solid))
 	{
 		state = states.crouch;
 		landAnim = false;
@@ -671,7 +671,7 @@ function state_pepperman_jump()
 		vsp = 14;
 		sprite_index = spr_bodyslamfall;
 	}
-	if (key_attack && (!place_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw)
+	if (key_attack && (!scr_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw)
 	{
 		if (move != 0)
 		{

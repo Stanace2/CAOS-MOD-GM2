@@ -10,7 +10,7 @@ function scr_player_faceplant()
 	{
 		movespeed = 10;
 	}
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
 	{
 		sprite_index = spr_hitwall;
 		with (obj_camera)

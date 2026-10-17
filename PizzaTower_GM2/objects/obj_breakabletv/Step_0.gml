@@ -223,7 +223,7 @@ if (vsp > 0 && grounded)
 {
 	hsp = 0;
 }
-if (place_meeting(x + hsp, y, obj_solid) && thrown == true)
+if (scr_meeting(x + hsp, y, obj_solid) && thrown == true)
 {
 	instance_destroy();
 }

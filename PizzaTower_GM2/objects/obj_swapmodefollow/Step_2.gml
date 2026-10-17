@@ -106,7 +106,7 @@ if (instance_exists(obj_swapdeatheffect) || instance_exists(obj_noiseanimatronic
 	visible = false;
 	usable = false;
 }
-if (place_meeting(x, y + 1, obj_solid) || (place_meeting(x, y + 1, obj_platform) && !place_meeting(x, y, obj_platform)) || place_meeting(x, y + 1, obj_slope))
+if (scr_meeting(x, y + 1, obj_solid) || (place_meeting(x, y + 1, obj_platform) && !place_meeting(x, y, obj_platform)) || place_meeting(x, y + 1, obj_slope))
 {
 	if (x != xprevious)
 	{

@@ -3,7 +3,7 @@ switch (state)
 	case states.normal:
 		sprite_index = spr_meatball_roll;
 		hsp = image_xscale * 5;
-		if (place_meeting(x + sign(hsp), y, obj_solid))
+		if (scr_meeting(x + sign(hsp), y, obj_solid))
 		{
 			image_xscale *= -1;
 		}

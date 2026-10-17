@@ -101,11 +101,11 @@ function scr_wmp_cling()
             return;  
         }  
     }  
-    if (grounded && wallclimbbuffer == 0 && ispeppino && (!scr_slope()) && vsp > 0 && (!(place_meeting(x, (y + 1), obj_destructibles))) && (!(place_meeting(x, (y + vsp), obj_destructibles))) && (place_meeting(x, (y + 1), obj_solid) || place_meeting(x, (y + 1), obj_platform)))  
+    if (grounded && wallclimbbuffer == 0 && ispeppino && (!scr_slope()) && vsp > 0 && (!(place_meeting(x, (y + 1), obj_destructibles))) && (!(place_meeting(x, (y + vsp), obj_destructibles))) && (scr_meeting(x, (y + 1), obj_solid) || place_meeting(x, (y + 1), obj_platform)))  
     {  
         var gap = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_solid, 0, 1)  
         var dx = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_destructibles, 0, 1)  
-        if (gap == 4 || gap == -4 || (dx != -4 && dx != 4))  
+        if (gap == -4 || dx != -4)  
         {  
             mask_index = spr_crouchmask  
             state = states.crouch  
@@ -133,7 +133,7 @@ function scr_wmp_cling()
 			sprite_index = spr_wethamcling_dive
 	}
 	else {
-		if place_meeting(x, y - 1, obj_solid) && sprite_index != spr_wm_cling && sprite_index != spr_wetham_runtocling {
+		if scr_meeting(x, y - 1, obj_solid) && sprite_index != spr_wm_cling && sprite_index != spr_wetham_runtocling {
 			if sprite_index == spr_wetham_wallrun {
 				sprite_index = spr_wetham_runtocling
 				image_index = 0
@@ -141,7 +141,7 @@ function scr_wmp_cling()
 			else
 				sprite_index = spr_wm_cling 
 		}
-		if (wallclingpulse > 0 && vsp < -4 && !place_meeting(x, y - 1, obj_solid) && sprite_index != spr_wm_cling && sprite_index != spr_wetham_runtocling)
+		if (wallclingpulse > 0 && vsp < -4 && !scr_meeting(x, y - 1, obj_solid) && sprite_index != spr_wm_cling && sprite_index != spr_wetham_runtocling)
 			sprite_index = spr_wetham_wallrun
 		else {
 			if (sprite_index == spr_wetham_wallrun) {

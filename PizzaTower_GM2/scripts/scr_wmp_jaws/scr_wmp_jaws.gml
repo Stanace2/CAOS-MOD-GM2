@@ -209,7 +209,7 @@ function scr_wmp_jaws() //gml_Script_scr_wmp_jaws
         if (vsp < 20)  
             vsp++  
     }  
-    if (place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + xscale), y, obj_metalblock))) && (!(place_meeting((x + xscale), y, obj_destructibles))) && jawsbuffer < 23)  
+    if (scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + xscale), y, obj_metalblock))) && (!(place_meeting((x + xscale), y, obj_destructibles))) && jawsbuffer < 23)  
     {  
         if (sprite_index != spr_wm_pounce_dive)  
         {  

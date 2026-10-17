@@ -23,7 +23,7 @@ switch (state)
 {
 	case states.normal:
 		hsp = movespeed * image_xscale;
-		if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_ratblock))
+		if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_ratblock))
 		{
 			image_xscale *= -1;
 		}

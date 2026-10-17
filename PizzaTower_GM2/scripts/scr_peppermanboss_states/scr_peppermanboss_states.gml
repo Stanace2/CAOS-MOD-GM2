@@ -393,7 +393,7 @@ function boss_pepperman_shoulderbash()
 		sprite_index = spr_pepperman_shoulderloop;
 	}
 	hsp = image_xscale * shoulder_spd;
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		with (obj_camera)
 		{
@@ -412,7 +412,7 @@ function boss_pepperman_shoulderbash()
 	}
 	if (shoulderpound_fakeout)
 	{
-		if (place_meeting(x + (sign(hsp) * 32), y, obj_solid))
+		if (scr_meeting(x + (sign(hsp) * 32), y, obj_solid))
 		{
 			shoulderpound_buffer = 0;
 		}
@@ -469,7 +469,7 @@ function boss_pepperman_supershoulderbash()
 {
 	image_speed = 0.35;
 	hsp = image_xscale * (shoulder_spd * 2);
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		with (obj_camera)
 		{
@@ -499,7 +499,7 @@ function boss_pepperman_shoulder()
 	}
 	if (shoulderturns > 0)
 	{
-		if (place_meeting(x + (sign(hsp) * 96), y, obj_solid))
+		if (scr_meeting(x + (sign(hsp) * 96), y, obj_solid))
 		{
 			shoulderturns--;
 			state = states.shoulderturn;
@@ -507,7 +507,7 @@ function boss_pepperman_shoulder()
 			image_index = 0;
 		}
 	}
-	else if (place_meeting(x + sign(hsp), y, obj_solid))
+	else if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		with (obj_camera)
 		{

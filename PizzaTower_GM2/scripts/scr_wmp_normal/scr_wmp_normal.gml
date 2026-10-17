@@ -82,7 +82,7 @@ function scr_wmp_normal()
         raildir = _railinst.dir  
         railmomentum = 1  
     }  
-    if ((!key_attack) || place_meeting((x + xscale), y, obj_solid))  
+    if ((!key_attack) || (scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)))  
     {  
         if (move != 0)  
             hsp = Approach(hsp, (move * movespeed + railmovespeed * raildir), 0.5)  
@@ -119,7 +119,7 @@ function scr_wmp_normal()
         image_speed = movespeed / 12  
     else  
         image_speed = 0.35  
-    if ((!key_attack) || place_meeting((x + xscale), y, obj_solid))  
+    if ((!key_attack) || (scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)))  
     {  
         if (move != 0)  
         {  
@@ -129,7 +129,7 @@ function scr_wmp_normal()
                 movespeed = Approach(movespeed, maxmovespeed, accel)  
             else if (floor(movespeed) == maxmovespeed)  
                 movespeed = maxmovespeed2  
-            if (!(place_meeting((x + xscale), y, obj_solid)))  
+            if (!(scr_meeting((x + xscale), y, obj_solid)))  
             {  
                 if ((!machslideAnim) && (!landAnim) && (!shotgunAnim))  
                 {  
@@ -167,7 +167,7 @@ function scr_wmp_normal()
                 }  
             }  
         }  
-        if (move == 0 || place_meeting((x + xscale), y, obj_solid))  
+        if (move == 0 || (scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)))  
         {  
             steppybuffer = 12  
             if (sprite_index == spr_breakdance)  
@@ -334,14 +334,14 @@ function scr_wmp_normal()
                 railmomentum = 1  
             freefallstart = 0  
         }  
-        if (key_down || (grounded && vsp > 0 && scr_solid(x, (y - 3)) && scr_solid(x, y)) || place_meeting(x, y, obj_solid))  
+        if (key_down || (grounded && vsp > 0 && scr_solid(x, (y - 3)) && scr_solid(x, y)) || (scr_meeting(x, y, obj_solid) && place_meeting(x, y, obj_invertedplatform)))  
         {  
             state = states.crouch
             landAnim = 0  
             crouchAnim = 1  
             image_index = 0  
             idle = 0  
-            if (!(place_meeting((x + xscale), y, obj_solid)))  
+            if (!(scr_meeting((x + xscale), y, obj_solid)))  
                 wcrouchbuffer = 10  
             if (brick == 1)  
             {  
@@ -384,7 +384,7 @@ function scr_wmp_normal()
             scr_pistolshoot(states.normal)  
     }  
     scr_wm_dokatana()  
-    if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && xscale == move && place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && key_attack)  
+    if (((!grounded) || place_meeting(x, (y + 1), obj_slope)) && xscale == move && scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))) && key_attack)  
     {  
         var _climb = ledge_bump(40)  
         if _climb  

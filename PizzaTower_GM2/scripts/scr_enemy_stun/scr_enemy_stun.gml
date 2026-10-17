@@ -93,7 +93,7 @@ function scr_enemy_stun()
 			}
 		}
 	}
-	if (hitvsp < 0 && place_meeting(x, y - 1, obj_solid) && !place_meeting(x, y - 1, obj_destructibles))
+	if (hitvsp < 0 && scr_meeting(x, y - 1, obj_solid) && !place_meeting(x, y - 1, obj_destructibles))
 	{
 		if (thrown == true)
 		{
@@ -104,7 +104,7 @@ function scr_enemy_stun()
 			thrown = false;
 		}
 	}
-	if (hithsp != 0 && place_meeting(x + hithsp, y, obj_solid) && !place_meeting(x + hithsp, y, obj_destructibles))
+	if (hithsp != 0 && scr_meeting(x + hithsp, y, obj_solid) && !place_meeting(x + hithsp, y, obj_destructibles))
 	{
 		if (thrown == true)
 		{

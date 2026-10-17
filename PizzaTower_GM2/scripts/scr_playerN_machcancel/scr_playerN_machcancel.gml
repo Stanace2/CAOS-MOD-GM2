@@ -55,10 +55,10 @@ function scr_playerN_machcancel()
 		{
 			xx = xscale;
 		}
-		if (grounded && vsp > 0 && place_meeting(x + xx, y, obj_solid))
+		if (grounded && vsp > 0 && scr_meeting(x + xx, y, obj_solid))
 		{
 			mask_index = spr_crouchmask;
-			if (!place_meeting(x + xx, y, obj_solid) || place_meeting(x + xx, y, obj_destructibles))
+			if (!scr_meeting(x + xx, y, obj_solid) || place_meeting(x + xx, y, obj_destructibles))
 			{
 				state = states.tumble;
 				sprite_index = spr_machroll;

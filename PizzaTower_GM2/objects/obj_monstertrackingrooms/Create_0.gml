@@ -109,7 +109,7 @@ function robot_create(_is_triggered, _is_fake)
 				var _doorInst = noone;
 				with (obj_doorMonster)
 				{
-					if (!place_meeting(x, y - 32, obj_solid))
+					if (!scr_meeting(x, y - 32, obj_solid))
 					{
 						_doorInst = id;
 					}
@@ -248,7 +248,7 @@ function hillbilly_create(_is_triggered, _is_fake)
 				var _doorInst = noone;
 				with (obj_doorMonster)
 				{
-					if (!place_meeting(x, y - 32, obj_solid))
+					if (!scr_meeting(x, y - 32, obj_solid))
 					{
 						_doorInst = id;
 					}

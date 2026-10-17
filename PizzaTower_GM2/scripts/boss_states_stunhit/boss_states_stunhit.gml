@@ -24,7 +24,7 @@ function state_boss_stun()
 	{
 		hsp = 5;
 	}
-	if (place_meeting(x - image_xscale, y, obj_solid) && !place_meeting(x - image_xscale, y, obj_destructibles))
+	if (scr_meeting(x - image_xscale, y, obj_solid) && !place_meeting(x - image_xscale, y, obj_destructibles))
 	{
 		particle_set_scale(particletypes.impact, -image_xscale, 1);
 		create_particle(x, y, particletypes.impact, 0);

@@ -147,7 +147,7 @@ if ( object_index != obj_player2 || global.coop == true )
 {
 	if ( targetDoor == "A" && instance_exists( obj_doorA ) )
 	{
-		if  ( hallway == true ) 
+		if  ( hallway == true || place_meeting(x,y,obj_hallway) ) 
 		{
 			x = obj_doorA.x + ( hallwaydirection * 100 );
 		}
@@ -275,6 +275,9 @@ if ( object_index != obj_player2 || global.coop == true )
 		}
 		y = obj_doorELEV.y - 14;
 	}
+	
+	if (place_meeting(x,y,obj_hallway) && targetDoor != "" && instance_place(x,y,obj_hallway) != noone)
+		x = asset_get_index(concat("obj_door",targetDoor)).x + ( instance_place(x,y,obj_hallway).image_xscale * -1 * 100 );
 }
 if (verticalhallway)
 {

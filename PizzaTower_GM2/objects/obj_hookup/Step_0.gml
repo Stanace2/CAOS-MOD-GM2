@@ -10,11 +10,11 @@ else if (appear == 0)
 }
 else if (hooked)
 {
-	if (place_meeting(x, y - 50, obj_solid))
+	if (scr_meeting(x, y - 50, obj_solid))
 	{
 		instance_destroy();
 	}
-	if (!blinking && place_meeting(x, y - 200, obj_solid))
+	if (!blinking && scr_meeting(x, y - 200, obj_solid))
 	{
 		blinking = true;
 		alarm[0] = 1;

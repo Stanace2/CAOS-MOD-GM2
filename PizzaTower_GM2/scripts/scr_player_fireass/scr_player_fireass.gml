@@ -7,7 +7,7 @@ function scr_player_fireass()
 	{
 		instance_destroy();
 	}
-	if (place_meeting(x + hsp, y, obj_solid))
+	if (scr_meeting(x + hsp, y, obj_solid))
 	{
 		image_xscale *= -1;
 	}

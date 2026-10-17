@@ -11,7 +11,7 @@ if (random_buffer > 0)
 else
 {
 	var _col = collision_line(x, y, obj_player1.x, obj_player1.y, obj_solid, false, true);
-	if (!place_meeting(x, y, obj_solid) && !place_meeting(x, y, obj_slope) && _col == noone)
+	if (!scr_meeting(x, y, obj_solid) && !place_meeting(x, y, obj_slope) && _col == noone)
 	{
 		var n = irandom(array_length(content) - 1);
 		with (instance_create(x, y, content[n]))

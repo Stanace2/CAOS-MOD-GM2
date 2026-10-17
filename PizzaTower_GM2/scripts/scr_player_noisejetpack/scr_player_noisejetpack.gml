@@ -28,7 +28,7 @@ function scr_player_noisejetpack()
 			movespeed = Approach(movespeed, 8, 0.5);
 		}
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid) || scr_solid_slope(x + sign(hsp), y))
+	if (scr_meeting(x + sign(hsp), y, obj_solid) || scr_solid_slope(x + sign(hsp), y))
 	{
 		movespeed = 4;
 		xscale *= -1;

@@ -98,7 +98,7 @@ function scr_player_barrel()
 			sprite_index = spr_barreljump;
 		}
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
+	if (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
 	{
 		movespeed = 0;
 		if (sprite_index == spr_barrelmove)

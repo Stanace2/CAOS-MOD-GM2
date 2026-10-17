@@ -647,7 +647,7 @@ function scr_noise_mach2()
 		sprite_index = spr_playerN_secondjump1;
 		skateboardjumpcooldown = -1;
 	}
-	if ((sprite_index == spr_playerN_secondjump1 || sprite_index == spr_playerN_secondjump2) && place_meeting(x + hsp, y, obj_solid))
+	if ((sprite_index == spr_playerN_secondjump1 || sprite_index == spr_playerN_secondjump2) && scr_meeting(x + hsp, y, obj_solid))
 	{
 		fmod_event_one_shot_3d("event:/sfx/fakepep/jump", x, y);
 		sprite_index = spr_playerN_walljumpstart;
@@ -919,7 +919,7 @@ function scr_noise_jetpack()
 	{
 		attackspeed += 0.5;
 	}
-	if (place_meeting(x, y + 1, obj_solid))
+	if (scr_meeting(x, y + 1, obj_solid))
 	{
 		sprite_index = spr_playerN_jetpackslide;
 		if (abs(hsp) <= 5)
@@ -931,7 +931,7 @@ function scr_noise_jetpack()
 	{
 		sprite_index = spr_playerN_jetpackboost;
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		state = states.bounce;
 		vsp = -17;
@@ -945,7 +945,7 @@ function scr_noise_bounce()
 {
 	image_speed = 0.35;
 	hsp = image_xscale * 10;
-	if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
+	if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_slope) && !place_meeting(x + hsp, y, obj_destructibles))
 	{
 		instance_create(x + (image_xscale * 20), y, obj_bangeffect);
 		image_xscale *= -1;
@@ -1076,7 +1076,7 @@ function scr_noise_pogo()
 			}
 		}
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		instance_create(x + (image_xscale * 20), y, obj_bangeffect);
 		image_xscale *= -1;
@@ -1103,7 +1103,7 @@ function scr_noise_dropstart()
 	{
 		sprite_index = spr_playerN_fall;
 	}
-	if (place_meeting(x, y, obj_solid) || vsp >= 0 || place_meeting(x, y - 1, obj_solid))
+	if (scr_meeting(x, y, obj_solid) || vsp >= 0 || scr_meeting(x, y - 1, obj_solid))
 	{
 		y -= 30;
 	}
@@ -1398,7 +1398,7 @@ function scr_noise_fightball()
 					image_xscale = other.image_xscale;
 				}
 			}
-			if (place_meeting(x + sign(hsp), y, obj_solid))
+			if (scr_meeting(x + sign(hsp), y, obj_solid))
 			{
 				instance_create(x + (image_xscale * 20), y, obj_bangeffect);
 				image_xscale *= -1;
@@ -1503,7 +1503,7 @@ function scr_noise_finale()
 					image_xscale = other.image_xscale;
 				}
 			}
-			if (place_meeting(x + sign(hsp), y, obj_solid))
+			if (scr_meeting(x + sign(hsp), y, obj_solid))
 			{
 				instance_create(x + (image_xscale * 20), y, obj_bangeffect);
 				image_xscale *= -1;

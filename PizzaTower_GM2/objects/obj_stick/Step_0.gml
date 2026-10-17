@@ -45,9 +45,9 @@ switch (state)
 			hsp = 0;
 			vsp = 0;
 			y += 5;
-			if (y > (obj_stick_target.y - 100) && place_meeting(x, y, obj_solid))
+			if (y > (obj_stick_target.y - 100) && scr_meeting(x, y, obj_solid))
 			{
-				while (place_meeting(x, y, obj_solid))
+				while (scr_meeting(x, y, obj_solid))
 				{
 					y--;
 				}
@@ -262,7 +262,7 @@ switch (state)
 		else if (sprite_index == spr_stick_takemoney2)
 		{
 			hsp = image_xscale * 4;
-			if (abs(x - xstart) >= 200 || (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
+			if (abs(x - xstart) >= 200 || (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
 			{
 				hsp = 0;
 				sprite_index = spr_stick_leave;

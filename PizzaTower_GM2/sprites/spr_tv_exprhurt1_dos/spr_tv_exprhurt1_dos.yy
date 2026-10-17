@@ -37,7 +37,7 @@
     "name": "spr_tv_exprhurt1_dos",
     "timeUnits": 1,
     "playback": 1,
-    "playbackSpeed": 1.0,
+    "playbackSpeed": 20.0,
     "playbackSpeedType": 1,
     "autoRecord": true,
     "volume": 1.0,

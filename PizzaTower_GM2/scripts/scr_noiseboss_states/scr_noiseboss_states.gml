@@ -454,7 +454,7 @@ function boss_noise_handstandjump()
 			image_index = 0;
 		}
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		state = states.bump;
 		hsp = -image_xscale * 6;
@@ -485,7 +485,7 @@ function boss_noise_crouchslide()
 			image_index = 0;
 		}
 	}
-	if (slideskateboard && place_meeting(x + (sign(hsp) * 116), y, obj_solid))
+	if (slideskateboard && scr_meeting(x + (sign(hsp) * 116), y, obj_solid))
 	{
 		state = states.skateboardturn;
 		skateboard_turns = 1;
@@ -493,7 +493,7 @@ function boss_noise_crouchslide()
 		sprite_index = spr_playerN_machslideboost;
 		image_index = 0;
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		state = states.bump;
 		hsp = -image_xscale * 6;
@@ -542,14 +542,14 @@ function boss_noise_skateboard()
 	{
 		movespeed += 0.5;
 	}
-	if (skateboard_turns > 0 && place_meeting(x + (sign(hsp) * 116), y, obj_solid))
+	if (skateboard_turns > 0 && scr_meeting(x + (sign(hsp) * 116), y, obj_solid))
 	{
 		state = states.skateboardturn;
 		movespeed = 12;
 		sprite_index = spr_playerN_machslideboost;
 		image_index = 0;
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		state = states.bump;
 		hsp = -image_xscale * 6;
@@ -648,7 +648,7 @@ function boss_noise_pogo()
 	{
 		movespeed += 0.5;
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		image_xscale *= -1;
 	}
@@ -741,7 +741,7 @@ function boss_noise_jetpack()
 	{
 		vsp = 3 * tx;
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		state = states.bump;
 		hsp = -image_xscale * 6;

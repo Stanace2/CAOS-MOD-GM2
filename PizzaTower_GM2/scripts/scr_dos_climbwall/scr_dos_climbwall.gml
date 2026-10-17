@@ -52,11 +52,11 @@ function scr_dos_climbwall() //gml_Script_scr_dos_climbwall
                     }
                 }
             }
-            if (grounded && wallclimbbuffer == 0 && ispeppino && (!scr_slope()) && wallspeed < 0 && (!(place_meeting(x, (y + 1), obj_destructibles))) && (!(place_meeting(x, (y + vsp), obj_destructibles))) && (place_meeting(x, (y + 1), obj_solid) || place_meeting(x, (y + 1), obj_platform)))
+            if (grounded && wallclimbbuffer == 0 && ispeppino && (!scr_slope()) && wallspeed < 0 && (!(place_meeting(x, (y + 1), obj_destructibles))) && (!(place_meeting(x, (y + vsp), obj_destructibles))) && (scr_meeting(x, (y + 1), obj_solid) || place_meeting(x, (y + 1), obj_platform)))
             {
                 var gap = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_solid, 0, 1)
                 var dx = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_destructibles, 0, 1)
-                if (gap == 4 || gap == -4 || (dx != -4 && dx != 4))
+                if (gap == -4 || gap.object_index == obj_invertedplatform || dx != -4 )
                 {
                     mask_index = spr_crouchmask
                     state = states.tumble
@@ -157,7 +157,7 @@ function scr_dos_climbwall() //gml_Script_scr_dos_climbwall
                 hsp = xscale
                 return;
             }
-            if (wallspeed < 0 && place_meeting(x, (y + 12), obj_solid) && xscale == 2)
+            if (wallspeed < 0 && scr_meeting(x, (y + 12), obj_solid) && xscale == 2)
                 wallspeed = 0
             if ((!ispeppino) && (!skateboarding))
             {
@@ -212,7 +212,7 @@ function scr_dos_climbwall() //gml_Script_scr_dos_climbwall
 					fmod_event_one_shot_3d("event:/chaos-sfx/donisha/walldivejump", x + (50 * xscale), y + 50)
                 }
             }
-            if (state != states.mach2 && verticalbuffer <= 0 && place_meeting(x, (y - 1), obj_solid) && scr_solid((x + xscale), y) && (!(place_meeting(x, (y - 1), obj_verticalhallway))) && (!(place_meeting(x, (y - 1), obj_destructibles))) && ((!(place_meeting((x + sign(hsp)), y, obj_slope))) || scr_solid_slope((x + sign(hsp)), y)) && (!(place_meeting((x - sign(hsp)), y, obj_slope))))
+            if (state != states.mach2 && verticalbuffer <= 0 && scr_meeting(x, (y - 1), obj_solid) && scr_solid((x + xscale), y) && (!(place_meeting(x, (y - 1), obj_verticalhallway))) && (!(place_meeting(x, (y - 1), obj_destructibles))) && ((!(place_meeting((x + sign(hsp)), y, obj_slope))) || scr_solid_slope((x + sign(hsp)), y)) && (!(place_meeting((x - sign(hsp)), y, obj_slope))))
             {
                 trace("climbwall hit head")
                 if (!skateboarding)

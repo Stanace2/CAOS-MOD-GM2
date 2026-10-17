@@ -1,5 +1,5 @@
 hsp = spd * image_xscale;
-if (place_meeting(x + sign(hsp), y, obj_solid))
+if (scr_meeting(x + sign(hsp), y, obj_solid))
 {
 	instance_destroy();
 }

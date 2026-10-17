@@ -24,7 +24,7 @@ switch (state)
 				}
 			}
 			hsp = movespeed * image_xscale;
-			if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
+			if (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
 			{
 				image_xscale *= -1;
 			}
@@ -47,7 +47,7 @@ switch (state)
 				randombuffer = 80 + irandom_range(-40, 80);
 				image_xscale = choose(-1, 1);
 			}
-			if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
+			if (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
 			{
 				image_xscale *= -1;
 			}

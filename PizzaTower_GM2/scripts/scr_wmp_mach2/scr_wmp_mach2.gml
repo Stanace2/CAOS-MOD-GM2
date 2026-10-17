@@ -46,7 +46,7 @@ function scr_wmp_mach2() //gml_Script_scr_wmp_mach2
         }  
         return;  
     }  
-    if ((!grounded) && sprite_index != spr_w_spinball && place_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
+    if ((!grounded) && sprite_index != spr_w_spinball && scr_meeting((x + xscale), y, obj_solid) && (!(place_meeting((x + sign(hsp)), y, obj_destructibles))))  
     {  
         var _climb = ledge_bump(40)  
         if _climb  

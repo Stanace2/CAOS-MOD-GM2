@@ -56,7 +56,7 @@ function scr_player_barreljump()
 		image_index = 0;
 		create_particle(x, y, particletypes.landcloud, 0);
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
+	if (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope))
 	{
 		movespeed = 0;
 	}

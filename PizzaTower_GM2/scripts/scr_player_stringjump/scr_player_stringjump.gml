@@ -21,7 +21,7 @@ function scr_player_stringjump()
 			movespeed = Approach(movespeed, 8, 0.25);
 		}
 	}
-	if (place_meeting(x + sign(hsp), y, obj_solid))
+	if (scr_meeting(x + sign(hsp), y, obj_solid))
 	{
 		movespeed = 0;
 	}

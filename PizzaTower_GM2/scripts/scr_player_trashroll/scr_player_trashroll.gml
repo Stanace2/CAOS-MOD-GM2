@@ -63,7 +63,7 @@ function scr_player_trashroll()
 		vsp = -11;
 		instance_create(x, y, obj_jumpdust);
 	}
-	if (((place_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_ghostwall)) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_rattumble)) || place_meeting(x, y, obj_timedgate))
+	if (((scr_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_ghostwall)) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_rattumble)) || place_meeting(x, y, obj_timedgate))
 	{
 		image_index = 0;
 		sprite_index = spr_bump;

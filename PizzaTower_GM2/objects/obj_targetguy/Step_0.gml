@@ -1,4 +1,4 @@
-if (!place_meeting(x, y, obj_solid))
+if (!scr_meeting(x, y, obj_solid))
 {
 	scr_collide();
 }

@@ -131,7 +131,7 @@ switch (state)
 					}
 				}
 				var _solid = false;
-				if (place_meeting(x, y - 1, obj_solid))
+				if (scr_meeting(x, y - 1, obj_solid))
 				{
 					_solid = true;
 				}

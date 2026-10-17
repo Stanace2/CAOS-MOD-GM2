@@ -46,7 +46,7 @@ if (state == states.dance && totemID != noone)
 	{
 		var tx = totemID.x + (64 * totemdir);
 		var on_place = (totemdir > 0) ? (x > tx) : (x < tx);
-		if (place_meeting(x + image_xscale, y, obj_solid))
+		if (scr_meeting(x + image_xscale, y, obj_solid))
 		{
 			on_place = true;
 		}

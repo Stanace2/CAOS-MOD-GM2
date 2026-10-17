@@ -46,7 +46,7 @@ switch (state)
 						instance_destroy();
 					}
 				}
-				if (place_meeting(x + hsp, y + vsp, obj_solid))
+				if (scr_meeting(x + hsp, y + vsp, obj_solid))
 				{
 					instance_destroy();
 					with (playerid)

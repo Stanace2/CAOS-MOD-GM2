@@ -89,6 +89,12 @@ function scr_displaydata(_display)
     draw_set_font(lang_get_font("smallfont"))
     draw_set_halign(fa_left)
     draw_set_valign(fa_top)
+	var _Iplat = noone;
+	if instance_exists(obj_invertedplatform)
+		_Iplat = instance_nearest(x,y,obj_invertedplatform);
+	var _platext = "";
+	if _Iplat != noone
+		_platext = concat("xp: ", _Iplat.x, " yp: ", _Iplat.y)
 	var _arr = [
 		concat("debug markers: ", debugmarkers[0], " + ", debugmarkers[1], " + ", debugmarkers[2], " + ", debugmarkers[3]),
 		concat("x: ", x, " y: ", y),
@@ -109,7 +115,8 @@ function scr_displaydata(_display)
 		concat("imagenumber: ", image_number),
 		concat("imageindex: ", image_index),
 		concat("sv_cheats: ", global.sv_cheats),
-		concat("obj: ", object_get_name(object_index))
+		concat("obj: ", object_get_name(object_index)),
+		_platext
 	]
 	var _padding = 8;
 	var _offset = 0;
@@ -222,5 +229,100 @@ function palette_pepfilter(name = "")
 		}
 		return false;
 	}
+	return false;
+}
+
+function scr_meeting(_x,_y,_obj) {
+	var old_x = x;
+	var old_y = y;
+	x = _x;
+	y = _y;
+	switch (_obj) {
+		case obj_solid:
+			ds_list_clear(global.instancelist);
+			var num = instance_place_list(x, y, obj_solid, global.instancelist, false);
+			var _collided = false;
+			for (var i = 0; i < num; i++)
+			{
+				var b = ds_list_find_value(global.instancelist, i);
+				if (instance_exists(b))
+				{
+					switch (b.object_index)
+					{
+						case obj_invertedplatform:
+							if (y < old_y)
+							{
+								ds_list_clear(global.instancelist);
+								num = instance_place_list(x, y, obj_invertedplatform, global.instancelist, false);
+								_collided = false;
+								for (var i = 0; i < num; i++)
+								{
+									var b = ds_list_find_value(global.instancelist, i);
+									if (id != b.id && !place_meeting(x, old_y, b) && place_meeting(x, y, b))
+									{
+										_collided = true;
+									}
+								}
+								ds_list_clear(global.instancelist);
+								if (_collided)
+								{
+									x = old_x;
+									y = old_y;
+									return true;
+								}
+							}
+							break;
+						case obj_ghostwall:
+							if (object_get_parent(id.object_index) == obj_player) {
+								if (state != states.ghost)
+								{
+									_collided = true;
+								}
+							}
+							break;
+						case obj_mach3solid:
+							if (object_get_parent(id.object_index) == obj_player) {
+								if (state != states.mach3 && (state != states.machslide || sprite_index != spr_mach3boost) && (state != states.chainsaw || tauntstoredstate != states.mach3))
+								{
+									_collided = true;
+								}
+							}
+							break;
+						default:
+							_collided = true;
+					}
+					var par = object_get_parent(b.object_index);
+					if (object_get_parent(id.object_index) == obj_player) {
+						if ((state == states.freefall || state == states.ratmountbounce || state == states.ratmountgroundpound) && vsp >= 0 && (par == obj_destructibles || par == obj_bigdestructibles || par == obj_deadjohnparent || par == obj_destroyable3 || par == obj_destroyable))
+						{
+							_collided = false;
+							instance_destroy(b);
+						}
+					}
+				}
+				if (_collided)
+				{
+					break;
+				}
+			}
+			ds_list_clear(global.instancelist);
+			if (_collided)
+			{
+				x = old_x;
+				y = old_y;
+				return true;
+			}
+			break;
+		default:
+			if (place_meeting(x, y, _obj))
+			{
+				x = old_x;
+				y = old_y;
+				return true;
+			}
+			break;
+	}
+	x = old_x;
+	y = old_y;
 	return false;
 }

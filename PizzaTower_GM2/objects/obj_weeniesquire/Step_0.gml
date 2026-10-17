@@ -53,7 +53,7 @@ switch (state)
 				instance_destroy();
 			}
 		}
-		if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
+		if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
 		{
 			state = states.stun;
 			stunned = 80;

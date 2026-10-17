@@ -1,6 +1,6 @@
 image_speed = 0.35;
 hsp = image_xscale * 10;
-if ((x + hsp) > room_width || (x + hsp) < 0 || (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
+if ((x + hsp) > room_width || (x + hsp) < 0 || (scr_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x + sign(hsp), y, obj_slope)))
 {
 	image_xscale *= -1;
 }

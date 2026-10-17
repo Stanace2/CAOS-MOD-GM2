@@ -1,10 +1,16 @@
 function scr_solid(_x, _y)
 {
-	var old_x = x;
+	var old_x = x; 
 	var old_y = y;
+	if (scr_meeting(x + (x - _x) * -1, y + (y - _y) * -1, obj_solid))
+	{
+		x = old_x;
+		y = old_y;
+		return true;
+	}
 	x = _x;
 	y = _y;
-	if (place_meeting(x, y, obj_solid))
+	if (scr_meeting(x, y, obj_solid))
 	{
 		x = old_x;
 		y = old_y;

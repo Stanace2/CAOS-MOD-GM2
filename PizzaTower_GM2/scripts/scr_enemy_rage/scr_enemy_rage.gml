@@ -20,7 +20,7 @@ function scr_enemy_rage()
 				{
 					instance_destroy();
 				}
-				if (place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
+				if (scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !place_meeting(x + hsp, y, obj_slope))
 				{
 					state = states.stun;
 					stunned = 100;
@@ -237,7 +237,7 @@ function scr_enemy_rage()
 			{
 				instance_destroy();
 			}
-			if ((place_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !scr_slope()) || slope_buffer <= 0)
+			if ((scr_meeting(x + hsp, y, obj_solid) && !place_meeting(x + hsp, y, obj_destructibles) && !scr_slope()) || slope_buffer <= 0)
 			{
 				slope_buffer = 8;
 				state = states.stun;
