@@ -1,6 +1,6 @@
 with (obj_solid)
 {
-	if (object_index == obj_invertedplatform || object_index == obj_solid || object_index == obj_secretbigblock || object_index == obj_secretblock || object_index == obj_secretmetalblock) {
+	if (object_index == obj_onewaysolid || object_index == obj_invertedplatform || object_index == obj_solid || object_index == obj_secretbigblock || object_index == obj_secretblock || object_index == obj_secretmetalblock) {
 		visible = other.showcollisions;
 		depth = -999;
 	}

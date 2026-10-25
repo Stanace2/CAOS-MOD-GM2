@@ -193,9 +193,11 @@ function scr_player_handstandjump()
 	}
 	if (grounded && scr_solid(x + xscale, y) && !place_meeting(x + sign(hsp), y, obj_destructibles) && (!place_meeting(x + sign(hsp), y, obj_slope) || scr_solid_slope(x + sign(hsp), y)))
 	{
+		trace("hcon");
 		var _bump = ledge_bump((vsp >= 0) ? 32 : 22);
 		if (_bump)
 		{
+			trace("hpeform");
 			fmod_event_one_shot_3d("event:/sfx/pep/splat", x, y);
 			jumpstop = true;
 			state = states.jump;

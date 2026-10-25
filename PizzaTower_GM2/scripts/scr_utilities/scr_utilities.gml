@@ -54,7 +54,7 @@ function try_solid(_xspd, _yspd, _obj, _iteration_count)
 	{
 		x += _xspd;
 		y += _yspd;
-		if (!scr_solid(x, y))
+		if (!scr_solid(x, y, true))
 		{
 			n = i + 1;
 			break;
@@ -103,7 +103,7 @@ function ledge_bump(_iteration_count, _xspd = 4)
 	{
 		y -= ty;
 		x += xscale;
-		if (scr_solid(x, y))
+		if (scr_solid(x, y, true))
 		{
 			x = old_x;
 			y = old_y;

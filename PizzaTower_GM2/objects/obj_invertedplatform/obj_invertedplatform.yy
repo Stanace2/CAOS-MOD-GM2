@@ -7,7 +7,7 @@
     "path": "sprites/spr_invertedplatform/spr_invertedplatform.yy",
   },
   "solid": false,
-  "visible": true,
+  "visible": false,
   "managed": true,
   "spriteMaskId": null,
   "persistent": false,

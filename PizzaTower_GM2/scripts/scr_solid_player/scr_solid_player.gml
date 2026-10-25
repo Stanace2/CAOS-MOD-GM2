@@ -14,21 +14,66 @@ function scr_solid_player(_x, _y)
 		{
 			switch (b.object_index)
 			{
+				case obj_onewaysolid:
+					if (place_meeting(x, y, obj_onewaysolid))
+					{
+						if (x < old_x && b.image_xscale == -1)
+						{
+							ds_list_clear(global.subinstancelist);
+							num = instance_place_list(x, y, obj_onewaysolid, global.subinstancelist, false);
+							_collided = false;
+							for (var i = 0; i < num; i++)
+							{
+								var b = ds_list_find_value(global.subinstancelist, i);
+								if (id != b.id && !place_meeting(old_x, y, b) && place_meeting(x, y, b)) {
+									_collided = true;
+								}
+							}
+							ds_list_clear(global.subinstancelist);
+							if (_collided)
+							{
+								x = old_x;
+								y = old_y;
+								return true;
+							}
+						}
+						if (x > old_x && b.image_xscale == 1)
+						{
+							ds_list_clear(global.subinstancelist);
+							num = instance_place_list(x, y, obj_onewaysolid, global.subinstancelist, false);
+							_collided = false;
+							for (var i = 0; i < num; i++)
+							{
+								var b = ds_list_find_value(global.subinstancelist, i);
+								if (id != b.id && !place_meeting(old_x, y, b) && place_meeting(x, y, b)) {
+									_collided = true;
+								}
+							}
+							ds_list_clear(global.subinstancelist);
+							if (_collided)
+							{
+								x = old_x;
+								y = old_y;
+								return true;
+							}
+						}
+					}
+					break;
 				case obj_invertedplatform:
 					if (y < old_y && place_meeting(x, y, obj_invertedplatform))
 					{
-						ds_list_clear(global.instancelist);
-						num = instance_place_list(x, y, obj_invertedplatform, global.instancelist, false);
+						ds_list_clear(global.subinstancelist);
+						num = instance_place_list(x, y, obj_invertedplatform, global.subinstancelist, false);
 						_collided = false;
 						for (var i = 0; i < num; i++)
 						{
-							var b = ds_list_find_value(global.instancelist, i);
+							var b = ds_list_find_value(global.subinstancelist, i);
 							if (!place_meeting(x, old_y, b) && place_meeting(x, y, b))
 							{
 								_collided = true;
 							}
 						}
-						ds_list_clear(global.instancelist);
+						ds_list_clear(global.subinstancelist);
 						if (_collided)
 						{
 							x = old_x;

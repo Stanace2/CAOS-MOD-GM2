@@ -458,6 +458,7 @@ function c_Createcommands() {
 					create_record("Error: Invalid value 'Value'","error");
 					exit;
 				}
+		
 				_val = embedded_variable(_val);
 				if (_val == undefined) {
 					create_record("Error: Embedded variable not found","error");
@@ -520,6 +521,7 @@ function c_Createcommands() {
 			{
 				character = "P";
 				ispeppino = true;
+				characterID = characters.dos;
 				scr_characterspr();
 			}
 			offload_arr = arr;
@@ -529,11 +531,6 @@ function c_Createcommands() {
 			obj_player1.targetRoom = Realtitlescreen;
 			obj_player2.targetRoom = Realtitlescreen;
 			room = Realtitlescreen;
-			with (obj_player1)
-			{
-				character = "P";
-				scr_characterspr();
-			}
 			global.leveltosave = noone;
 			global.leveltorestart = noone;
 			scr_playerreset();
@@ -1362,9 +1359,38 @@ function c_Createcommands() {
 			exit;
 		}
 		
+		if (_value == "true")
+			_value = 1;
+		
+		if (_value == "false")
+			_value = 0;
+		if (string_lettersdigits(_value) == "") {
+			create_record("Error: Invalid value 'Value'","error");
+			exit;
+		}
+		
+		_value = embedded_variable(_value);
+		if (_value == undefined) {
+			create_record("Error: Embedded variable not found","error");
+			exit;
+		}
+		if (get_number_string(_value) != "")
+			_value = get_number_string(_value);
+		
 		if (variable_global_exists(_name)) {
 			global.sv_cheats = true;
-			create_record(concat("Global variable ",_name," set to ",_value),"normal");
+			var _error = false;
+			try 
+			{
+				variable_global_set(_name, _value);
+			}
+			catch ( _exception)
+			{
+				create_record(concat("Error: ", _exception.message),"error");
+				_error = true;
+			}
+			if (!_error)
+				create_record(concat("Global variable ",_name," set to ",_value),"normal");
 		}
 		else
 			create_record("Error: No global variable under that name","error");

@@ -95,7 +95,7 @@ function scr_collide()
 			}
 		}
 	}
-	if (vsp < 10)
+	if (vsp < 10 && !grounded)
 	{
 		vsp += grav;
 	}

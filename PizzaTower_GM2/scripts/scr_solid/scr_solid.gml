@@ -1,20 +1,31 @@
-function scr_solid(_x, _y)
+function scr_solid(_x, _y,_old = false,_slope = true)
 {
 	var old_x = x; 
 	var old_y = y;
-	if (scr_meeting(x + (x - _x) * -1, y + (y - _y) * -1, obj_solid))
-	{
-		x = old_x;
-		y = old_y;
-		return true;
-	}
-	x = _x;
-	y = _y;
-	if (scr_meeting(x, y, obj_solid))
-	{
-		x = old_x;
-		y = old_y;
-		return true;
+	if (!_old) {
+		if (scr_meeting(x + (x - _x) * -1, y + (y - _y) * -1, obj_solid))
+		{
+			x = old_x;
+			y = old_y;
+			return true;
+		}
+		x = _x;
+		y = _y;
+		if (scr_meeting(x, y, obj_solid))
+		{
+			x = old_x;
+			y = old_y;
+			return true;
+		}
+	} else {
+		x = _x;
+		y = _y;
+		if (place_meeting(x, y, obj_solid))
+		{
+			x = old_x;
+			y = old_y;
+			return true;
+		}
 	}
 	if (y > old_y && place_meeting(x, y, obj_platform))
 	{
@@ -36,11 +47,13 @@ function scr_solid(_x, _y)
 			return true;
 		}
 	}
-	if (check_slope(obj_slope))
-	{
-		x = old_x;
-		y = old_y;
-		return true;
+	if (_slope) {
+		if (check_slope(obj_slope))
+		{
+			x = old_x;
+			y = old_y;
+			return true;
+		}
 	}
 	x = old_x;
 	y = old_y;

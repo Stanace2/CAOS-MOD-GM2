@@ -8,6 +8,8 @@ function scr_chaos_restart() {
 	*/
     global.friendShip = 0
     global.ktoppingoal = 0
+	global.oneway = 1;
+	global.onewayvertical = 1;
     //scr_settoppingoal()
     with (obj_player)
     {

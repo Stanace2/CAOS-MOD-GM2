@@ -22,8 +22,11 @@ function scr_wmp_katana()
         owbc = true
     var cockblock = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_destructibles, 0, 1)  
     var cockblock2 = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_slope, 0, 1)  
-    var checkclash = ((wall != obj_grindrailslope && wall != noone && wall.object_index != obj_invertedplatform && (cockblock == -4 || cockblock == 4) && (cockblock2 == -4 || cockblock2 == 4)) || owbc)  
-    if (checkclash && floor(image_index) < 2 && sprite_index != spr_wethamclash && grounded && (!(place_meeting(x, (y + 1), obj_slope))))  
+    var checkclash = ((wall != obj_grindrailslope && wall != noone && wall.object_index != obj_onewaysolid && wall.object_index != obj_invertedplatform && (cockblock == -4 || cockblock == 4) && (cockblock2 == -4 || cockblock2 == 4)) || owbc)  
+    var checkoneway = false;
+	if (wall != noone)
+			checkoneway = wall.object_index == obj_onewaysolid && wall.image_xscale == xscale;
+	if ((checkclash || checkoneway) && floor(image_index) < 2 && sprite_index != spr_wethamclash && grounded && (!(place_meeting(x, (y + 1), obj_slope))))  
     {  
         if (xscale == 1)  
             instance_create(wall.bbox_left, (y - 10), obj_bumpeffect)  

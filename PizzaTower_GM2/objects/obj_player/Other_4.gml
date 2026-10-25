@@ -23,6 +23,8 @@ if (sprite_index == spr_wm_balltochomp)
     state = states.freefall
     //scr_wm_dobombdive(true)  
 }
+global.oneway = 1;
+global.onewayvertical = 1;
 if (room == timesuproom)
 {
 	scale_xs = 1;

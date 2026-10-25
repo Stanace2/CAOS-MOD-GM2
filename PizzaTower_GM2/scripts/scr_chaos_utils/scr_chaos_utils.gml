@@ -90,8 +90,8 @@ function scr_displaydata(_display)
     draw_set_halign(fa_left)
     draw_set_valign(fa_top)
 	var _Iplat = noone;
-	if instance_exists(obj_invertedplatform)
-		_Iplat = instance_nearest(x,y,obj_invertedplatform);
+	if instance_exists(obj_onewaysolid)
+		_Iplat = instance_nearest(x,y,obj_onewaysolid);
 	var _platext = "";
 	if _Iplat != noone
 		_platext = concat("xp: ", _Iplat.x, " yp: ", _Iplat.y)
@@ -116,7 +116,7 @@ function scr_displaydata(_display)
 		concat("imageindex: ", image_index),
 		concat("sv_cheats: ", global.sv_cheats),
 		concat("obj: ", object_get_name(object_index)),
-		_platext
+		concat("global oneway: ", global.oneway)
 	]
 	var _padding = 8;
 	var _offset = 0;
@@ -249,21 +249,66 @@ function scr_meeting(_x,_y,_obj) {
 				{
 					switch (b.object_index)
 					{
+						case obj_onewaysolid:
+							if (place_meeting(x, y, obj_onewaysolid))
+							{
+								if (x < old_x && b.image_xscale == -1)
+								{
+									ds_list_clear(global.subinstancelist);
+									num = instance_place_list(x, y, obj_onewaysolid, global.subinstancelist, false);
+									_collided = false;
+									for (var i = 0; i < num; i++)
+									{
+										var b = ds_list_find_value(global.subinstancelist, i);
+										if (id != b.id && !place_meeting(old_x, y, b) && place_meeting(x, y, b)) {
+											_collided = true;
+										}
+									}
+									ds_list_clear(global.subinstancelist);
+									if (_collided)
+									{
+										x = old_x;
+										y = old_y;
+										return true;
+									}
+								}
+								if (x > old_x && b.image_xscale == 1)
+								{
+									ds_list_clear(global.subinstancelist);
+									num = instance_place_list(x, y, obj_onewaysolid, global.subinstancelist, false);
+									_collided = false;
+									for (var i = 0; i < num; i++)
+									{
+										var b = ds_list_find_value(global.subinstancelist, i);
+										if (id != b.id && !place_meeting(old_x, y, b) && place_meeting(x, y, b)) {
+											_collided = true;
+										}
+									}
+									ds_list_clear(global.subinstancelist);
+									if (_collided)
+									{
+										x = old_x;
+										y = old_y;
+										return true;
+									}
+								}
+							}
+							break;
 						case obj_invertedplatform:
 							if (y < old_y)
 							{
-								ds_list_clear(global.instancelist);
-								num = instance_place_list(x, y, obj_invertedplatform, global.instancelist, false);
+								ds_list_clear(global.subinstancelist);
+								num = instance_place_list(x, y, obj_invertedplatform, global.subinstancelist, false);
 								_collided = false;
 								for (var i = 0; i < num; i++)
 								{
-									var b = ds_list_find_value(global.instancelist, i);
+									var b = ds_list_find_value(global.subinstancelist, i);
 									if (id != b.id && !place_meeting(x, old_y, b) && place_meeting(x, y, b))
 									{
 										_collided = true;
 									}
 								}
-								ds_list_clear(global.instancelist);
+								ds_list_clear(global.subinstancelist);
 								if (_collided)
 								{
 									x = old_x;
