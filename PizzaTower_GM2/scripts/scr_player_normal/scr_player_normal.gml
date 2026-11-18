@@ -1,12 +1,15 @@
 function state_player_normal()
 {
+	move = key_left + key_right;
+	if (sprite_index = spr_player_grabbingmove)
+		return;
 	switch characterID
     {
 		case characters.dos:
 			scr_dos_normal();
 			return;
         case characters.wm:
-            scr_wmp_normal()
+            scr_wmp_normal();
             return;
     }
 	
@@ -16,7 +19,6 @@ function state_player_normal()
 	var deccel = 0.1;
 	var jumpspeed = -11;
 	mach2 = 0;
-	move = key_left + key_right;
 	skateboarding = false;
 	momemtum = false;
 	jumpstop = false;

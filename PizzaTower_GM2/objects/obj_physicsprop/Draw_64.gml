@@ -1,3 +1,5 @@
+if (false)
+	return;
 draw_set_font(lang_get_font("smallfont"))
 draw_set_halign(fa_right)
 draw_set_valign(fa_top)
@@ -13,7 +15,10 @@ var _arr = [
 	concat("bounciness: ", bounciness),
 	concat("bounce_entropy: ", bounce_entropy),
 	concat("v_momentum: ", v_momentum),
-	concat("h_momentum: ", h_momentum)
+	concat("h_momentum: ", h_momentum),
+	concat("push_speed: ", push_speed),
+	concat("hp: ", phys_hp),
+	concat("rotation: ", rot)
 ]
 var _padding = 8;
 var _offset = 0;

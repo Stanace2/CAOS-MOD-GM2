@@ -1,6 +1,22 @@
 function scr_chaos_varinit() {
 	#macro PLAYER_STUNNED (state == states.antigrav || state == states.fireass || state == states.backbreaker || state == states.hurt || state == states.slipbanan || state == states.freefallland || state == states.crouchjump || state == states.bump || state == states.parry || state == states.machslide)
 	#macro PLAYER_LOCK (state == states.tube || state == states.backtohub || state == states.transitioncutscene || state == states.door || state == states.secretportal || state == states.actor || state == states.comingoutdoor || state == states.animation)
+	#macro PLAYER_LIGHT_UN ((state == states.jump && sprite_index == spr_playerN_noisebombspinjump) || (ghostdash && sprite_index != spr_ghostidle) || state == states.machcancel || state == states.slipbanan || state == states.rideweenie || state == states.trickjump || state == states.ratmountbounce || state == states.noisecrusher || (state == states.pogo && pogochargeactive == true))
+	#macro PLAYER_HEAVY_UN (obj_player1.ghostdash == true && obj_player1.ghostpepper >= 3)
+	#macro PLAYER_NORMAL (state == states.normal || state == states.jump || state == states.crouch || state == states.crouchjump)
+	#macro PLAYER_LIGHT_VCU ((state == states.jump || state == states.machcancel || state == states.unknown300 || state == states.ratmountjump || state == states.unknown301 || state == states.mach3 || state == states.machcancel || state == states.mach2 || state == states.antigrav || state == states.pogo || (state == states.bombpepup && bombup_dir == -1) || state == states.punch || state == states.climbwall || state == states.fireass || state == states.Sjump || state == states.unknown302 || state == states.cheeseballclimbwall || state == states.mach3 || state == states.machcancel || (state == states.punch && (sprite_index == spr_breakdanceuppercut || sprite_index == spr_breakdanceuppercutend))) || PLAYER_LIGHT_UN) && vsp <= 0.5
+	#macro PLAYER_LIGHT_VU (((state == states.climbwall || state == states.punch && (sprite_index == spr_breakdanceuppercut || sprite_index == spr_breakdanceuppercutend)) || PLAYER_LIGHT_UN) && (vsp <= 0.5))
+	#macro PLAYER_LIGHT_VCD ((state == states.knightpep || (characterID == characters.wm && state == states.freefall) || sprite_index == spr_lonegustavo_groundpoundstart || state == states.ratmountbounce || state == states.machcancel || sprite_index == spr_lonegustavo_groundpound || state == states.jetpackjump || state == states.firemouth || state == states.slipbanan || state == states.superslam || state == states.hookshot || (state == states.bombpepup && bombup_dir == 1)) || PLAYER_LIGHT_UN) && vsp > 0
+	#macro PLAYER_LIGHT_VD ((state == states.freefall || state == states.superslam || state == states.freefallland || state == states.ratmountgroundpound || (state == states.slipbanan && vsp >= 10)) || (state == states.ratmountbounce || (characterID == characters.wm && state == states.freefall) || sprite_index == spr_lonegustavo_groundpoundstart || sprite_index == spr_lonegustavo_groundpound) || PLAYER_LIGHT_UN) && vsp > 0
+	#macro PLAYER_LIGHT_HC (PLAYER_LIGHT_UN)
+	#macro PLAYER_LIGHT_H ((state == states.hurt && thrown == true) || ((characterID == characters.wm && (state == states.dynamite || sprite_index == spr_dive || state == states.climbwall || sprite_index == spr_mach || sprite_index == spr_walljumpstart || sprite_index == spr_wm_roll)) || state == states.trashroll || state == states.unknown301 || state == states.boxxedpepspin || ratmount_movespeed >= 12 || state == states.ratmountpunch || state == states.ratmounttumble || state == states.punch || state == states.handstandjump || state == states.ratmountattack || state == states.lungeattack || state == states.cheeseball || state == states.bombpepside || state == states.rocket || state == states.shotgundash || state == states.faceplant || state == states.slipnslide || state == states.tacklecharge || sprite_index == spr_barrelroll || sprite_index == spr_barrelslipnslide || state == states.chainsawbump || state == states.mach3 || state == states.machcancel || state == states.knightpep || (state == states.boxxedpepjump && boxxeddash) || (state == states.boxxedpep && boxxeddash) || state == states.machroll || state == states.knightpepslopes || state == states.knightpepattack || state == states.tumble || state == states.machcancel || state == states.hookshot || state == states.shoulderbash) || PLAYER_LIGHT_UN)
+	#macro PLAYER_HEAVY_VCU (PLAYER_HEAVY_UN)
+	#macro PLAYER_HEAVY_VU (PLAYER_HEAVY_UN)
+	#macro PLAYER_HEAVY_VCD (state == states.freefall || state == states.superslam || state == states.freefallland || state == states.slipbanan || (state == states.ratmountbounce && vsp > 0) || PLAYER_HEAVY_UN) && vsp > 0
+	#macro PLAYER_HEAVY_VD (state == states.ratmountbounce || (characterID == characters.dos && state == states.freefall && freefallsmash >= 10) || PLAYER_HEAVY_UN) && vsp > 0
+	#macro PLAYER_HEAVY_HC (PLAYER_HEAVY_UN)
+	#macro PLAYER_HEAVY_H (obj_player1.state == states.mach3 || obj_player1.state == states.mach3 || (obj_player1.ghostdash == true && obj_player1.ghostpepper >= 3) || obj_player1.ratmount_movespeed >= 12 || obj_player1.state == states.rocket || obj_player1.state == states.knightpepslopes || obj_player1.state == states.shoulderbash || PLAYER_HEAVY_UN)
+	#macro PLAYER_FIRE (global.noisejetpack || (noisepizzapepper && sprite_index == spr_playerN_noisebombspinjump) || state == states.firemouth || state == states.jetpackjump)
 	
 	// Onewaywalls
 	global.oneway = 1
@@ -17,10 +33,13 @@ function scr_chaos_varinit() {
 	displaydata = 0
 	debugmarkers = [0,0,0,0]
 	input_buffer_chaos = 0
+	// Universal
 	// 0 Donisha 1 WM 2 Stefano 3 Cezar 4 Cleo 5 Acexby 10 fakeDonisha
-	// 6 Wunderly 7 Wendy 8 ???
+	// 6 Wunderly 7 Wendy 8 Dahlia
 	// For playable pep and noise 11 Pep 12 Noise
 	characterID = characters.dos
+	grabbing_phys = false;
+	phys_ID = -1;
 	
 	// ==========Donisha's variables==========
 	snaphold = 0  

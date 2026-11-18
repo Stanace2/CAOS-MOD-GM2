@@ -25,6 +25,7 @@ if (sprite_index == spr_wm_balltochomp)
 }
 global.oneway = 1;
 global.onewayvertical = 1;
+grabbing_phys = false;
 if (room == timesuproom)
 {
 	scale_xs = 1;

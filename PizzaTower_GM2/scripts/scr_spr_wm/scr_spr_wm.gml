@@ -1,4 +1,6 @@
 function scr_spr_wm() {
+	// Phys kick
+	spr_kickdown_finishingblow = spr_player_Sjumpprep
 	// Roll
 	spr_wm_roll = spr_wethamroll
 	spr_w_lonjump = spr_wetham_longjump

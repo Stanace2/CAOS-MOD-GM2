@@ -11,23 +11,55 @@ function physics_create() {
 	force = 0;
 	bounciness = 0.5; // 0 to 1
 	bounce_entropy = 0;
-	endurance = 1;
 	terminal_v = 20;
 	v_momentum = 0;
 	h_momentum = 0;
 	airdrag = 0.01;
 	phys_friction = 0.3;
+	push_speed = 0;
+	push_player = noone;
+	on_slope = noone;
+	pushable = true;
+	thrown = 0;
+	material = "none"; // bricks | metal
+	phys_hp = -1;
+	fragility = 10;
+	drop = noone;
+	debris = spr_metalblockdebris;
 	has_physics = true;
+	can_rotate = true;
+	rot = 0;
+	pr = 0;
+	rotation_step = 90;
+	phys_solid = true;
+	grabbable = false;
+	grabbed = false;
+	dropped = false;
+	tossed = 0;
+	collide_enemy = true;
+	solid_inst = noone;
+	phys_parent = noone;
+	hurtbox_collisions = [obj_spike, obj_water, obj_current, obj_boilingsauce, obj_canonexplosion, obj_minijohn_hitbox, obj_peasantohitbox, obj_hurtbox, obj_baddiehurtbox];
+	hurtbox_collided = [];
 }
 
 function physics_calculate() {
+	if (grabbed) {
+		if (obj_player1.state != states.grab && obj_player1.state != states.finishingblow) {
+			grabbed = false;
+		} else
+			return;
+	}
 	terminal_v = mass * 20;
 	if (!grounded) {
 		hsp = Approach(hsp, 0, airdrag);
 	} else
 		hsp = Approach(hsp, 0, phys_friction);
-	if (vsp < terminal_v && !grounded)
-		vsp += mass * grav;
+	if (!tossed) {
+		if (vsp < terminal_v && !grounded)
+			vsp += mass * grav;
+	} else
+		vsp = 0;
 	if (hsp != 0)
 		force = abs(hsp) * mass;
 	else
@@ -36,46 +68,492 @@ function physics_calculate() {
 		weight = abs(vsp) * mass;
 	else
 		weight = 0;
+	h_momentum = Approach(h_momentum, 0, phys_friction);
 	
+	var _vd = sign(vsp);
+	if (_vd == 0)
+		_vd = sign(v_momentum);
 	if (scr_solid(x, y + vsp,0,0))
-		v_momentum = max(abs(vsp), abs(v_momentum)) * sign(vsp);
+		v_momentum = max(abs(vsp), abs(v_momentum)) * _vd;
 	if ((scr_solid(x, y - 1,0,0) || scr_solid(x, y + 1,0,0)) && v_momentum != 0) {
 		inject_physics(instance_place(x,y + sign(v_momentum), obj_solid));
 		vsp = physics_bounce("v_momentum");
 		v_momentum = 0;
 	}
+	var _hd = sign(hsp);
+	if (_hd == 0)
+		_hd = sign(h_momentum);
 	if (scr_solid(x + hsp, y,0,0)) 
-		h_momentum = max(abs(hsp), abs(h_momentum)) * sign(hsp);
+		h_momentum = max(abs(hsp), abs(h_momentum)) * _hd;
 	if ((scr_solid(x - 1, y,0,0) || scr_solid(x + 1, y,0,0)) && h_momentum != 0) {
 		inject_physics(instance_place(x + sign(h_momentum),y, obj_solid));
 		hsp = physics_bounce("h_momentum");
-		h_momentum = 0;
+	}
+	
+	var _coltarget = object_index;
+	if (phys_solid)
+		_coltarget = phys_parent.object_index;
+	
+	if ((place_meeting(x + hsp ,y,_coltarget) || place_meeting(x,y + vsp,_coltarget)) && !phys_solid && !place_meeting(x,y,_coltarget)) {
+		for (var j = 0; j < 2; ++j) {
+			var _ih = 0;
+			var _iv = 0;
+			if (j == 0)
+				_ih = hsp;
+			else
+				_iv = vsp;
+			var _col = ds_list_create();
+			var _physprop = instance_place_list(x + _ih,y + _iv,obj_physicsprop,_col,false)
+			if (_physprop > 0) {
+				for (var i = 0; i < _physprop; ++i)
+			    {
+					if (!ds_list_find_value(_col, i).phys_solid) {
+						h_momentum = max(hsp, h_momentum);
+						v_momentum = max(vsp, v_momentum);
+				        inject_physics(ds_list_find_value(_col, i));
+						vsp = physics_bounce("v_momentum");
+						hsp = physics_bounce("h_momentum");
+						v_momentum = 0;
+					}
+			    }
+			}
+			ds_list_destroy(_col);
+		}
+	}
+	if ((place_meeting(x,y,_coltarget) || place_meeting(x,y,obj_solid)) && !phys_solid) {
+		if (vsp >= -1 && vsp <= 1)
+			vsp = random_range(-15,15);
+		if (hsp == 0)
+			hsp = random_range(-15,15);
 	}
 	
 	if scr_slope() {
 		var _slope = instance_place(x, y + 1, obj_slope);
-		if (_slope != noone) {
+		if (_slope != noone && !scr_meeting(x, y + 1, obj_solid)) {
+			on_slope = _slope;
 			var _a = abs(_slope.image_xscale);
 			var _b = abs(_slope.image_yscale);
 			var _h = sqrt(power(_a,2) + power(_b,2));
 			var _ba = arccos((power(_a,2) + power(_h,2) - power(_b,2)) / (2 * _a * _h)) * (180 / pi);
-			var _sspeed = 0.25 * ((grav * sin(_ba)) + ((mass * grav) / (1 + phys_friction))) * _slope.image_xscale * -1;
+			var _sspeed = 0.25 * ((grav * sin(_ba)) + ((1 + phys_friction) / (mass * 0.5))) * sign(_slope.image_xscale) * -1;
 			trace(_sspeed);
-			if (_sspeed > 0.01 && abs(hsp) < terminal_v)
+			if (abs(_sspeed) > phys_friction && abs(hsp) < terminal_v)
 				hsp += _sspeed;
 		}
+	} else if (on_slope != noone) {
+		on_slope = noone;
 	}
 	
 	physics_player();
+	physics_baddie();
+	physics_hurtbox();
+	
+	if (phys_hp == 0 && phys_hp != -1) {
+		instance_destroy();
+		if (phys_parent != noone)
+			instance_destroy(phys_parent);
+	}
+	
+	if (can_rotate) {
+		if (grounded && pr % rotation_step != 0) {
+			var _q = rotation_step;
+			for (var i = 0; i < (360/rotation_step); i++) {
+				if (pr <= _q) {
+					pr = _q;
+					break
+				}
+				_q += rotation_step;
+			}
+		}
+		if (!grounded) {
+			pr += abs(hsp);
+			if abs(vsp > 4)
+				pr += 0.5;
+		}
+		if (pr > 359)
+			pr = 0
+		var _ad = angle_difference(rot, pr);
+		rot -= min(abs(_ad), 25) * sign(_ad);
+	}
+	
+	if (tossed > 0)
+		tossed--;
+	
+	if (abs(hsp) > 8 || abs(vsp) > 15) {
+		with (obj_destructibles)
+	    {
+	        if (place_meeting((x - other.hsp), y, other) || place_meeting((x + 1), y, other) || place_meeting((x - 1), y, other) || place_meeting(x, (y + other.vsp), other) || place_meeting(x, (y + 1), other) || place_meeting(x, (y - 1), other))
+	            instance_destroy();
+	    }
+	}
 }
 
 function physics_player() {
 	if instance_exists(obj_player) {
-		with (obj_player1) {
-			var _slow = (state == states.normal || state == states.jump || state == states.crouchjump || state == states.crouch || state == states.tumble)
-			var _fastlight = (state == states.tumble || state == states.mach2 || state == states.mach2)
-			if (place_meeting(x + xscale,y,other)) {
-				
+		with (obj_player) {
+			if (other.tossed > 0)
+				return;
+			if (!place_meeting(x,y,other) && other.dropped) {
+				other.dropped = false;
+			}
+			if (place_meeting(x,y,other) && other.dropped) {
+				return;
+			}
+			if (place_meeting(x,y,other) && other.phys_solid) {
+				other.hsp = 11 * xscale;
+				if (y > other.y + 64)
+					other.vsp = 11;
+				else
+					other.vsp = -11;
+				state = states.bump;
+				sprite_index = spr_bump;
+			}
+			if (other.grabbable && !other.phys_solid) {
+				var wm = (characterID == characters.wm && state == states.punch)
+				if (state == states.handstandjump || wm) {
+					if place_meeting(x,y,other) {
+						other.grabbed = true;
+						other.pr = 0;
+						other.rot = 0;
+						other.hsp = 0;
+						other.vsp = 0;
+						grabbing_phys = true;
+						phys_ID = other.id;
+						sprite_index = spr_haulingstart;
+						image_index = 0;
+						hsp = 0;
+						vsp = 0;
+						if (!grounded) {
+							jumpstop = true;
+							vsp = -11;
+						}
+						state = states.grab;
+					}
+					return;
+				}
+			}
+			if (PLAYER_NORMAL && other.phys_solid) {
+				if (other.pushable && state != states.crouch && state != states.crouchjump) {
+					if (other.push_player != noone) {
+						trace(concat("Height: ", abs(bbox_top - bbox_bottom + 1)))
+						if (other.on_slope != noone) {
+							if (y + abs(bbox_top - bbox_bottom) > other.bbox_bottom - 2) {
+								// Character is above 14 pixels from center of the prop
+								// Heigth is 46 pixels
+								y = other.bbox_bottom - abs(bbox_top - bbox_bottom) - 2;
+							}
+						}
+						var i = 0;
+						var old_x = x;
+						while (!place_meeting(x + xscale,y,other) && i < abs(bbox_right - bbox_left)) {
+							i++;
+							x += xscale;
+							if (i == abs(bbox_right - bbox_left)) {
+								x = old_x;
+							}
+						}
+						if (move != xscale || move == 0 || !place_meeting(x + xscale,y,other))
+						{
+							if (other.push_player != noone) {
+								other.push_speed = 0;
+								other.push_player = noone;
+								if (sprite_index == spr_player_grabbingmove) {
+									if state = states.normal
+										sprite_index = spr_idle;
+									else
+										sprite_index = spr_fall;
+								}
+							}
+						}
+						other.hsp = other.push_speed * xscale;
+					}
+					if (place_meeting(x + xscale,y,other)) {
+						if (move == xscale) {
+							if (other.push_player == noone) {
+								other.push_player = id;
+								if (state != states.crouch && state != states.crouchjump)
+									sprite_index = spr_player_grabbingmove;
+							}
+							var _crouch = (state == states.crouch || state == states.crouchjump);
+							var _bs = 7;
+							if (_crouch)
+								_bs = 4;
+							var _res = _bs / (other.mass * (1 + (other.phys_friction * other.grav)));
+							if (_res > _bs)
+								_res = _bs;
+							other.push_speed = Approach(other.push_speed, _res, 0.5);
+						}
+					}
+				} else {
+					if (place_meeting(x + hsp,y,other)) {
+						with (other) {
+							hsp = other.hsp;
+							physics_bounce("hsp");
+						}
+					}
+					if (place_meeting(x,y + vsp,other)) {
+						with (other) {
+							vsp = other.vsp;
+							physics_bounce("vsp");
+						}
+					}
+					with (other) {
+						if (place_meeting(x + hsp,y,other)) {
+							physics_bounce("hsp");
+							with (other) {
+								state = states.bump;
+								sprite_index = spr_bump;
+								image_index = 0;
+								hsp = other.hsp;
+							}
+						}
+						if (place_meeting(x,y + vsp,other)) {
+							physics_bounce("vsp");
+							with (other) {
+								state = states.bump;
+								sprite_index = spr_bump;
+								image_index = 0;
+								vsp = other.vsp;
+							}
+						}
+					}
+				}
+			} else if (other.thrown == 0) {
+				var _bump = false;
+				if (other.mass >= 2 && abs(hsp) < 12) {
+					_bump = true;
+				}
+				if (other.mass >= 3 && abs(hsp) < 16) {
+					_bump = true;
+				}
+				if (other.mass >= 4) {
+					_bump = true;
+				}
+				if !(_bump) {
+					var _helper = 0;
+					if (PLAYER_HEAVY_H || PLAYER_HEAVY_HC)
+						_helper = 15;
+					if (place_meeting(x + hsp + (_helper * sign(hsp)),y,other)) {
+						if ((other.material == "bricks" && (PLAYER_LIGHT_UN || PLAYER_LIGHT_HC || PLAYER_LIGHT_H)) || (other.material == "metal" && (PLAYER_HEAVY_UN || PLAYER_HEAVY_H || PLAYER_HEAVY_HC))) {
+					
+						} else {
+							with (other) {
+								thrown = 10;
+								hsp = other.hsp + (random_range(0, 5) * sign(other.hsp));
+								if (other.vsp > -4 && other.vsp < 4)
+									vsp += (floor(abs(hsp) / 1.7) * -1) + (random_range(0, 6) * -1);
+								physics_bounce("hsp");
+							}
+						}
+					}
+				} 
+				if (sprite_index == spr_hitwall && place_meeting(x + (xscale * 12),y,other)) {
+					with (other) {
+						hsp = ((16 / (mass * grav)) * other.xscale) + (random_range(0, 5) * other.xscale);
+						if (other.vsp > -4 && other.vsp < 4)
+							vsp += random_range(0, 9) * -1;
+						physics_bounce("hsp");
+					}
+				}
+				if (sprite_index == spr_wallsplat && (place_meeting(x + hsp,y,other) || place_meeting(x + xscale,y,other))) {
+					with (other) {
+						hsp = ((12 / mass) * other.xscale) + (random_range(0, 2) * other.xscale);
+						if (other.vsp > -4 && other.vsp < 4)
+							vsp += -9 + (random_range(0, 6) * -1);
+						physics_bounce("hsp");
+					}
+				}
+				if (place_meeting(x,y + vsp,other)) {
+					if ((other.material == "bricks" && (PLAYER_LIGHT_UN || PLAYER_LIGHT_VCD || PLAYER_LIGHT_VD || PLAYER_LIGHT_VCU || PLAYER_LIGHT_VCU)) || (other.material == "metal" && (PLAYER_HEAVY_UN || PLAYER_HEAVY_VCD || PLAYER_HEAVY_VD || PLAYER_HEAVY_VCU || PLAYER_HEAVY_VU))) {
+					
+					} else {
+						if (vsp > 1 || vsp < -1) {
+							with (other) {
+								thrown = 10;
+								vsp = other.vsp;
+								physics_bounce("vsp");
+							}
+						}
+					}
+				}
+			}
+			if (other.thrown > 0)
+				other.thrown--;
+		}
+	}
+}
+
+function physics_baddie() {
+	if (!collide_enemy)
+		return;
+	var _victim = instance_place(x,y,obj_baddiecollisionbox)
+	var _prop = self;
+	if (_victim != noone) {
+		with (_victim) {
+			if (!instance_exists(baddieID))
+				return;
+			with (baddieID) {
+				if (state == states.grabbed)
+					return;
+			}
+			with (baddieID)
+			{
+				if (thrown && linethrown)
+			    {
+					with (_prop) {
+						hsp = -(18 * other.image_xscale);
+						physics_bounce("hsp");
+					}
+			        if (((!elite) || elitehit <= 0) && elitehurt && destroyable)
+			            instance_destroy();
+					else
+						hsp *= -1;
+			        thrown = 0;
+			        fmod_event_one_shot_3d("event:/sfx/enemies/kill", x, y);
+			        fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+			        repeat (3)
+			        {
+			            with (create_debris(x, y, spr_slapstar))
+			            {
+			                hsp = random_range(-5, 5);
+			                vsp = random_range(-10, 10);
+			            }
+			        }
+			        instance_create(x, y, obj_bangeffect);
+			        return;
+			    }
+			}
+		}
+		if (abs(vsp) >= 18) {
+			with (_victim) {
+				fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+				var _instakillable = (instance_exists(baddieID) && baddieID.invtime == 0 && baddieID.object_index != obj_bigcheese && baddieID.state != states.grabbed && !baddieID.invincible && baddieID.instantkillable)
+				with (other)
+					vsp = physics_bounce("vsp");
+				if (_instakillable) {
+					instance_destroy(baddieID);
+				}
+			}
+		} else if (abs(vsp) > 1) {
+			with (_victim) {
+				var lag = 10;
+				with (baddieID)
+				{
+					if (state == states.hit)
+						return;
+					stuntouchbuffer = 15;
+					fmod_event_one_shot_3d("event:/sfx/pep/mach2bump", x, y);
+					instance_create(x, y, obj_bangeffect);
+					state = states.hit;
+					image_xscale = choose(-1,1);
+					hithsp = choose(-1,1) * 12;
+					hitvsp = (_prop.y - 180 - y) / 60;
+					hitLag = lag;
+					hitX = x;
+					hitY = y;
+					invtime = lag + 5;
+					mach2 = true;
+				}
+				repeat (2)
+				{
+					with (create_debris(x, y, spr_slapstar))
+					{
+						vsp = irandom_range(-6, -11);
+					}
+				}
+				with (other) {
+					hsp = physics_bounce("hsp");
+				}
+			}
+		}
+		if (hsp != 0) {
+			if (abs(hsp) < 12) {
+				with (_victim) {
+					var lag = 10;
+					with (baddieID)
+					{
+						if (state == states.hit)
+							return;
+						stuntouchbuffer = 15;
+						fmod_event_one_shot_3d("event:/sfx/pep/mach2bump", x, y);
+						instance_create(x, y, obj_bangeffect);
+						state = states.hit;
+						if (hsp != 0) {
+							image_xscale = -sign(_prop.hsp);
+							hithsp = sign(_prop.hsp) * 12;
+						}
+						hitvsp = (_prop.y - 180 - y) / 60;
+						hitLag = lag;
+						hitX = x;
+						hitY = y;
+						invtime = lag + 5;
+						mach2 = true;
+					}
+					repeat (2)
+					{
+						with (create_debris(x, y, spr_slapstar))
+						{
+							vsp = irandom_range(-6, -11);
+						}
+					}
+					with (other) {
+						hsp = physics_bounce("hsp");
+					}
+				}
+			} else {
+				with (_victim) {
+					fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+					var _instakillable = (instance_exists(baddieID) && baddieID.invtime == 0 && baddieID.object_index != obj_bigcheese && baddieID.state != states.grabbed && !baddieID.invincible && baddieID.instantkillable)
+					with (other)
+						hsp = physics_bounce("hsp");
+					if (_instakillable)
+						instance_destroy(baddieID);
+				}
+			}
+		}
+		
+	}
+}
+
+function physics_hurtbox() {
+	if (array_length(hurtbox_collisions) > 0) {
+		for (var i = 0; i < array_length(hurtbox_collisions); i++) {
+			if (!instance_exists(hurtbox_collisions[i]))
+				continue;
+			else
+				trace(concat("This hurtbox exists ", object_get_name(hurtbox_collisions[i])));
+			var _col = noone;
+			_col = instance_place(x,y,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x + 1,y,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x - 1,y,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x,y + 1,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x,y - 1,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x + hsp,y,hurtbox_collisions[i]);
+			if (_col == noone)
+				_col = instance_place(x,y + vsp,hurtbox_collisions[i]);
+			if (_col != noone) {
+				if (_col.object_index == obj_water || _col.object_index == obj_water || _col.object_index == obj_current || _col.object_index == obj_water || _col.object_index == obj_boilingsauce) {
+					phys_hp -= 10;
+					if (_col.object_index == obj_boilingsauce)
+						phys_hp -= 20;
+					if (phys_hp < 0)
+						phys_hp = 0;
+					vsp = 15;
+					hsp = choose(-15, 15);
+				} else {
+					phys_hp -= 10;
+					if (phys_hp < 0)
+						phys_hp = 0;
+					vsp = choose(0, 0, 9, 11);
+					hsp = choose(-15, -8, 8, 15);
+				}
+				vsp = physics_bounce("vsp");
+				hsp = physics_bounce("hsp");
 			}
 		}
 	}
@@ -83,16 +561,35 @@ function physics_player() {
 
 function physics_bounce(_vector) {
 	if (_vector == undefined)
-		return;
+		return 0;
 	var _value = variable_instance_get(self, _vector);
+	if (_value == 0 || (_value <= 1 && _value >= -1))
+		return 0;
+	var _raw = abs(_value);
+	trace(concat("impact ",id," by ", floor(_raw)));
 	if (_vector == "v_momentum" || _vector == "vsp") {
 		bounce_entropy = 5 * mass * ((bounciness - 1) / (grav - 1));
+		//trace(concat("acknowledged ",id," for ", floor(_raw)));
+		//trace(concat("health ", phys_hp," fragility ", fragility));
+		if (phys_hp > 0 && _raw >= fragility) {
+			trace(concat("hurted ",id," for ", floor(_raw)));
+			phys_hp -= floor(_raw);
+			if (phys_hp < 0)
+				phys_hp = 0;
+		}
 		if (bounce_entropy < (mass * grav) + grav)
 			bounce_entropy = ((mass * grav) + grav) * 1.1;
 		if (abs(_value) > bounciness) {
-			return (_value + (bounce_entropy * sign(_value) * -1)) * (bounciness) * -1;
 			if (abs(_value) < (mass * grav) + grav)
 				return 0;
+			var _offset = 0;
+			if phys_solid
+				_offset = (sprite_width / 2);
+			if sign(_value) == 1 
+				instance_create(x + _offset, bbox_bottom, obj_bumpeffect)  
+			else
+				instance_create(x + _offset, bbox_top, obj_bumpeffect)  
+			return (_value + (bounce_entropy * sign(_value) * -1)) * (bounciness) * -1;
 		} else {
 			return 0;
 			grounded = true;
@@ -100,6 +597,21 @@ function physics_bounce(_vector) {
 	}
 	if (_vector == "h_momentum" || _vector == "hsp") {
 		bounce_entropy = mass * bounciness;
+		//trace(concat("acknowledged ",id," for ", floor(_raw)));
+		//trace(concat("health ", phys_hp," fragility ", fragility));
+		if (phys_hp > 0 && _raw >= fragility) {
+			trace(concat("hurted ",id," for ", floor(_raw)))
+			phys_hp -= floor(_raw);
+			if (phys_hp < 0)
+				phys_hp = 0;
+		}
+		var _offset = 0;
+		if phys_solid
+			_offset = (sprite_height / 2);
+		if (sign(_value) == 1)
+			instance_create(bbox_left, y + _offset, obj_bumpeffect);
+		else
+			instance_create(bbox_right, y + _offset, obj_bumpeffect);
 		return (_value + (bounce_entropy * sign(_value) * -1)) * (bounciness) * -1;
 	}
 }
@@ -111,12 +623,22 @@ function inject_physics(_obj) {
 	var _hd = sign(h_momentum)
 	var _vd = sign(v_momentum)
 	
-	trace(concat("found for inject ", object_get_name(_obj.object_index)));
+	//trace(concat("found for inject ", object_get_name(_obj.object_index)));
 		
 	switch (_obj.object_index) {
+		case obj_solid:
+			if (variable_instance_exists(_obj, "has_physics")) {
+				if _obj.has_physics && _obj.phys_parent != id && phys_solid {
+					_obj.hsp = (h_momentum / _obj.mass)
+					_obj.vsp = (v_momentum / _obj.mass)
+				}
+			}
+			break;
 		case obj_physicsprop:
-			_obj.hsp = (h_momentum / _obj.mass)
-			_obj.vsp = (v_momentum / _obj.mass)
+			if !(_obj.phys_solid) {
+				_obj.hsp = (h_momentum / _obj.mass)
+				_obj.vsp = (v_momentum / _obj.mass)
+			}
 			break;
 	}
 }

@@ -1,5 +1,9 @@
 function scr_player_grab()
 {
+	if (grabbing_phys) {
+		scr_player_grab_physprop();
+		return;
+	}
 	grav = 0.5;
 	move = key_left + key_right;
 	if (grounded)

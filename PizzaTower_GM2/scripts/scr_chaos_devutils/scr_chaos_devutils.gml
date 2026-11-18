@@ -83,6 +83,8 @@ function c_Createcommands() {
 				exit;
 			}
 			
+			global.sv_cheats = true;
+			
 			var combo = get_number_string( _amount );
 			
 			global.combo = combo;
@@ -102,6 +104,10 @@ function c_Createcommands() {
 	
 	GAMESPEED = new c_Debugcommand( "gamespeed", function(_frames)
 	{
+		if (_frames == undefined) {
+			create_record("Error: No number of frames provided","error");
+			exit;
+		}
 		// _frames exists
 		if ( _frames != undefined && _frames != "" )
 		{
@@ -118,6 +124,7 @@ function c_Createcommands() {
 				exit;
 			}
 		}
+		global.sv_cheats = true;
 		var game_speed = get_number_string( _frames );
 		game_set_speed( game_speed, gamespeed_fps )
 		create_record(concat("Gamespeed set to ",game_speed," frames per second"),"normal");
@@ -779,7 +786,6 @@ function c_Createcommands() {
 				
 				if ( _gus )
 				{
-					characterID = characters.dos;
 					scr_character_spr_init();
 					isgustavo = false;
 					brick = false;
@@ -843,6 +849,8 @@ function c_Createcommands() {
 				if ( i > 0 ) { _msg += ", "; }
 				_msg += _removed[i];
 			}
+			
+			global.sv_cheats = true;
 			
 			create_record( _msg, "normal" );
 		}

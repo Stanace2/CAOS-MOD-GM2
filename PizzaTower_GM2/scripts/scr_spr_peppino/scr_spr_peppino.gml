@@ -1,4 +1,6 @@
 function scr_spr_peppino() {
+	// Phys kick
+	spr_kickdown_finishingblow = spr_player_Sjumpprep
 	// Normal
 	spr_dressup = spr_pep_palettedressup
 	spr_idle = spr_player_idle  

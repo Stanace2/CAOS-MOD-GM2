@@ -1,5 +1,9 @@
 function scr_player_finishingblow()
 {
+	if (grabbing_phys) {
+		scr_player_finishingblow_physprop();
+		return;
+	}
 	hsp = movespeed;
 	move = key_right + key_left;
 	if (floor(image_index) < 4 && sprite_index != spr_swingdingend)

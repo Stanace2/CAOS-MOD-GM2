@@ -1,0 +1,11 @@
+event_inherited();
+grabbable = true;
+phys_solid = false;
+bounciness = 0.8;
+phys_hp = 20;
+fragility = 16;
+debris = spr_metalbarrel_explosive_debris;
+drop = obj_megaexplosion;
+rotation_step = 180;
+health_step = 1;
+image_speed = 0.45;

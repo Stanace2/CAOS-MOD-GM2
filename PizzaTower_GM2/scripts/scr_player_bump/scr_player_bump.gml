@@ -60,7 +60,7 @@ function scr_player_bump()
             movespeed = 0
             hsp = 0
             vsp = 0
-            state = (0 << 0)
+            state = states.normal;
             return;
         }
 	}

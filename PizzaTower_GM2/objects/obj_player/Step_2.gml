@@ -241,6 +241,8 @@ if characterID == characters.wm {
 	if (state != states.climbwall)  
         fmod_event_instance_stop(snd_wethamslide, 1)  
 }
+if ((phys_ID == noone || phys_ID == undefined || !instance_exists(phys_ID)) && grabbing_phys)
+	grabbing_phys = false;
 if instance_exists(obj_debugcontroller) && obj_debugcontroller.DEBUG && !obj_CHAOSdevconsole.display {
 	if keyboard_check(ord("1"))
 	{

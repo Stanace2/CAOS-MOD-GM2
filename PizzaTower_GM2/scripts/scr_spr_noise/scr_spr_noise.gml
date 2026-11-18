@@ -1,4 +1,6 @@
 function scr_spr_noise() {
+	// Phys kick
+	spr_kickdown_finishingblow = spr_player_Sjumpprep
 	// Normal
 	spr_dressup = spr_noise_palettedressup
 	spr_idle = spr_playerN_idle  

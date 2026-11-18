@@ -1,1 +1,1 @@
-time_max = 90;
+time_max = 75;

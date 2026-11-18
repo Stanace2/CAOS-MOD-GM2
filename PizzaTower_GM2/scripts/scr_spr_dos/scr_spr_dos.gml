@@ -1,4 +1,6 @@
 function scr_spr_dos() {
+	// Phys kick
+	spr_kickdown_finishingblow = spr_player_Sjumpprep
 	// Normal
 	spr_judge = spr_dos_judge
 	spr_dressup = spr_dos_dressup
