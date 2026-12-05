@@ -4,25 +4,26 @@ function scr_player_grab_physprop() {
 		grabbing_phys = false;
 		return;
 	}
-	phys_ID.x = x;
-	phys_ID.y = y - 4 - abs(bbox_bottom - y);
 	grav = 0.5;
 	move = key_left + key_right;
-	hsp = xscale * movespeed;
 	var _mvspd = 7 * (1 - (phys_ID.mass / 10));
 	var _accel = 0.75;
 	if (_mvspd > 7)
 		_mvspd = 7;
 	if (grounded && movespeed > _mvspd)
 		movespeed -= 0.3;
-	if (movespeed > _mvspd) {
+	if (movespeed > _mvspd)
+		hsp = Approach(hsp, xscale * movespeed, 0.5);
+	else
+		hsp = xscale * movespeed;
+	if (movespeed > _mvspd && (move == 0 || move == xscale)) {
 		_mvspd = movespeed;
 		_accel = 2;
 	}
 	if (move != 0) {
 		xscale = move;
 		movespeed = Approach(movespeed, _mvspd, 0.75);
-	} else if (grounded || (!grounded )) {
+	} else if (grounded || (!grounded)) {
 		movespeed = Approach(movespeed, 0, 1);
 	}
 	
@@ -85,14 +86,19 @@ function scr_player_grab_physprop() {
 		if (grounded) {
 			phys_ID.grabbed = false;
 			phys_ID.dropped = true;
+			if scr_clean_propexit(phys_ID, xscale, true) && scr_clean_propexit(phys_ID, -1, false)
+				instance_destroy(phys_ID);
 			with (phys_ID) {
+				var _prevy = y;
 				var i = 0;
-				while (!scr_solid(x,y + 1))
+				while (!scr_solid(x,y + 1)) {
 					y++;
 					i++;
-					if (i > 50)
-						y--;
+					if (i > 100) {
+						y = _prevy;
 						break;
+					}
+				}
 			}
 			phys_ID = noone;
 			grabbing_phys = false;
@@ -102,6 +108,7 @@ function scr_player_grab_physprop() {
 			image_index = 0;
 			idle = 0;
 		} else {
+			fmod_event_one_shot_3d(phys_ID.bumpsnd, x, y);
 			sprite_index = spr_kickdown_finishingblow;
 			image_index = 0;
 			state = states.finishingblow;
@@ -117,6 +124,7 @@ function scr_player_grab_physprop() {
 			move = xscale;
 		movespeed /= 1.5;
 		state = states.finishingblow;
+		fmod_event_one_shot_3d(phys_ID.bumpsnd, x, y);
 		if key_up
 			sprite_index = spr_uppercutfinishingblow;
 		else {
@@ -137,6 +145,7 @@ function scr_player_grab_physprop() {
 			scr_create_cookiemach3(x, y, sprite_index, image_index, xscale)
 		}
 	}
+	image_speed = 0.35;
 }
 
 function scr_player_finishingblow_physprop() {
@@ -164,12 +173,16 @@ function scr_player_finishingblow_physprop() {
 					phys_ID.fragility = 1;
 					phys_ID.phys_hp = 1;
 				}
-				scr_clean_propexit(phys_ID, sign(phys_ID.x - x), true);
+				fmod_event_one_shot_3d(phys_ID.bumpsnd, x, y);
+				if scr_clean_propexit(phys_ID, xscale, true) && scr_clean_propexit(phys_ID, -1, false)
+					instance_destroy(phys_ID);
 				phys_ID = noone;
 				grabbing_phys = false;
 				instance_create(x, y, obj_slapstar);
 				instance_create(x, y, obj_slapstar);
 				instance_create(x, y, obj_slapstar);
+				fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+				fmod_event_one_shot_3d("event:/sfx/enemies/killingblow", x, y);
 			}
 			movespeed = 0;
 			hsp = -xscale * 6;
@@ -186,19 +199,21 @@ function scr_player_finishingblow_physprop() {
 		if (sprite_index == spr_kickdown_finishingblow) {
 			phys_ID.grabbed = false;
 			phys_ID.dropped = true;
-			phys_ID.y = y;
 			phys_ID.vsp = 20;
 			if (phys_ID.object_index == obj_redbarrel) {
 				phys_ID.fragility = 1;
 				phys_ID.phys_hp = 1;
 			}
-			scr_clean_propexit(phys_ID, xscale, true);
-			scr_clean_propexit(phys_ID, sign(phys_ID.y - y), false);
+			fmod_event_one_shot_3d(phys_ID.bumpsnd, x, y);
+			if scr_clean_propexit(phys_ID, xscale, true) && scr_clean_propexit(phys_ID, 1, false)
+				instance_destroy(phys_ID);
 			phys_ID = noone;
 			grabbing_phys = false;
 			instance_create(x, y, obj_slapstar);
 			instance_create(x, y, obj_slapstar);
 			instance_create(x, y, obj_slapstar);
+			fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+			fmod_event_one_shot_3d("event:/sfx/enemies/killingblow", x, y);
 			instance_create(x, y + 50, obj_stompeffect);
 			stompAnim = true;
 			vsp = -11;
@@ -214,31 +229,68 @@ function scr_player_finishingblow_physprop() {
 		}
 		return;
 	}
+	image_speed = 0.35;
 }
 
 function scr_clean_propexit(_prop, _offset, _horizontal) {
 	with (_prop) {
+		if place_meeting(x,y,obj_destructibles)
+			instance_destroy(instance_place(x,y,obj_destructibles))
+		if place_meeting(x,y,obj_metalblock) && mass >= 1
+			instance_destroy(instance_place(x,y,obj_metalblock))
+		if place_meeting(x,y,obj_baddiecollisionbox) {
+			with (instance_place(x,y,obj_baddiecollisionbox)) {
+				if (baddieID.object_index == obj_pizzaball) {
+					if (baddieID.state != states.hit) {
+						fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
+						baddieID.hitLag = 0;
+						baddieID.hitX = baddieID.x;
+						baddieID.hitY = baddieID.y;
+						mach3destroy = true;
+						baddieID.hp -= 1;
+						instance_create(baddieID.x, baddieID.y, obj_parryeffect);
+						baddieID.alarm[3] = 3;
+						baddieID.state = states.hit;
+						baddieID.image_xscale = _hitxscale;
+						instance_create(x, y, obj_slapstar);
+						instance_create(x, y, obj_slapstar);
+						instance_create(x, y, obj_slapstar);
+						instance_create(x, y, obj_baddiegibs);
+						instance_create(x, y, obj_baddiegibs);
+						instance_create(x, y, obj_baddiegibs);
+					}
+				} else {
+					instance_destroy();
+					instance_destroy(baddieID);
+				}
+			}
+		}
 		if (_horizontal) {
 			var i = 0;
-			while (scr_meeting(x,y,obj_solid)) {
+			while (scr_solid(x,y)) {
 				x += -_offset;
 				i++;
-				if (i > abs(bbox_right - bbox_left)) {
-					instance_destroy();
-					break;
+				if place_meeting(x,y,obj_onewaysolid) {
+					while (place_meeting(x,y,obj_onewaysolid)) {
+						x += -_offset;
+					}
+					return false;
+				}
+				if (i > 64) {
+					return true;
 				}
 			}
 		}
 		else {
 			var i = 0;
-			while (scr_meeting(x,y,obj_solid)) {
+			while (scr_solid(x,y)) {
 				y += -_offset;
 				i++;
-				if (i > abs(bbox_top - bbox_bottom)) {
-					instance_destroy();
-					break;
+				if (i > 64) {
+					return true;
 				}
 			}
 		}
 	}
+	return false;
 }

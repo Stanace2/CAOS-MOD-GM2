@@ -62,8 +62,17 @@ function scr_enemy_hit()
 		{
 			_hp = -1;
 		}
-		if (((!elite && (hp <= _hp || mach3destroy)) || (elite && (elitehit <= 0 || mach3destroy))) && object_get_parent(object_index) != par_boss && object_index != obj_pizzafaceboss && destroyable && !mach2)
+		trace("last step:");
+		trace(concat("elite ", elite));
+		trace(concat("hp ", hp));
+		trace(concat("mach3destroy ", mach3destroy));
+		trace(concat("elitehit ", elitehit));
+		trace(concat("destroyable ", destroyable));
+		trace(concat("mach2 ", mach2));
+		trace((((!elite && (hp <= _hp || mach3destroy)) || (elite && (elitehit <= 0 || mach3destroy))) && object_get_parent(object_index) != par_boss && object_index != obj_pizzafaceboss && destroyable && (!mach2 || (mach2 && mach3destroy))));
+		if (((!elite && (hp <= _hp || mach3destroy)) || (elite && (elitehit <= 0 || mach3destroy))) && object_get_parent(object_index) != par_boss && object_index != obj_pizzafaceboss && destroyable && (!mach2 || (mach2 && mach3destroy)))
 		{
+			trace("Enemy killed");
 			instance_destroy();
 			instance_create(x, y, obj_genericpoofeffect);
 		}

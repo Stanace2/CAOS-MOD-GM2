@@ -1,0 +1,35 @@
+enum nbstates {
+	chase = 0,
+	hide = 1,
+	jumpout = 2
+}
+sprite_index = spr_nextbot;
+depth = 0;
+hsp = 0;
+vsp = 0;
+hsp_carry = 0; 
+vsp_carry = 0;
+platformid = -4;
+grav = 0.5;
+grounded = false;
+movespeed = 16;
+dir = 1;
+victim = noone;
+jump_buffer = 0;
+levitate = 0;
+target_y = 0;
+accel = 0.3;
+v_dis = 0;
+v_below = false;
+philly = -1;
+sight = false;
+try_jump = 0;
+state = nbstates.hide;
+spawnvec = [x,y];
+screamer_x = 0;
+screamer_y = 0;
+shakey = 25;
+image_index = floor(random_range(0,image_number));
+accel += random_range(-0.1, 0.1);
+movespeed += random_range(-1.5, 0);
+showdata = false;

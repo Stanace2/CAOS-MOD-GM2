@@ -1,19 +1,15 @@
-with (instance_place(x + spd, y, obj_shotgunblock))
-{
+if scr_solid(x,y)
 	instance_destroy();
+// I dont know, why in hell, earth and heaven, why THIS object, is an exception to the scr_meeting function
+// this BITCH thinks it's better than me, FUCK YOU
+if (place_meeting(x,y,obj_onewaysolid)) {
+	var _shit = instance_place(x,y,obj_onewaysolid)
+	if (_shit != noone) {
+		if (_shit.image_xscale == image_xscale)
+			instance_destroy();
+	}
 }
-with (instance_place(x, y - spdh, obj_shotgunblock))
-{
-	instance_destroy();
-}
-with (instance_place(x + spd, y, obj_destructibles))
-{
-	instance_destroy();
-}
-if (instance_place(x + spd, y, obj_solid) != noone && instance_place(x + spd, y, obj_solid).object_index != obj_invertedplatform)
-	instance_destroy();
-if (instance_place(x + spd, y, obj_slope) != noone)
-	instance_destroy();
+// The exception is probably caused by the lack of position correction and collision detection from scr_collide, gotta take tha' in mind
 var _x = x;
 x += (image_xscale * spd);
 y += -spdh;

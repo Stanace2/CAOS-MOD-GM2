@@ -41,6 +41,7 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invertV) {
 					other.sprite_index = spr_onewaywall_spinV;
 					other.image_index = 0;
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 				if (_player.state == states.Sjump || _player.state == states.ratmountbounce) {
 					other.sprite_index = spr_onewaywall_spinV;
@@ -50,6 +51,7 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invertV) {
 						_player.sjumpvsp  = -20;
 					}
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 				if ((_player.sprite_index == _player.spr_breakdanceuppercut || _player.sprite_index == _player.spr_breakdanceuppercutend) && _player.vsp < -4) {
 					other.sprite_index = spr_onewaywall_spinV;
@@ -57,6 +59,7 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invertV) {
 					if (_player.vsp > -20)
 						_player.vsp -= 11;
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 			}
 			if other.image_yscale == -1 {
@@ -67,11 +70,13 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invertV) {
 						_player.vsp = 20;
 					other.freefallsmash = 40;
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 				if (_player.state == states.climbwall) {
 					other.sprite_index = spr_onewaywall_spinV;
 					other.image_index = 0;
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 			}
 		}

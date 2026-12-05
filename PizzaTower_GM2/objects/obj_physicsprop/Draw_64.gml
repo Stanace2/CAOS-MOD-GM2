@@ -1,4 +1,4 @@
-if (false)
+if (!showdata)
 	return;
 draw_set_font(lang_get_font("smallfont"))
 draw_set_halign(fa_right)

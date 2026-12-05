@@ -1,0 +1,1 @@
+targetRoom = sandbox_secret3;

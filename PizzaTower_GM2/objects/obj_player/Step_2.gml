@@ -241,8 +241,30 @@ if characterID == characters.wm {
 	if (state != states.climbwall)  
         fmod_event_instance_stop(snd_wethamslide, 1)  
 }
+if (!(phys_ID == noone || phys_ID == -1 || !instance_exists(phys_ID)) && grabbing_phys) {
+	if (state == states.grab) {
+		phys_ID.x = x;
+		phys_ID.y = y + 4 - abs(bbox_bottom - y);
+	}
+	if (state == states.finishingblow) {
+		if (sprite_index != spr_kickdown_finishingblow) {
+			phys_ID.x = x + xscale * (26 + abs(phys_ID.bbox_left - phys_ID.bbox_right));
+			phys_ID.y = y;
+		} else {
+			phys_ID.x = x;
+			phys_ID.y = y + 30 + abs(bbox_bottom - y);
+		}
+	}
+}
 if ((phys_ID == noone || phys_ID == undefined || !instance_exists(phys_ID)) && grabbing_phys)
 	grabbing_phys = false;
+if (state != states.grab && state != states.finishingblow && phys_ID != noone && phys_ID != undefined && phys_ID != -1 && instance_exists(phys_ID)) {
+	phys_ID.grabbed = false;
+	if scr_clean_propexit(phys_ID, 1, true) && scr_clean_propexit(phys_ID, -1, true) && scr_clean_propexit(phys_ID, -1, false)
+		instance_destroy(phys_ID);
+	phys_ID = noone;
+	grabbing_phys = false;
+}
 if instance_exists(obj_debugcontroller) && obj_debugcontroller.DEBUG && !obj_CHAOSdevconsole.display {
 	if keyboard_check(ord("1"))
 	{

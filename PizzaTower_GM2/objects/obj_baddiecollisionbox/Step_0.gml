@@ -91,8 +91,12 @@ if (instance_exists(baddieID) && place_meeting(x, y, obj_player) && obj_player.c
                     Instakill();
 			}
 			var addons = state == states.ratmountbounce
+			trace("First step");
+			trace((instance_exists(other.baddieID) && other.baddieID.invtime == 0 && ((other.baddieID.object_index != obj_bigcheese && other.baddieID.object_index != obj_pepbat) || state != states.tumble) && ((state == states.handstandjump && global.attackstyle == 1) || addons || instakillmove == true) && other.baddieID.state != states.grabbed && !other.baddieID.invincible && other.baddieID.instantkillable));
+			trace("detected for instakill");
 			if (instance_exists(other.baddieID) && other.baddieID.invtime == 0 && ((other.baddieID.object_index != obj_bigcheese && other.baddieID.object_index != obj_pepbat) || state != states.tumble) && ((state == states.handstandjump && global.attackstyle == 1) || addons || instakillmove == true) && other.baddieID.state != states.grabbed && !other.baddieID.invincible && other.baddieID.instantkillable)
 			{
+				trace("Instakill in progress...");
 				Instakill();
 				if (sprite_index == spr_w_spinkick)
                 {

@@ -13,6 +13,7 @@ if (phys_solid && solid_inst == noone) {
 				drop = other.drop;
 				can_rotate = other.can_rotate;
 				phys_parent = other.id;
+				bumpsnd = other.bumpsnd;
 				visible = false;
 				other.solid_inst = id;
 			}
@@ -29,6 +30,7 @@ if (phys_solid && solid_inst == noone) {
 				drop = other.drop;
 				can_rotate = other.can_rotate;
 				phys_parent = other.id;
+				bumpsnd = other.bumpsnd;
 				visible = false;
 				other.solid_inst = id;
 			}
@@ -48,8 +50,22 @@ if (phys_solid && solid_inst == noone) {
 				can_rotate = other.can_rotate;
 				phys_parent = other.id;
 				other.solid_inst = id;
+				bumpsnd = other.bumpsnd;
 				image_xscale = 2;
 				image_yscale = 2;
 			}
+	}
+}
+if (phys_solid)
+	collide_player = true;
+
+if (array_length(collided) > 0) {
+	for (var i = 0; i < array_length(collided); i++) {
+		if (!instance_exists(collided[i])) {
+			array_delete(collided,i,1);
+			continue;
+		}
+		if (!place_meeting(x,y,collided[i]))
+			array_delete(collided,i,1);
 	}
 }

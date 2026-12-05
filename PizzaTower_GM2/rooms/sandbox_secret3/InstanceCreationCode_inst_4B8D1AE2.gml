@@ -1,0 +1,2 @@
+vertical = true;
+inverted = true;

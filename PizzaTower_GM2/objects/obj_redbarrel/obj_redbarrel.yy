@@ -34,7 +34,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Gimmicks",
-    "path": "folders/Objects/Room Structure/Level Structure/Gimmicks.yy",
+    "name": "PhysProp",
+    "path": "folders/Objects/Room Structure/Level Structure/Gimmicks/PhysProp.yy",
   },
 }

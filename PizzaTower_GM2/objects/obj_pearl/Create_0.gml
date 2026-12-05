@@ -1,0 +1,10 @@
+event_inherited();
+image_speed = 0.35;
+pearl_type = 3;
+phys_solid = false;
+bounciness = 0.8;
+grabbable = true;
+mass = 0.95;
+debris = spr_pearl_debris;
+bumpsnd = "event:/chaos-sfx/gimmicks/mrclam/pearlimpact";
+breaksnd = "event:/chaos-sfx/gm_/meat_heavy";

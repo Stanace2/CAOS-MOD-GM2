@@ -1,10 +1,12 @@
 if (!collide)
 	return;
 with (other) {
-	h_momentum = 20 * sign(other.x - x);
-	v_momentum = 20 * sign(y - other.y);
-	hsp += physics_bounce("h_momentum");
-	vsp += physics_bounce("v_momentum");
-	h_momentum = 0;
-	v_momentum = 0;
+	if (!phys_solid) {
+		h_momentum = 20 * sign(other.x - x);
+		v_momentum = 20 * sign(y - other.y);
+		hsp += physics_bounce("h_momentum");
+		vsp += physics_bounce("v_momentum");
+		h_momentum = 0;
+		v_momentum = 0;
+	}
 }

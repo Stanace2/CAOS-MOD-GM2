@@ -371,3 +371,58 @@ function scr_meeting(_x,_y,_obj) {
 	y = old_y;
 	return false;
 }
+
+function scr_nextbot_pathing() {
+	var _sphilly = 0;
+	var _yoffset = 0;
+	var _philly = 0;
+	var _safe = 0;
+	var _abism = false;
+	var _or = 1;
+	var _arr = [0, 0];
+	for (var i = 0;i < 2; i++) {
+		var _slope = false;
+		if place_meeting(x,y + 1,obj_slope)
+			_slope = true;
+		while (_slope) {
+			_sphilly += 31 * _or;
+			for (var j = 0;j < 64; j++) {
+				_yoffset++;
+				if (scr_meeting(x + _sphilly,y + _yoffset + 1,obj_solid)) {
+					_slope = false;
+					break;
+				}
+				if (place_meeting(x + _sphilly,y + _yoffset + 1,obj_slope)) 
+					break;
+				if (j == 63) {
+					_abism = true;
+					_philly = x + _sphilly;
+				}
+			}
+		}
+		if (!_abism) {
+			while (scr_solid(x + _sphilly, y + _yoffset + 1)) {
+				_philly = x + _sphilly;
+				_sphilly += 31 * _or;
+				if ((scr_solid(x + _sphilly, y) || place_meeting(x + _sphilly,y,obj_hallway)) && !place_meeting(x + _sphilly,y,obj_metalblock) && !place_meeting(x + _sphilly,y,obj_destructibles)) {
+					_philly = undefined;
+					break;
+				}
+				_safe++;
+				if (_safe == 94) {
+					_philly = undefined;
+					break;
+				}
+			}
+		}
+		if (_philly == 0)
+			_philly = undefined;
+		if (_or == 1)
+			_arr[0] = _philly;
+		else
+			_arr[1] = _philly;
+		_sphilly = 0;
+		_or = -1;
+	}
+	return _arr;
+}

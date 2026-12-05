@@ -142,6 +142,7 @@ function Instakill()
 	hitY = y;
 	instance_create(other.baddieID.x, other.baddieID.y, obj_parryeffect);
 	other.baddieID.alarm[3] = 3;
+	trace("Hit state init...");
 	other.baddieID.state = states.hit;
 	other.baddieID.image_xscale = -xscale;
 	instance_create(x, y, obj_slapstar);

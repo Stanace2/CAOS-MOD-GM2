@@ -1,5 +1,5 @@
 image_speed = 0.35;
-depth = 1;
+depth = 10;
 solid_inst = noone;
 playerID = noone;
 spin = false;

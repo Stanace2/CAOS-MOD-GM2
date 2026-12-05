@@ -1,6 +1,6 @@
 if (!collide)
 	return;
-with (obj_solid) {
+with (other) {
 	if (variable_instance_exists(self, "has_physics")) {
 		if (has_physics) {
 			h_momentum = 20 * sign(other.x - x);

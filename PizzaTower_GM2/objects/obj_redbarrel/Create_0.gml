@@ -8,4 +8,6 @@ debris = spr_metalbarrel_explosive_debris;
 drop = obj_megaexplosion;
 rotation_step = 180;
 health_step = 1;
+bumpsnd = "event:/chaos-sfx/gm_/barrel";
+breaksnd = "event:/chaos-sfx/gm_/metal";
 image_speed = 0.45;

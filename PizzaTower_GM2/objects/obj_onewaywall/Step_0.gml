@@ -28,6 +28,7 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invert) {
 					other.sprite_index = spr_onewaywall_spin;
 					other.image_index = 0;
 					other.spin = true;
+					fmod_event_one_shot_3d("event:/chaos-sfx/gimmicks/onewaywall/spin", x, y);
 				}
 			}
 		}
