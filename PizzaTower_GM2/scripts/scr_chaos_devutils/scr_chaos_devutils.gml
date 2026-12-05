@@ -325,6 +325,44 @@ function c_Createcommands() {
 	}, 
 	"<room name>,<target door>",[0,rooms]);
 	
+	KILL = new c_Debugcommand( "kill", function( _obj ) 
+	{
+		if ( _obj == undefined || _obj == "" || string_lower( _obj ) == "me" ) 
+		{
+			if ( !instance_exists( obj_bossplayerdeath ) ) 
+			{
+				instance_create( obj_player1.x, obj_player1.y, obj_bossplayerdeath );
+				create_record( "Killing the player", "normal" );
+			}
+			else 
+			{
+				create_record( "Error: The player is already dying", "error" );
+			}
+		}
+		else if ( asset_get_index( _obj ) == -1 ) 
+		{
+			create_record( "Error: No asset under that name", "error" );
+			exit;
+		}
+		else if ( asset_get_type( _obj ) != asset_object ) 
+		{
+			create_record( "Error: Given asset is not an object", "error" );
+			exit;
+		}
+		else if ( !instance_exists( asset_get_index( _obj ) ) ) 
+		{
+			create_record( concat( "Error: No instance ", _obj, " in the room" ), "error" );
+			exit;
+		}
+		else 
+		{
+			var _victim = instance_nearest( obj_player1.x, obj_player1.y, asset_get_index( _obj ) );
+			instance_destroy( _victim );
+			create_record( concat( "Killed ", _obj ), "normal" );
+		}
+	},
+	"[object name]" );
+	
 	HURT = new c_Debugcommand("hurt",function(_obj,_amount) {
 		if (_amount == undefined || _amount == "")
 			_amount = 1;
@@ -1385,6 +1423,7 @@ function c_Createcommands() {
 		HIDETILES,
 		ROOM,
 		HURT,
+		KILL,
 		OBJ_FIRE,
 		RELOAD,
 		FORCE_SAVE,
