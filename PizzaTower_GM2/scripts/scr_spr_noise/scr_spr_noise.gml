@@ -1,6 +1,12 @@
 function scr_spr_noise() {
-	// Phys kick
-	spr_kickdown_finishingblow = spr_player_Sjumpprep
+	// // Caos mod
+	// Phys props
+	spr_kickdown_finishingblow = spr_playerN_kickdown
+	spr_phys_push = spr_playerN_push
+	spr_gmdeath_fly = spr_playerN_ragdoll_air
+	spr_gmdeath_land = spr_playerN_ragdoll_land
+	spr_gmdeath_rest = spr_playerN_ragdoll
+	// //
 	// Normal
 	spr_dressup = spr_noise_palettedressup
 	spr_idle = spr_playerN_idle  

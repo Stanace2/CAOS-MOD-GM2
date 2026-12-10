@@ -1,8 +1,9 @@
 function state_player_normal()
 {
 	move = key_left + key_right;
-	if (sprite_index = spr_player_grabbingmove)
+	if (sprite_index == spr_phys_push && scr_meeting(x + xscale,y,obj_solid)) {
 		return;
+	}
 	switch characterID
     {
 		case characters.dos:

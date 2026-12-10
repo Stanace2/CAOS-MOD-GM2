@@ -249,3 +249,27 @@ add_music(street_1, "event:/music/w4/street", "event:/music/w4/streetsecret", fa
 add_music(chateau_1, "event:/music/w5/chateau", "event:/music/w1/medievalsecret", false);
 add_music(kidsparty_1, "event:/music/w5/kidsparty", "event:/music/w5/kidspartysecret", false);
 add_music(war_1, "event:/music/w5/war", "event:/music/w5/warsecret", false);
+add_music(sandbox_1, "event:/chaos-music/sandbox/gm_sandbox", "event:/chaos-music/sandbox/gm_sandboxsecret", false, function(_room, _event_instance)
+{
+	var s = -1;
+	switch (_room)
+	{
+		case sandbox_1:
+			s = 0;
+			break;
+		case sandbox_1a:
+		case sandbox_1b:
+			s = 1;
+			break;
+		case sandbox_1c:
+			s = 2;
+			break;
+		case sandbox_1d:
+			s = 3;
+			break;
+	}
+	if (s != -1)
+	{
+		fmod_event_instance_set_parameter(_event_instance, "state", s, true);
+	}
+});

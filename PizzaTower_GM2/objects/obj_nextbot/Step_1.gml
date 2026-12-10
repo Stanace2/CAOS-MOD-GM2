@@ -1,3 +1,5 @@
+if (instance_exists(obj_fadeout))
+	return;
 var _baddie = noone;
 var _player = noone;
 if instance_exists(obj_baddie) {
@@ -15,6 +17,11 @@ if (instance_exists(obj_baddie) && instance_exists(obj_player1)) {
 	victim = _player;
 } else
 	victim = noone;
+if (_player.state == states.actor) {
+	victim = noone;
+	if instance_exists(obj_baddie)
+		victim = _baddie;
+}
 if (victim != noone && instance_exists(victim)) {
 	var _f = collision_line(x, y + 45, victim.x, victim.y + 45, obj_solid, false, true) == noone && ((!place_meeting(x,y + 1,obj_platform) && !place_meeting(x,y,obj_platform)) || collision_line(x, y + 45, victim.x, victim.y + 45, obj_platform, false, true) == noone);
 	var _s = collision_line(x, y, victim.x, victim.y, obj_solid, false, true) == noone && ((!place_meeting(x,y + 1,obj_platform) && !place_meeting(x,y,obj_platform)) || collision_line(x, y, victim.x, victim.y, obj_platform, false, true) == noone);
@@ -48,10 +55,10 @@ if (victim != noone && instance_exists(victim)) {
 	}
 	if (dir == 0)
 		dir = 1;
-}
-if (victim.object_index == obj_player1) {
-	if (!victim.grounded && jump_buffer == 0)
-		jump_buffer = 20;
+	if (victim.object_index == obj_player1) {
+		if (!victim.grounded && jump_buffer == 0)
+			jump_buffer = 20;
+	}
 }
 if jump_buffer > 0
 	jump_buffer--;

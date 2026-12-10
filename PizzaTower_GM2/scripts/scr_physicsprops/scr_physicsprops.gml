@@ -49,6 +49,10 @@ function physics_create() {
 	bumpsnd = "event:/chaos-sfx/gm_/generic";
 	breaksnd = "event:/chaos-sfx/gm_/generic";
 	showdata = false;
+	bounced_side = false;
+	bounced_top = false;
+	quickbounce = true;
+	rot_spd = 1;
 }
 
 function physics_calculate() {
@@ -174,8 +178,8 @@ function physics_calculate() {
 			}
 		}
 		if (!grounded) {
-			pr += abs(hsp);
-			if abs(vsp > 4)
+			pr += abs(hsp) * rot_spd;
+			if (abs(vsp) > 4)
 				pr += 0.5;
 		}
 		if (pr > 359)
@@ -208,6 +212,8 @@ function physics_player() {
 		return;
 	if instance_exists(obj_player) {
 		with (obj_player) {
+			if (state == states.actor)
+				return;
 			if (other.tossed > 0)
 				return;
 			if (!place_meeting(x,y,other) && other.dropped) {
@@ -269,13 +275,15 @@ function physics_player() {
 							if (i == abs(bbox_right - bbox_left)) {
 								x = old_x;
 							}
+							if (i > 128)
+								break;
 						}
 						if (move != xscale || move == 0 || !place_meeting(x + xscale,y,other))
 						{
 							if (other.push_player != noone) {
 								other.push_speed = 0;
 								other.push_player = noone;
-								if (sprite_index == spr_player_grabbingmove) {
+								if (sprite_index == spr_phys_push) {
 									if state = states.normal
 										sprite_index = spr_idle;
 									else
@@ -287,10 +295,11 @@ function physics_player() {
 					}
 					if (place_meeting(x + xscale,y,other)) {
 						if (move == xscale) {
+							image_speed = 0.35;
 							if (other.push_player == noone) {
 								other.push_player = id;
 								if (state != states.crouch && state != states.crouchjump)
-									sprite_index = spr_player_grabbingmove;
+									sprite_index = spr_phys_push;
 							}
 							var _crouch = (state == states.crouch || state == states.crouchjump);
 							var _bs = 7;
@@ -348,18 +357,21 @@ function physics_player() {
 					_bump = true;
 				}
 				if !(_bump) {
+					trace("Detected for bump");
 					var _helper = 0;
 					if (PLAYER_HEAVY_H || PLAYER_HEAVY_HC)
 						_helper = 15;
-					if (place_meeting(x + hsp + (_helper * sign(hsp)),y,other) && !(PLAYER_NORMAL && hsp == 0)) {
+					trace(concat("checking... ", place_meeting(x + hsp + (_helper * sign(hsp)),y,other) && !(PLAYER_NORMAL && hsp == 0)));
+					if ((((state == states.mach3 || state == states.mach2 || state == states.tumble) && place_meeting(x + (32 * xscale),y,other)) || place_meeting(x + hsp + (_helper * sign(hsp)),y,other)) && !(PLAYER_NORMAL && hsp == 0)) {
 						if ((other.material == "bricks" && (PLAYER_LIGHT_UN || PLAYER_LIGHT_HC || PLAYER_LIGHT_H)) || (other.material == "metal" && (PLAYER_HEAVY_UN || PLAYER_HEAVY_H || PLAYER_HEAVY_HC))) {
 					
 						} else {
+							trace("bumping...");
 							with (other) {
 								thrown = 10;
-								hsp = other.hsp + (random_range(0, 5) * sign(other.hsp));
+								hsp = other.hsp + (random_range(1, 5) * sign(other.hsp));
 								if (other.vsp > -4 && other.vsp < 4)
-									vsp += (floor(abs(hsp) / 1.7) * -1) + (random_range(0, 6) * -1);
+									vsp += (floor(abs(hsp) / 1.7) * -1) + (random_range(1, 6) * -1);
 								physics_bounce("hsp");
 							}
 						}
@@ -367,17 +379,17 @@ function physics_player() {
 				} 
 				if (sprite_index == spr_hitwall && place_meeting(x + (xscale * 12),y,other)) {
 					with (other) {
-						hsp = ((16 / (mass * grav)) * other.xscale) + (random_range(0, 5) * other.xscale);
+						hsp = ((16 / (mass * grav)) * other.xscale) + (random_range(1, 5) * other.xscale);
 						if (other.vsp > -4 && other.vsp < 4)
-							vsp += random_range(0, 9) * -1;
+							vsp += random_range(1, 9) * -1;
 						physics_bounce("hsp");
 					}
 				}
 				if (sprite_index == spr_wallsplat && (place_meeting(x + hsp,y,other) || place_meeting(x + xscale,y,other))) {
 					with (other) {
-						hsp = ((12 / mass) * other.xscale) + (random_range(0, 2) * other.xscale);
+						hsp = ((12 / mass) * other.xscale) + (random_range(1, 2) * other.xscale);
 						if (other.vsp > -4 && other.vsp < 4)
-							vsp += -9 + (random_range(0, 6) * -1);
+							vsp += -9 + (random_range(1, 6) * -1);
 						physics_bounce("hsp");
 					}
 				}
@@ -407,6 +419,8 @@ function physics_baddie() {
 	var _victim = instance_place(x,y,obj_baddiecollisionbox)
 	var _prop = self;
 	if (_victim != noone) {
+		if (check_collision_spam(_victim.id))
+			return;
 		with (_victim) {
 			if (!instance_exists(baddieID))
 				return;
@@ -418,6 +432,7 @@ function physics_baddie() {
 			{
 				if (thrown && linethrown)
 			    {
+					array_push(_prop.collided, _victim.id);
 					with (_prop) {
 						hsp = -(18 * other.image_xscale);
 						physics_bounce("hsp");
@@ -452,6 +467,7 @@ function physics_baddie() {
 						_hitxscale = -sign(choose_speed()[0]);
 					if (baddieID.object_index == obj_pizzaball) {
 						if (baddieID.state != states.hit) {
+							array_push(_prop.collided, _victim.id);
 							fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
 							baddieID.hitLag = 0;
 							baddieID.hitX = baddieID.x;
@@ -481,6 +497,7 @@ function physics_baddie() {
 				with (baddieID)
 				{
 					if (state != states.hit) {
+						array_push(_prop.collided, _victim.id);
 						stuntouchbuffer = 15;
 						fmod_event_one_shot_3d("event:/sfx/pep/mach2bump", x, y);
 						instance_create(x, y, obj_bangeffect);
@@ -514,6 +531,7 @@ function physics_baddie() {
 					with (baddieID)
 					{
 						if (state != states.hit) {
+							array_push(_prop.collided, _victim.id);
 							stuntouchbuffer = 15;
 							fmod_event_one_shot_3d("event:/sfx/pep/mach2bump", x, y);
 							instance_create(x, y, obj_bangeffect);
@@ -555,6 +573,7 @@ function physics_baddie() {
 						with (other)
 							_hitxscale = -sign(choose_speed()[0]);
 						if (baddieID.object_index == obj_pizzaball) {
+							array_push(_prop.collided, _victim.id);
 							if (baddieID.state != states.hit) {
 								fmod_event_one_shot_3d("event:/sfx/pep/punch", x, y);
 								baddieID.hitLag = 0;
@@ -625,11 +644,31 @@ function physics_hurtbox() {
 							hsp = -(25 * sign(_col.image_xscale));
 						else
 							hsp = choose(-15, 15);
-						vsp = physics_bounce("vsp");
+						if (_col.object_index != obj_current)
+							vsp = physics_bounce("vsp");
+						else
+							vsp *= -1;
 						if (_col.object_index == obj_boilingsauce)
 							hsp = physics_bounce("hsp", false);
 						else
 							hsp *= -1;
+						if (_col.object_index == obj_water || _col.object_index == obj_current) {
+							with (instance_create(x, y, obj_slidecloud))
+							{
+								sprite_index = spr_watereffect;
+								fmod_event_one_shot_3d("event:/sfx/misc/waterslidesplash", x, y);
+							}
+						}
+						if (_col.object_index == obj_boilingsauce) {
+							fmod_event_one_shot_3d("event:/sfx/pep/burn", x, y);
+							repeat (3)
+							{
+								instance_create(x, y, obj_firemouthflame);
+							}
+						}
+						if (_col.object_index == obj_spike) {
+							fmod_event_one_shot_3d("event:/sfx/enemies/pizzardelectricity", x, y);
+						}
 						break;
 					case obj_shotgunbullet:
 						if (phys_hp != -1) {
@@ -832,7 +871,7 @@ function physics_bounce(_vector, _effect = true) {
 		}
 		if (bounce_entropy < (mass * grav) + grav)
 			bounce_entropy = ((mass * grav) + grav) * 1.1;
-		if (abs(_value) > bounciness) {
+		if ((abs(_value) > bounciness && quickbounce) || (abs(_value) > 6 && !quickbounce)) {
 			if (abs(_value) < (mass * grav) + grav)
 				return 0;
 			var _offset = 0;
@@ -845,6 +884,7 @@ function physics_bounce(_vector, _effect = true) {
 					instance_create(x + _offset, bbox_top, obj_bumpeffect)  
 			}
 			fmod_event_one_shot_3d(bumpsnd, x, y);
+			bounced_top = true;
 			return (_value + (bounce_entropy * sign(_value) * -1)) * (bounciness) * -1;
 		} else {
 			return 0;
@@ -871,6 +911,7 @@ function physics_bounce(_vector, _effect = true) {
 				instance_create(bbox_right, y + _offset, obj_bumpeffect);
 		}
 		fmod_event_one_shot_3d(bumpsnd, x, y);
+		bounced_side = true;
 		return (_value + (bounce_entropy * sign(_value) * -1)) * (bounciness) * -1;
 	}
 }

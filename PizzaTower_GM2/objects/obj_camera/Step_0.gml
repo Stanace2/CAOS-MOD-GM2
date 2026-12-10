@@ -2,7 +2,10 @@ if (room == editor_room)
 {
 	exit;
 }
-player = (obj_player1.spotlight == true) ? obj_player1 : obj_player2;
+if (player == noone || !instance_exists(player))
+	player = (obj_player1.spotlight == true) ? obj_player1 : obj_player2;
+if (!instance_exists(player))
+	return;
 if (!instance_exists(obj_pizzaball))
 {
 	targetgolf = noone;
@@ -20,7 +23,7 @@ if (healthshaketime == 0)
 {
 	healthshake = 0;
 }
-if (obj_player1.character == "V")
+if (player.character == "V")
 {
 	if (healthold != global.playerhealth)
 	{
@@ -29,7 +32,7 @@ if (obj_player1.character == "V")
 		healthold = global.playerhealth;
 	}
 }
-else if (obj_player1.character == "P")
+else if (player.character == "P")
 {
 	if (healthold != global.hp)
 	{
@@ -97,7 +100,7 @@ if (shoving == true && image_index >= 3 && bang == false)
 {
 	with (instance_create(x, y, obj_fallingHUDface))
 	{
-		if ((obj_player1.spotlight == false && obj_player1.character == "P") || (obj_player1.spotlight == true && obj_player2.character == "P"))
+		if ((player.spotlight == false && player.character == "P") || (player.spotlight == true && obj_player2.character == "P"))
 		{
 			sprite = spr_pepinoHUDscream;
 			hsp = random_range(-1, -5);
@@ -173,7 +176,7 @@ if (instance_exists(player) && !lock && player.state != states.timesup && player
 	switch (state)
 	{
 		case states.normal:
-			if (room == boss_pizzaface && instance_exists(obj_player1) && instance_exists(obj_pizzaface_thunderdark) && obj_player1.state != states.supergrab)
+			if (room == boss_pizzaface && instance_exists(player) && instance_exists(obj_pizzaface_thunderdark) && player.state != states.supergrab)
 			{
 				camera_set_view_size(view_camera[0], SCREEN_WIDTH * camzoom, SCREEN_HEIGHT * camzoom);
 				camzoom = lerp(camzoom, 1, 0.08);
@@ -256,10 +259,10 @@ if (instance_exists(player) && !lock && player.state != states.timesup && player
 				}
 				else if (obj_player2.state != states.titlescreen)
 				{
-					cam_x = ((obj_player1.x + obj_player2.x) / 2) - (cam_width / 2);
-					cam_y = ((obj_player1.y + obj_player2.y) / 2) - (cam_height / 2);
-					var disx = abs(obj_player1.x - obj_player2.x) / coop_zoom_width;
-					var disy = abs(obj_player1.y - obj_player2.y) / coop_zoom_height;
+					cam_x = ((player.x + obj_player2.x) / 2) - (cam_width / 2);
+					cam_y = ((player.y + obj_player2.y) / 2) - (cam_height / 2);
+					var disx = abs(player.x - obj_player2.x) / coop_zoom_width;
+					var disy = abs(player.y - obj_player2.y) / coop_zoom_height;
 					var dis = max(disx, disy);
 					dis = max(1, dis);
 					camera_zoom(dis, 0.035);
@@ -274,10 +277,10 @@ if (instance_exists(player) && !lock && player.state != states.timesup && player
 					_px = obj_player2.x;
 					_py = obj_player2.y;
 				}
-				cam_x = ((obj_player1.x + targetgolf.x + _px) / 2) - (cam_width / 2);
-				cam_y = ((obj_player1.y + targetgolf.y + _py) / 2) - (cam_height / 2) - 50;
-				var disx = abs(obj_player1.x - targetgolf.x - _px) / coop_zoom_width;
-				var disy = abs(obj_player1.y - targetgolf.y - _py) / coop_zoom_height;
+				cam_x = ((player.x + targetgolf.x + _px) / 2) - (cam_width / 2);
+				cam_y = ((player.y + targetgolf.y + _py) / 2) - (cam_height / 2) - 50;
+				var disx = abs(player.x - targetgolf.x - _px) / coop_zoom_width;
+				var disy = abs(player.y - targetgolf.y - _py) / coop_zoom_height;
 				var dis = max(disx, disy);
 				dis = max(1, dis);
 				camera_zoom(dis, 0.035);

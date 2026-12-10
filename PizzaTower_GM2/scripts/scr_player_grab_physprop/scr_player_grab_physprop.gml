@@ -236,9 +236,13 @@ function scr_clean_propexit(_prop, _offset, _horizontal) {
 	with (_prop) {
 		if place_meeting(x,y,obj_destructibles)
 			instance_destroy(instance_place(x,y,obj_destructibles))
+		if place_meeting(x + (32 * sign(hsp)),y,obj_destructibles)
+			instance_destroy(instance_place(x + (32 * sign(hsp)),y,obj_destructibles))
 		if place_meeting(x,y,obj_metalblock) && mass >= 1
 			instance_destroy(instance_place(x,y,obj_metalblock))
-		if place_meeting(x,y,obj_baddiecollisionbox) {
+		if place_meeting(x + (32 * sign(hsp)),y,obj_metalblock) && mass >= 1
+			instance_destroy(instance_place(x + (32 * sign(hsp)),y,obj_metalblock))
+		if place_meeting(x,y,obj_baddiecollisionbox) || place_meeting(x + (32 * sign(hsp)),y,obj_baddiecollisionbox) {
 			with (instance_place(x,y,obj_baddiecollisionbox)) {
 				if (baddieID.object_index == obj_pizzaball) {
 					if (baddieID.state != states.hit) {

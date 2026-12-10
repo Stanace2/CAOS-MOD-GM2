@@ -3,6 +3,7 @@ enum nbstates {
 	hide = 1,
 	jumpout = 2
 }
+alarm[0] = 150;
 sprite_index = spr_nextbot;
 depth = 0;
 hsp = 0;
@@ -33,3 +34,7 @@ image_index = floor(random_range(0,image_number));
 accel += random_range(-0.1, 0.1);
 movespeed += random_range(-1.5, 0);
 showdata = false;
+quotesnd = fmod_event_create_instance("event:/chaos-sfx/gm_/nextbot/quote");
+fmod_event_instance_set_3d_attributes(quotesnd, x, y);
+loopsnd = fmod_event_create_instance("event:/chaos-sfx/gm_/nextbot/loop");
+fmod_event_instance_set_3d_attributes(loopsnd, x, y);

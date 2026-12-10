@@ -69,3 +69,6 @@ if (array_length(collided) > 0) {
 			array_delete(collided,i,1);
 	}
 }
+
+bounced_side = false;
+bounced_top = false;

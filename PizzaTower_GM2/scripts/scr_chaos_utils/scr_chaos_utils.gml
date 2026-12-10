@@ -395,6 +395,7 @@ function scr_nextbot_pathing() {
 				if (place_meeting(x + _sphilly,y + _yoffset + 1,obj_slope)) 
 					break;
 				if (j == 63) {
+					_slope = false;
 					_abism = true;
 					_philly = x + _sphilly;
 				}

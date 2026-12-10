@@ -1,5 +1,8 @@
 with (other)
 {
+	if (shotgunAnim || global.pistol) {
+		fmod_event_one_shot_3d("event:/sfx/misc/detransfo", x, y);
+	}
 	if (shotgunAnim)
 	{
 		shotgunAnim = false;
@@ -23,8 +26,5 @@ with (other)
 			state = states.normal;
 		with (instance_create(x, y, obj_sausageman_dead))
 			sprite_index = spr_pistolrevolver;
-	}
-	if (shotgunAnim || global.pistol) {
-		fmod_event_one_shot_3d("event:/sfx/misc/detransfo", x, y);
 	}
 }

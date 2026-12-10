@@ -1,7 +1,12 @@
 if (victim == noone || !instance_exists(victim))
 	return;
+if (instance_exists(obj_fadeout))
+	return;
 switch state {
 	case nbstates.chase:
+		if (!fmod_event_instance_is_playing(loopsnd))
+			fmod_event_instance_play(loopsnd);
+		fmod_event_instance_set_3d_attributes(loopsnd, x, y);
 		depth = 0;
 		if grounded
 			hsp = Approach(hsp, movespeed * dir, accel);
@@ -30,7 +35,7 @@ switch state {
 			if (place_meeting((x - other.hsp), y, other) || place_meeting((x + other.dir), y, other) || place_meeting(x, (y + other.vsp), other) || place_meeting(x, (y - 1), other)) {
 			    if (!phys_solid) {
 					h_momentum = other.hsp * other.dir;
-					v_momentum = other.vsp * sign(y - other.y);
+					v_momentum = (other.vsp + random_range(-8,-15)) * sign(y - other.y);
 					hsp += physics_bounce("h_momentum");
 					vsp += physics_bounce("v_momentum");
 					h_momentum = 0;
@@ -65,15 +70,20 @@ switch state {
 		scr_collide();
 		break;
 	case nbstates.hide:
+		if (fmod_event_instance_is_playing(loopsnd))
+			fmod_event_instance_stop(loopsnd, 1);
 		depth = 103;
 		if ((v_dis < 150 || (v_below && victim.x > x - 90 && victim.x < x + 90)) && sight) {
 			state = nbstates.jumpout;
 			screamer_x = x;
 			screamer_y = y;
 			shakey = 15;
+			fmod_event_one_shot_3d("event:/sfx/enemies/comingoutground", x, y);
 		}
 		break;
 	case nbstates.jumpout:
+		if (fmod_event_instance_is_playing(loopsnd))
+			fmod_event_instance_stop(loopsnd, 1);
 		if (shakey > 0) {
 			depth = 103;
 			shakey--;
@@ -95,3 +105,5 @@ switch state {
 		}
 		break;
 }
+
+fmod_event_instance_set_3d_attributes(quotesnd, x, y);

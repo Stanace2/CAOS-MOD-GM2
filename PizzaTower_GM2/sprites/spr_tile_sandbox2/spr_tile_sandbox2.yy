@@ -13,13 +13,13 @@
   "bbox_left": 0,
   "bbox_right": 671,
   "bbox_top": 0,
-  "bbox_bottom": 671,
+  "bbox_bottom": 830,
   "HTile": false,
   "VTile": false,
   "For3D": false,
   "DynamicTexturePage": false,
   "width": 672,
-  "height": 672,
+  "height": 832,
   "textureGroupId": {
     "name": "backgroundgroup",
     "path": "texturegroups/backgroundgroup",
@@ -28,7 +28,7 @@
   "gridX": 0,
   "gridY": 0,
   "frames": [
-    {"resourceType":"GMSpriteFrame","resourceVersion":"1.1","name":"ad3dba5b-8661-41d6-b1c1-251f1af297c3",},
+    {"resourceType":"GMSpriteFrame","resourceVersion":"1.1","name":"3ecd6183-d2a2-430b-990c-948fa389b22f",},
   ],
   "sequence": {
     "resourceType": "GMSequence",
@@ -45,7 +45,7 @@
     "moments": {"Keyframes":[],"resourceVersion":"1.0","resourceType":"KeyframeStore<MomentsEventKeyframe>",},
     "tracks": [
       {"resourceType":"GMSpriteFramesTrack","resourceVersion":"1.0","name":"frames","spriteId":null,"keyframes":{"Keyframes":[
-            {"id":"876f6e65-972a-4c5e-adbd-b8ead5023850","Key":0.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"ad3dba5b-8661-41d6-b1c1-251f1af297c3","path":"sprites/spr_tile_sandbox2/spr_tile_sandbox2.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
+            {"id":"fdef5e2f-1466-4add-8f8b-ab10ddc8bdd6","Key":0.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"3ecd6183-d2a2-430b-990c-948fa389b22f","path":"sprites/spr_tile_sandbox2/spr_tile_sandbox2.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
           ],"resourceVersion":"1.0","resourceType":"KeyframeStore<SpriteFrameKeyframe>",},"trackColour":0,"inheritsTrackColour":true,"builtinName":0,"traits":0,"interpolation":1,"tracks":[],"events":[],"isCreationTrack":false,"modifiers":[],},
     ],
     "visibleRange": null,
@@ -64,7 +64,7 @@
     "eventStubScript": null,
   },
   "layers": [
-    {"resourceType":"GMImageLayer","resourceVersion":"1.0","name":"0dc2bad1-f2fc-4b37-abbc-3c409d6dcce4","visible":true,"isLocked":false,"blendMode":0,"opacity":100.0,"displayName":"default",},
+    {"resourceType":"GMImageLayer","resourceVersion":"1.0","name":"fe552412-b823-4ca2-9951-95473f1cb3cc","visible":true,"isLocked":false,"blendMode":0,"opacity":100.0,"displayName":"default",},
   ],
   "nineSlice": null,
   "parent": {

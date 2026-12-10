@@ -1,6 +1,12 @@
 function scr_spr_wm() {
-	// Phys kick
+	// // Caos mod
+	// Phys props
 	spr_kickdown_finishingblow = spr_player_Sjumpprep
+	spr_phys_push = spr_player_grabbingmove
+	spr_gmdeath_fly = spr_player_outofpizza2
+	spr_gmdeath_land = spr_player_outofpizza3
+	spr_gmdeath_rest = spr_player_outofpizza4
+	// //
 	// Roll
 	spr_wm_roll = spr_wethamroll
 	spr_w_lonjump = spr_wetham_longjump

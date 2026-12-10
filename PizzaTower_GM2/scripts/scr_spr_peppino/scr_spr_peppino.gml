@@ -1,8 +1,22 @@
 function scr_spr_peppino() {
-	// Phys kick
-	spr_kickdown_finishingblow = spr_player_Sjumpprep
-	// Normal
+	// // Caos mod
+	// Phys props
+	spr_kickdown_finishingblow = spr_player_kickdown
+	spr_phys_push = spr_player_push
+	spr_gmdeath_fly = spr_player_ragdoll_air
+	spr_gmdeath_land = spr_player_ragdoll_land
+	spr_gmdeath_rest = spr_player_ragdoll
+	// Dresser
 	spr_dressup = spr_pep_palettedressup
+	spr_paletteactor1 = spr_player_idle
+	spr_paletteactor2 = spr_player_3hpidle
+	spr_paletteactor3 = spr_player_rageidle
+	spr_paletteactor4 = spr_player_pistolidle
+	spr_paletteactor5 = spr_player_panic
+	spr_paletteactor6 = spr_player_smirk
+	spr_paletteactor7 = spr_file1
+	// //
+	// Normal
 	spr_idle = spr_player_idle  
     spr_move = spr_player_move  
     spr_land2 = spr_player_land2  
@@ -315,13 +329,6 @@ function scr_spr_peppino() {
 	spr_rocketrun = spr_player_rocketrun
 	// Other
     spr_palette = spr_peppalette  
-	spr_paletteactor1 = spr_player_idle
-	spr_paletteactor2 = spr_player_3hpidle
-	spr_paletteactor3 = spr_player_rageidle
-	spr_paletteactor4 = spr_player_pistolidle
-	spr_paletteactor5 = spr_player_panic
-	spr_paletteactor6 = spr_player_smirk
-	spr_paletteactor7 = spr_file1
 	// - Match
 	spr_vstitle = spr_vstitle_player
 	spr_vsportrait = spr_vspeppino

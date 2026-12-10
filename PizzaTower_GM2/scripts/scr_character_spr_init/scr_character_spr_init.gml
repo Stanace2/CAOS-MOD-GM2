@@ -3,8 +3,8 @@ function scr_character_spr_init(_hud = true) // starts only the necessary sprite
     switch characterID  
     {  
         case characters.dos:  
-			global.mach_color1 = make_colour_rgb(255, 0, 81); //water
-			global.mach_color2 = make_colour_rgb(0, 255, 162); //melon
+			global.mach_color1 = make_colour_rgb(255, 0, 123); //water
+			global.mach_color2 = make_colour_rgb(0, 255, 195); //melon
             scr_spr_dos()  
             break  
         case characters.wm:  

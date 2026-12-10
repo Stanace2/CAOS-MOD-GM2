@@ -1,6 +1,12 @@
 function scr_spr_dos() {
-	// Phys kick
-	spr_kickdown_finishingblow = spr_player_Sjumpprep
+	// // Caos mod
+	// Phys props
+	spr_kickdown_finishingblow = spr_dos_kickdown
+	spr_phys_push = spr_dos_push
+	spr_gmdeath_fly = spr_dos_ragdoll_air
+	spr_gmdeath_land = spr_dos_ragdoll_land
+	spr_gmdeath_rest = spr_dos_ragdoll
+	// //
 	// Normal
 	spr_judge = spr_dos_judge
 	spr_dressup = spr_dos_dressup

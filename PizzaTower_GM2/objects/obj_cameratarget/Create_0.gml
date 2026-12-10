@@ -1,0 +1,23 @@
+hsp = 0;
+vsp = 0;
+hsp_carry = 0; 
+vsp_carry = 0;
+platformid = -4;
+grav = 0.5;
+grounded = false;
+state = states.normal;
+spotlight = true;
+cutscene = false;
+character = "P";
+collision_flags = 0;
+spr_fightball = false;
+xscale = 1;
+movespeed = 0;
+ratmount_movespeed = 0;
+tauntstoredmovespeed = 0;
+with (obj_camera) {
+	player = other;
+}
+ease = 0;
+decay = 0;
+follow = undefined;
