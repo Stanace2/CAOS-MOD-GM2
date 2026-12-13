@@ -188,7 +188,8 @@ function scr_collide_destructibles()
 				num = instance_place_list(x, y + vsp + 2, obj_destructibles, global.instancelist, false);
 				for (var j = 0; j < num; j++)
 				{
-					instance_destroy(ds_list_find_value(global.instancelist, j));
+					if instance_exists(ds_list_find_value(global.instancelist, j))
+						instance_destroy(ds_list_find_value(global.instancelist, j));
 				}
 				ds_list_clear(global.instancelist);
 			}

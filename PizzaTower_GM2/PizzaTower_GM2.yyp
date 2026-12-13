@@ -2159,6 +2159,7 @@
     {"id":{"name":"scr_mrstickboss_states","path":"scripts/scr_mrstickboss_states/scr_mrstickboss_states.yy",},"order":439,},
     {"id":{"name":"obj_minecart_rail","path":"objects/obj_minecart_rail/obj_minecart_rail.yy",},"order":439,},
     {"id":{"name":"spr_dos_snapjumpinter","path":"sprites/spr_dos_snapjumpinter/spr_dos_snapjumpinter.yy",},"order":17,},
+    {"id":{"name":"scr_dos_mach2","path":"scripts/scr_dos_mach2/scr_dos_mach2.yy",},"order":11,},
     {"id":{"name":"freezer_2","path":"rooms/freezer_2/freezer_2.yy",},"order":439,},
     {"id":{"name":"spr_kentukykenny_throw","path":"sprites/spr_kentukykenny_throw/spr_kentukykenny_throw.yy",},"order":439,},
     {"id":{"name":"save_level","path":"scripts/save_level/save_level.yy",},"order":440,},

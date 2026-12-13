@@ -1,2 +1,2 @@
 particlespr = spr_graveyarddebris2;
-targettiles = "Tiles_Foreground1";
+targettiles = "Tiles_2";

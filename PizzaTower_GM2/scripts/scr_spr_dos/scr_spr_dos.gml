@@ -434,11 +434,18 @@ function scr_spr_dos() {
 	spr_rolljump = spr_dos_rolljump;
 	spr_walllaunch = spr_dos_walllaunch;
 	//// - SnapJumping
+	spr_snapground = spr_dos_snapjump_ground;
+	spr_snapground_loop = spr_dos_snapjump_ground_loop;
 	spr_snapcrouch = spr_dos_snapcrouch;
 	spr_snapcrouch_loop = spr_dos_snapcrouch_loop;
+	spr_snapmach2 = spr_dos_mach2_snapjump;
 	spr_snaphighjump = spr_dos_snaphighjump;
 	spr_snapjump = spr_dos_snapjump;
 	spr_snapjumpinter = spr_dos_snapjumpinter;
 	spr_snapjumpstart = spr_dos_snapjumpstart;
 	spr_snapnailit = spr_dos_snapnailit;
+	spr_snapnailit_ground = spr_dos_snapnailit_ground;
+	//// - CatStep
+	spr_catstep = spr_dos_catstep;
+	spr_catstep_loop = spr_dos_catstep_loop;
 }

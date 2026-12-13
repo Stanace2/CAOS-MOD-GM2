@@ -2,6 +2,9 @@ function scr_player_mach2()
 {
 	switch characterID
     {
+		case characters.dos:
+			scr_dos_mach2()
+			return;
         case characters.wm:
             scr_wmp_mach2()
             return;

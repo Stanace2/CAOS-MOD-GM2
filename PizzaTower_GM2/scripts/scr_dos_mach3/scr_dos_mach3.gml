@@ -108,6 +108,8 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
             crouchslideAnim = 1
             if (floor(image_index) == (image_number - 1) && sprite_index == spr_machsplit)
                 sprite_index = spr_machsplit_loop
+			if (floor(image_index) == (image_number - 1) && sprite_index == spr_catstep)
+                sprite_index = spr_catstep_loop
             if (floor(image_index) == (image_number - 1) && sprite_index == spr_playerN_skateboarddoublejump)
                 image_index = image_number - 3
             if (sprite_index == spr_playerN_skateboarddoublejump && grounded && vsp > 0)
@@ -140,13 +142,13 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
                 scr_player_do_noisecrusher()
             if (fightball == 0)
             {
-                if (mach4mode && (!grounded) && sprite_index != spr_dos_unhingedrun && sprite_index != spr_spinkf && sprite_index != spr_machsplit_loop && sprite_index != spr_machsplit && ispeppino)
+                if (mach4mode && (!grounded) && sprite_index != spr_dos_unhingedrun && sprite_index != spr_catstep && sprite_index != spr_catstep_loop  && sprite_index != spr_spinkf && sprite_index != spr_machsplit_loop && sprite_index != spr_machsplit && ispeppino)
                     sprite_index = spr_rolljump
                 if (sprite_index == spr_mach3jump && floor(image_index) == (image_number - 1))
                     sprite_index = mach3_spr
                 if (sprite_index == spr_superjumpcancel && grounded)
                     sprite_index = mach3_spr
-                if ((sprite_index == spr_machsplit_loop || sprite_index == spr_spinkf) && grounded)
+                if ((sprite_index == spr_catstep_loop || sprite_index == spr_machsplit_loop || sprite_index == spr_spinkf) && grounded)
                 {
                     flash = 1
                     sprite_index = spr_rollgetup
@@ -164,7 +166,7 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
                     sprite_index = spr_playerN_sidewayspinend
                 if (grounded && (sprite_index == spr_playerN_sidewayspin || sprite_index == spr_playerN_sidewayspinend))
                     sprite_index = mach3_spr
-                if ((movespeed >= mach3movespeed && sprite_index != spr_dos_unhingedrun && sprite_index != spr_crazyrun && sprite_index != spr_superjumpcancel_start && sprite_index != spr_spinkf && sprite_index != spr_machsplit_loop && sprite_index != spr_machsplit && sprite_index != spr_taunt && sprite_index != spr_rolljump) || (sprite_index == spr_rolljump && grounded && movespeed >= mach3movespeed))
+                if ((movespeed >= mach3movespeed && sprite_index != spr_dos_unhingedrun && sprite_index != spr_crazyrun && sprite_index != spr_superjumpcancel_start && sprite_index != spr_spinkf && sprite_index != spr_catstep && sprite_index != spr_catstep_loop && sprite_index != spr_machsplit_loop && sprite_index != spr_machsplit && sprite_index != spr_taunt && sprite_index != spr_rolljump) || (sprite_index == spr_rolljump && grounded && movespeed >= mach3movespeed))
                 {
                     mach4mode = 1
                     flash = 1
@@ -457,7 +459,7 @@ function scr_dos_mach3() //gml_Script_scr_dos_mach3
         image_speed = 0.8
     else if (sprite_index == spr_rolljump && movespeed < mach3movespeed)
         image_speed = 0.6
-    else if (sprite_index == spr_machsplit || sprite_index == spr_spinkf)
+    else if (sprite_index == spr_machsplit || sprite_index == spr_catstep_loop || sprite_index == spr_catstep || sprite_index == spr_spinkf)
         image_speed = 0.35
     else
         image_speed = 0.4

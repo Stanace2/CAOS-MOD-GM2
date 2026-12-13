@@ -151,7 +151,7 @@ function scr_dos_normal()
                     facehurt = 0
                     idle = 0
                 }
-                if (((!global.pistol) || (!ispeppino)) && sprite_index != spr_snapnailit && sprite_index != spr_judge && sprite_index != spr_player_freezeridle && sprite_index != spr_donisha_scared && (!shotgunAnim) && sprite_index != spr_idle1 && sprite_index != spr_idle2 && sprite_index != spr_idle3 && sprite_index != spr_idle4 && sprite_index != spr_idle5 && sprite_index != spr_idle6)
+                if (((!global.pistol) || (!ispeppino)) && sprite_index != spr_snapnailit_ground && sprite_index != spr_snapnailit && sprite_index != spr_judge && sprite_index != spr_player_freezeridle && sprite_index != spr_donisha_scared && (!shotgunAnim) && sprite_index != spr_idle1 && sprite_index != spr_idle2 && sprite_index != spr_idle3 && sprite_index != spr_idle4 && sprite_index != spr_idle5 && sprite_index != spr_idle6)
                 {
                     idleanim = random_range(0, 100)
                     if (irandom(100) <= 25)
@@ -177,7 +177,7 @@ function scr_dos_normal()
                 {
                     start_running = 1
                     movespeed = 0
-                    if (sprite_index == spr_snapnailit)
+                    if (sprite_index == spr_snapnailit || sprite_index == spr_snapnailit_ground)
                     {
                     }
                     else if shoot
@@ -278,6 +278,7 @@ function scr_dos_normal()
         switch sprite_index
         {
             case spr_snapnailit:
+			case spr_snapnailit_ground:
                 image_index = 0
                 sprite_index = idlespr
                 if shotgunAnim

@@ -27,35 +27,56 @@ function doSnapjump()
             fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
             if global.noisejetpack
                 snapjumps += 1
-            sprite_index = spr_snapjumpinter
             jumpstop = 1
             fmod_event_one_shot_3d("event:/sfx/pep/jump", x, y)
             image_index = 0
             vsp = -5
             movespeed = abs(wallspeed)
+			if (movespeed < 12)
+				sprite_index = spr_snapmach2
+			else
+				sprite_index = spr_snapjumpinter
             hsp = 10 * xscale
             walljumpbuffer = 4
             state = states.machcancel
             return 1;
         }
-        else if grounded
+        else if grounded 
         {
-            poundbuffer = 15
-            input_buffer_slap = 0
-            if (movespeed >= 12)
-            {
-                repeat (5)
-                    instance_create(x, y, obj_firemouthflame)
-            }
-            fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
-            if global.noisejetpack
-                snapjumps += 1
-            sprite_index = spr_snapjumpstart
-            vsp = -9
-            jumpstop = 1
-            image_index = 0
-            state = states.machcancel
-            return 1;
+			if (state == states.handstandjump) {
+	            poundbuffer = 15
+	            input_buffer_slap = 0
+	            if (movespeed >= 12)
+	            {
+	                repeat (5)
+	                    instance_create(x, y, obj_firemouthflame)
+	            }
+	            fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
+	            if global.noisejetpack
+	                snapjumps += 1
+	            sprite_index = spr_snapjumpstart
+	            vsp = -9
+	            jumpstop = 1
+	            image_index = 0
+	            state = states.machcancel
+	            return 1;
+			} else {
+				poundbuffer = 15
+	            input_buffer_slap = 0
+	            if (movespeed >= 12)
+	            {
+	                repeat (5)
+	                    instance_create(x, y, obj_firemouthflame)
+	            }
+	            fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
+	            if global.noisejetpack
+	                snapjumps += 1
+	            sprite_index = spr_snapground
+	            jumpstop = 1
+	            image_index = 0
+	            state = states.machcancel
+	            return 1;
+			}
         }
         else
         {
@@ -69,15 +90,21 @@ function doSnapjump()
             fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
             if global.noisejetpack
                 snapjumps += 1
-            if key_down
-            {
-                vsp = 0
-                if (sprite_index == spr_rolljump || sprite_index == spr_spinkf)
-                    vsp = -5
-            }
-            else
-                vsp = -11
-            sprite_index = spr_snapjumpinter
+			if (state == states.handstandjump)
+				vsp = -11;
+			else {
+				if (key_down) {
+					vsp = 8;
+				} else {
+		            vsp = -8;
+		            if (sprite_index == spr_rolljump || sprite_index == spr_spinkf)
+						vsp = -5
+				}
+			}
+            if (movespeed < 12)
+				sprite_index = spr_snapmach2
+			else
+				sprite_index = spr_snapjumpinter
             jumpstop = 1
             image_index = 0
             state = states.machcancel

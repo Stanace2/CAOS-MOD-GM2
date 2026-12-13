@@ -1,11 +1,11 @@
 function scr_doniMoveset() //gml_Script_scr_doniMoveset
 {
-    if (sprite_index == spr_machsplit && floor(image_index) < 4)
+    if ((sprite_index == spr_machsplit || sprite_index == spr_catstep) && floor(image_index) < 4)
         vsp = 0.5
     if 
 	(
 		grounded && input_buffer_jump < 30 && input_buffer_jump != 0 && vsp > -0.5 && 
-		(sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit || sprite_index == spr_spinkf)
+		(sprite_index == spr_catstep || sprite_index == spr_catstep_loop || sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit || sprite_index == spr_spinkf)
 	)
     {
         poundbuffer = 15
@@ -27,7 +27,7 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
         image_index = 0
         return 0;
     }
-    if (move != xscale && move != 0 && (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit))
+    if (move != xscale && move != 0 && (sprite_index == spr_catstep || sprite_index == spr_catstep_loop || sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit))
     {
         fmod_event_one_shot_3d("event:/sfx/pep/grabcancel", x, y)
         sprite_index = spr_poundaircancel
@@ -37,13 +37,20 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
         state = states.jump
         return 0;
     }
-    if ((!grounded) && (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (key_down2 || (key_shoot2 && (!dragonsnap))))
+    if ((!grounded) && (sprite_index == spr_catstep || sprite_index == spr_catstep_loop || sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (key_down2 || (key_shoot2 && simple && (!dragonsnap))))
     {
-        drillexitspd = movespeed
-        sprite_index = spr_machdrill
-        hsp = 0
-        freefallsmash = 13
-        movespeed = 0
+		if (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) {
+	        drillexitspd = movespeed
+	        sprite_index = spr_machdrill
+	        hsp = 0
+	        movespeed = 0
+			freefallsmash = 13
+		} else {
+			image_index = 0;
+			sprite_index = spr_bodyslamstart;
+			hsp /= 2;
+			freefallsmash = 7
+		}
         vsp = 20
         state = states.freefall
         return 0;
@@ -70,7 +77,7 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
     }
     if (grounded && poundbuffer < 13)
         poundbuffer = 0
-    if ((!grounded) && (sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
+    if ((!grounded) && (sprite_index == spr_catstep || sprite_index == spr_catstep_loop || sprite_index == spr_machsplit_loop || sprite_index == spr_machsplit) && (scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
     {
         var _climb = 1
         if (!ispeppino)
@@ -194,7 +201,7 @@ function scr_doniMoveset() //gml_Script_scr_doniMoveset
 
 function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
 {
-    if ((sprite_index == spr_snapjumpstart || /*sprite_index == spr_dos_dragonsnap || sprite_index == spr_player_snapcut ||*/ sprite_index == spr_snapjump || sprite_index == spr_snapjumpinter || sprite_index == spr_snaphighjump) && ispeppino)
+    if ((sprite_index == spr_snapmach2 || sprite_index == spr_snapground_loop || sprite_index == spr_snapground || sprite_index == spr_snapjumpstart || /*sprite_index == spr_dos_dragonsnap || sprite_index == spr_player_snapcut ||*/ sprite_index == spr_snapjump || sprite_index == spr_snapjumpinter || sprite_index == spr_snaphighjump) && ispeppino)
     {
         mask_index = spr_player_mask
         var init = ((sprite_index == spr_snapjumpstart || sprite_index == spr_snaphighjump) && image_index < 2)
@@ -220,7 +227,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                 }
             }
         }
-        if ((!grounded) && (!key_down) && (key_slap2 || key_shoot2) && ((scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + xscale), y, obj_destructibles))) && (!(place_meeting((x + xscale), y, obj_metalblock))))
+        if ((!grounded) && (!key_down) && (key_slap2 || (key_shoot2 && simple)) && ((scr_meeting((x + xscale), y, obj_solid) && !place_meeting((x + xscale), y, obj_invertedplatform)) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + xscale), y, obj_destructibles))) && (!(place_meeting((x + xscale), y, obj_metalblock))))
         {
             input_buffer_slap = 0
             if (movespeed < 12 && snapjumps < 2)
@@ -234,13 +241,30 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
             snapjumps = 0
             return 0;
         }
-        if (key_slap2 || key_shoot2)
+		if (grounded && sprite_index == spr_snapground && scr_meeting(x + xscale,y, obj_solid))
+        {
+            var gap = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_solid, 0, 1)
+            var dx = collision_line(x, (y + 20), (x + 50 * xscale), (y + 20), obj_destructibles, 0, 1)
+            if ((gap == noone || gap.object_index == obj_invertedplatform || dx != noone))
+            {
+				x += xscale;
+                mask_index = spr_crouchmask
+                state = states.tumble
+                sprite_index = spr_machroll
+                image_index = 0
+                fmod_event_instance_play(snd_dive)
+                return;
+            }
+            var _climb = 1
+            _climb = ledge_bump(40)
+        }
+        if (key_slap2 || (key_shoot2 && simple))
         {
             if (!key_down)
             {
                 if ((!grounded) && (scr_meeting((x + hsp), y, obj_solid) || scr_solid_slope((x + hsp), y)) && (!(place_meeting((x + hsp), y, obj_destructibles))) && (!(place_meeting((x + hsp), y, obj_mach3solid))) && (!(place_meeting((x + hsp), y, obj_metalblock))))
                 {
-                    _climb = 1
+                    var _climb = 1
                     if (!ispeppino)
                         _climb = ledge_bump(40, (abs(hsp) + 1))
                     if _climb
@@ -270,7 +294,10 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                     input_buffer_slap = 0
                     input_buffer_chaos = -1
                     fmod_event_one_shot_3d("event:/sfx/playerN/balloonflap", x, y)
-                    sprite_index = spr_machsplit
+					if (key_shoot2)
+						sprite_index = spr_catstep
+					else
+						sprite_index = spr_machsplit
                     state = states.mach3
                     vsp = -5
                     particle_set_scale(states.tumble, xscale, 1)
@@ -302,43 +329,56 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                         }
 
                     }
-                    if (movespeed < 21.5)
-                    {
-                        if (movespeed < 12)
-                            movespeed = 12
-                        else if (movespeed < 16)
-                            movespeed = 16
-                        else if (movespeed < 21)
-                            movespeed = 21.5
-                    }
+					if (key_slap2) {
+	                    if (movespeed < 21.5)
+	                    {
+	                        if (movespeed < 12)
+	                            movespeed = 12
+	                        else if (movespeed < 16)
+	                            movespeed = 16
+	                        else if (movespeed < 21)
+	                            movespeed = 21.5
+	                    }
+					}
+					if (movespeed < 12)
+						state = states.mach2
                     hsp = movespeed * xscale
                     image_index = 0
                     snapjumps = 0
-                    var s = 0
-                    if (movespeed < 16)
-                        s = 1
-                    else if (movespeed < 21)
-                        s = 2
-                    else if (movespeed < 30)
-                        s = 3
-                    if ((!mach5) && s != machengineprev)
-                    {
-                        fmod_event_instance_set_paused(machenginesnd, 0)
-                        fmod_event_instance_play(machenginesnd)
-                        fmod_event_instance_set_parameter(machenginesnd, "state", s, 1)
-                        machengineprev = s
-                    }
+					if (key_slap2) {
+	                    var s = 0
+	                    if (movespeed < 16)
+	                        s = 1
+	                    else if (movespeed < 21)
+	                        s = 2
+	                    else if (movespeed < 30)
+	                        s = 3
+	                    if ((!mach5) && s != machengineprev)
+	                    {
+	                        fmod_event_instance_set_paused(machenginesnd, 0)
+	                        fmod_event_instance_play(machenginesnd)
+	                        fmod_event_instance_set_parameter(machenginesnd, "state", s, 1)
+	                        machengineprev = s
+	                    }
+					}
                 }
             }
             else
             {
                 input_buffer_slap = 0
                 input_buffer_chaos = -1
-                drillexitspd = movespeed
-                sprite_index = spr_machdrill
-                hsp = 0
-                freefallsmash = 13
-                movespeed = 0
+				if (key_slap2) {
+	                drillexitspd = movespeed
+	                sprite_index = spr_machdrill
+	                hsp = 0
+	                movespeed = 0
+					freefallsmash = 13
+				} else {
+					image_index = 0;
+					sprite_index = spr_bodyslamstart;
+					hsp /= 2;
+					freefallsmash = 7
+				}
                 vsp = 20
                 state = states.freefall
             }
@@ -391,6 +431,8 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                 playerid = other.id
                 vertical = 1
             }
+			if (sprite_index == spr_snaphighjump)
+				create_particle(x, y + 40, particletypes.cloudeffect, 0);
         }
         if (snapjumps < 1 && movespeed < 12)
             image_speed = 0.35
@@ -419,10 +461,48 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
         }
         if (floor(image_index) == (image_number - 1) && sprite_index == spr_snapjumpinter)
         {
-            sprite_index = spr_snapjump
-            image_index = 7
+			if (movespeed < 12 && snapjumps == 0) {
+				sprite_index = spr_snapmach2
+	            image_index = 0
+			} else {
+	            sprite_index = spr_snapjump
+	            image_index = 7
+			}
         }
-        if (grounded && vsp >= 0 && image_index > 1)
+		if (sprite_index == spr_snapground && input_buffer_jump < 30 && input_buffer_jump != 0)
+        {
+            fmod_event_one_shot_3d("event:/sfx/misc/mushroombounce", x, y)
+            fmod_event_one_shot_3d("event:/sfx/playerN/wallbounceland", x, y)
+            input_buffer_jump = 0
+            snapjumps += 1
+            if (snapjumps > 1 || movespeed >= 12)
+            {
+                instance_create(x, y, obj_noiseeffect)
+                repeat (5)
+                    instance_create(x, y, obj_firemouthflame)
+            }
+            else
+                instance_create(x, (y + 30), obj_bumpeffect)
+            if (movespeed >= 9 && movespeed < 21.5)
+            {
+                if (movespeed < 16)
+                    movespeed += 4
+                else
+                    movespeed += 8
+                if (movespeed > 21.5)
+                    movespeed = 21.5
+            }
+            sprite_index = spr_snaphighjump
+            image_index = 0
+            vsp = -15
+			create_particle(x, y + 3, particletypes.groundpoundeffect, 0);
+        }
+		if (ANIMATION_END && sprite_index == spr_snapground) {
+			if (!grounded && vsp > -0.5) {
+				sprite_index = spr_snapground_loop;
+			}
+		}
+        if (grounded && vsp > -0.5 && sprite_index != spr_snapground && image_index > 1) || (grounded && vsp > -0.5 && sprite_index == spr_snapground && ANIMATION_END)
         {
             jumpstop = 0
             if ((!key_attack) && move == 0)
@@ -432,7 +512,10 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                 movespeed = 0
                 state = states.normal
                 image_index = 0
-                sprite_index = spr_snapnailit
+				if (sprite_index == spr_snapground || sprite_index == spr_snapground_loop)
+					sprite_index = spr_snapnailit_ground
+				else
+					sprite_index = spr_snapnailit
                 snapjumps = 0
                 return;
             }
@@ -462,6 +545,8 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                 sprite_index = spr_snaphighjump
                 image_index = 0
                 vsp = -15
+				if (sprite_index == spr_snapground)
+					create_particle(x, y + 3, particletypes.groundpoundeffect, 0);
             }
             else
             {
@@ -483,7 +568,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
                         state = states.mach3
                         sprite_index = spr_mach4
                     }
-                    else if (!key_down)
+                    else if (!key_down) || sprite_index == spr_snapground || sprite_index == spr_snapground_loop
                     {
                         state = states.mach2
                         sprite_index = spr_mach
