@@ -1,7 +1,7 @@
 var v = id;
 with (other)
 {
-	if (state != states.Sjump && state != states.gotoplayer && state != states.actor)
+	if (state != states.Sjump && state != states.gotoplayer && state != states.actor) || (characterID == characters.wm && state == states.Sjump && scr_solid(x,y - 1))
 	{
 		if (state == states.knightpep || state == states.knightpepattack || state == states.knightpepslopes)
 		{

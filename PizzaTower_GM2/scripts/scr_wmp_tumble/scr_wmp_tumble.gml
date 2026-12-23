@@ -143,21 +143,10 @@ function scr_wmp_tumble()
     }  
     if ((state != states.freefall && (scr_meeting((x + xscale), y, obj_solid) || scr_solid_slope((x + xscale), y)) && (!(place_meeting((x + hsp), y, obj_rollblock))) && ((!(place_meeting((x + hsp), y, obj_rattumble))) || sprite_index != spr_tumble) && (!(place_meeting((x + hsp), y, obj_destructibles)))) || place_meeting(x, y, obj_timedgate))  
     {  
-        if (sprite_index == spr_tumble || sprite_index == spr_tumblestart)  
+        if (sprite_index != spr_dive && state != states.crouch)  
         {  
-            hsp = 0  
-            movespeed = 0  
-            fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y)  
-            state = states.bump
-            landAnim = 0  
-            sprite_index = spr_tumbleend  
-            image_index = 0  
-            hsp = (-xscale) * 2  
-            vsp = -3  
-            jumpstop = 1  
-        }  
-        else if (sprite_index != spr_dive && state != states.crouch)  
-        {  
+			if (sprite_index == spr_tumble || sprite_index == spr_tumblestart) 
+				fmod_event_one_shot_3d("event:/sfx/pep/bumpwall", x, y)  
             hsp = 0  
             movespeed = 0  
             fmod_event_one_shot_3d("event:/sfx/pep/splat", x, y)  

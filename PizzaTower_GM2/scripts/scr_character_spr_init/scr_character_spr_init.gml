@@ -10,8 +10,13 @@ function scr_character_spr_init(_hud = true) // starts only the necessary sprite
         case characters.wm:  
 			global.mach_color1 = make_colour_rgb(37, 255, 227) //waves bottom 10, 61, 191
 			global.mach_color2 = make_colour_rgb(255, 108, 251) //sunset bottom 59, 25, 48
-            scr_spr_wm()  
+            scr_spr_wm();
             break  
+		case characters.st:
+			global.mach_color1 = make_colour_rgb(255, 177, 33) //Lime 255, 98, 0
+			global.mach_color2 = make_colour_rgb(179, 255, 33) //Lemon 0, 213, 55
+			scr_spr_st();
+			break
         case characters.fdos:  
 			global.mach_color1 = make_colour_rgb(255, 0, 93); //retaw bottom 0, 0, 0
 			global.mach_color2 = make_colour_rgb(0, 255, 174); //nolem bottom 0, 0, 0

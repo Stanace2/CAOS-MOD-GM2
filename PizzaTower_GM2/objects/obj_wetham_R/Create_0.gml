@@ -11,3 +11,4 @@ state = wrstates.wait
 angle = 0  
 distance = 0  
 notfade = 0
+nores = false;

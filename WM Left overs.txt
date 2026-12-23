@@ -1,0 +1,44 @@
+WM Left overs:
+
+Needs spriting:
+
+-- Double sprite
+- Tumble ball
+- olive bubble
+- Trahslid
+- Corpse
+- Mrpinch
+- Jetpack
+
+-- Companion
+- Phys push
+- Ragdoll
+- Rail hang (New code)
+- Piranha water
+- FireAss
+- Current
+- Superspring (Upwards: needs special substate + sprite, Downwards: Fix the dive bomb glitch)
+
+-- Duo
+- Mango prop hauling (includes kickdown of prop)
+- Ratballoon
+- Grindrail
+- Dresser actors and dressup
+
+-- Duo masked
+- Ramp jump
+- normal mushroom jump and related - (Mach3fall)
+
+Balance changes:
+
+- Wall jump needs to go slower and reduce vertical speed, interaction with wall will be the same
+
+Mangoflee/Mangobrickball interactions:
+- Boiling sauce
+- Piranha water
+- Current
+- Spike
+- Physprops
+
+
+

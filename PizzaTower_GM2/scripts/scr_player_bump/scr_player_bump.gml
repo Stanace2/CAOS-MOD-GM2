@@ -86,6 +86,7 @@ function scr_player_bump()
                 brick = 1  
             }  
             scr_wm_bouncejaws(true)  
+			return;
         }  
 		movespeed = 0;
 		hsp = 0;

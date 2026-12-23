@@ -1,5 +1,47 @@
 function scr_wmp_Sjump() //gml_Script_scr_wmp_Sjump  
 {  
+	if (sprite_index == spr_superspringplayer) {
+		if (brick) { 
+            with (instance_create(x, y, obj_mango_companion))  
+                wait = 1  
+            brick = 0  
+		} else {
+			with (obj_mango_companion) {
+				substate = states.Sjump;
+			}
+		}
+		hsp = 0;
+		vsp = sjumpvsp;
+	    sjumpvsp -= 0.1
+		if (scr_solid(x, y - 1) && !place_meeting(x, y - 1, obj_destructibles))
+		{
+			pizzapepper = 0;
+			a = 0;
+			sprite_index = spr_wetham_springcrash;
+			with (obj_camera)
+			{
+				shake_mag = 10;
+				shake_mag_acc = 30 / room_speed;
+			}
+			with (obj_baddie)
+			{
+				if (shakestun && point_in_camera(x, y, view_camera[0]) && grounded && vsp > 0)
+				{
+					image_index = 0;
+					if (grounded)
+					{
+						vsp = -7;
+					}
+				}
+			}
+			fmod_event_one_shot_3d("event:/sfx/pep/groundpound", x, y);
+			image_index = 0;
+			state = states.Sjumpland;
+			machhitAnim = false;
+		}
+		scr_collide_player();
+		return;
+	}
     if (!mangocall)  
     {  
         move = key_left + key_right  
@@ -40,8 +82,9 @@ function scr_wmp_Sjump() //gml_Script_scr_wmp_Sjump
             }  
         }  
     }  
-    if (key_slap2 && (!mangocall))  
+    if ((key_slap2) && (!mangocall))  
     {  
+		input_buffer_chaos = 0;
         mangocall = 1  
         image_index = 0  
         sprite_index = spr_m_call  

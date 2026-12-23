@@ -44,7 +44,7 @@ function physics_create() {
 	collide_own = true;
 	solid_inst = noone;
 	phys_parent = noone;
-	hurtbox_collisions = [obj_bazooka, obj_playerbomb, obj_canongoblinbomb, obj_pistolbullet, obj_bombexplosion, obj_playerexplosion, obj_playerbombexplosion, obj_shotgunbullet, obj_spike, obj_water, obj_current, obj_boilingsauce, obj_canonexplosion, obj_minijohn_hitbox, obj_peasantohitbox, obj_hurtbox, obj_baddiehurtbox];
+	hurtbox_collisions = [obj_slashhitbox, obj_bazooka, obj_playerbomb, obj_canongoblinbomb, obj_pistolbullet, obj_bombexplosion, obj_playerexplosion, obj_playerbombexplosion, obj_shotgunbullet, obj_spike, obj_water, obj_current, obj_boilingsauce, obj_canonexplosion, obj_minijohn_hitbox, obj_peasantohitbox, obj_hurtbox, obj_baddiehurtbox];
 	collided = [];
 	bumpsnd = "event:/chaos-sfx/gm_/generic";
 	breaksnd = "event:/chaos-sfx/gm_/generic";
@@ -357,16 +357,16 @@ function physics_player() {
 					_bump = true;
 				}
 				if !(_bump) {
-					trace("Detected for bump");
+					//trace("Detected for bump");
 					var _helper = 0;
 					if (PLAYER_HEAVY_H || PLAYER_HEAVY_HC)
 						_helper = 15;
-					trace(concat("checking... ", place_meeting(x + hsp + (_helper * sign(hsp)),y,other) && !(PLAYER_NORMAL && hsp == 0)));
+					//trace(concat("checking... ", place_meeting(x + hsp + (_helper * sign(hsp)),y,other) && !(PLAYER_NORMAL && hsp == 0)));
 					if ((((state == states.mach3 || state == states.mach2 || state == states.tumble) && place_meeting(x + (32 * xscale),y,other)) || place_meeting(x + hsp + (_helper * sign(hsp)),y,other)) && !(PLAYER_NORMAL && hsp == 0)) {
 						if ((other.material == "bricks" && (PLAYER_LIGHT_UN || PLAYER_LIGHT_HC || PLAYER_LIGHT_H)) || (other.material == "metal" && (PLAYER_HEAVY_UN || PLAYER_HEAVY_H || PLAYER_HEAVY_HC))) {
 					
 						} else {
-							trace("bumping...");
+							//trace("bumping...");
 							with (other) {
 								thrown = 10;
 								hsp = other.hsp + (random_range(1, 5) * sign(other.hsp));
@@ -686,6 +686,21 @@ function physics_hurtbox() {
 						vsp = choose(0, 0, 9, 11);
 						vsp = physics_bounce("vsp");
 						hsp = physics_bounce("hsp", false);
+						break;
+					case obj_slashhitbox:
+						if (!check_collision_spam(_col.id)) {
+							array_push(collided, _col.id);
+							//trace(_col.id)
+							if (phys_hp != -1) {
+								phys_hp -= 15;
+								//trace("hit for 15");
+								if (phys_hp < 0)
+									phys_hp = 0;
+							}
+							fmod_event_one_shot_3d(bumpsnd, x, y);
+							hsp = 20 * _col.executer.xscale;
+							vsp = choose(0, 0, -9, -11);
+						}
 						break;
 					case obj_pistolbullet:
 						if (_col.sprite_index == spr_peppinobulletGIANT)

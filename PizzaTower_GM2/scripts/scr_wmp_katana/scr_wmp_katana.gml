@@ -1,19 +1,20 @@
 function scr_wmp_katana()
 {  
-    if (floor(image_index) < 4 && (!instance_exists(obj_slashhitbox)))  
+    if (floor(image_index) < 4 && !instance_exists(slash_inst) && !instance_exists(obj_slashhitbox))  
     {  
-        parry_inst = instance_create(x, y, obj_slashhitbox)  
+        slash_inst = instance_create(x, y, obj_slashhitbox)  
         var _playerid = 1  
         if (object_index == obj_player2)  
             _playerid = 2  
-        with (parry_inst)  
+        with (slash_inst)  
         {  
+			executer = obj_player1.id;
             player_id = _playerid  
             image_xscale = other.xscale  
         }  
     }  
     if (floor(image_index) >= 4 || sprite_index == spr_wethamclash)  
-        instance_destroy(parry_inst)  
+        instance_destroy(slash_inst)  
     image_speed = 0.35  
     var wall = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_solid, 0, 1)  
     var owb = collision_line(x, (y + 8), (x + 100 * xscale), (y + 8), obj_onewaybigblock, 0, 1)  
@@ -26,7 +27,15 @@ function scr_wmp_katana()
     var checkoneway = false;
 	if (wall != noone)
 			checkoneway = wall.object_index == obj_onewaysolid && wall.image_xscale == xscale;
-	if ((checkclash || checkoneway) && floor(image_index) < 2 && sprite_index != spr_wethamclash && grounded && (!(place_meeting(x, (y + 1), obj_slope))))  
+	var phys = false;
+	if (wall != noone) {
+		if (variable_instance_exists(wall, "has_physics")) {
+			if (wall.has_physics) {
+				phys = true;
+			}
+		}
+	}
+	if ((checkclash || checkoneway) && !phys && floor(image_index) < 2 && sprite_index != spr_wethamclash && grounded && (!(place_meeting(x, (y + 1), obj_slope))))  
     {  
         if (xscale == 1)  
             instance_create(wall.bbox_left, (y - 10), obj_bumpeffect)  

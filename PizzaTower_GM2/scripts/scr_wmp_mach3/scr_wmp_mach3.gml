@@ -149,33 +149,33 @@ function scr_wmp_mach3()
                     }  
                 }  
             }  
-            crouchslideAnim = 1  
-            if ((!key_jump2) && jumpstop == 0 && vsp < 0.5)  
-            {  
-                vsp /= 20  
-                jumpstop = 1  
-            }  
-            if (grounded && vsp > 0)  
-                jumpstop = 0  
-            if (input_buffer_jump > 0 && sprite_index != mach3jump_spr && can_jump && (!((move == 1 && xscale == -1))) && (!((move == -1 && xscale == 1))))  
-            {  
-                input_buffer_jump = 0  
-                scr_fmod_soundeffect(jumpsnd, x, y)  
-                particle_set_scale(particletypes.jumpdust, xscale, 1)  
-                create_particle(x, y, particletypes.jumpdust, 0)  
-                if (sprite_index != spr_fightball)  
-                {  
-                    image_index = 0  
-                    sprite_index = mach3jump_spr  
-                }  
-                if (character == "P")  
-                    vsp = jumpspeed  
-                else  
-                    vsp = -13  
-            }  
+            crouchslideAnim = 1 
+			if (grounded && vsp > 0)  
+	        	jumpstop = 0  
+	        if ((!key_jump2) && jumpstop == 0 && vsp < 0.5)  
+	        {  
+	            vsp /= 20  
+	            jumpstop = 1  
+	        }  
+	        if (input_buffer_jump > 0 && grounded && sprite_index != mach3jump_spr && can_jump && (!((move == 1 && xscale == -1))) && (!((move == -1 && xscale == 1))))  
+	        {  
+	            input_buffer_jump = 0  
+	            scr_fmod_soundeffect(jumpsnd, x, y)  
+	            particle_set_scale(particletypes.jumpdust, xscale, 1)  
+	            create_particle(x, y, particletypes.jumpdust, 0)  
+	            if (sprite_index != spr_fightball && sprite_index != spr_lonemango_dashpad)  
+	            {  
+	                image_index = 0  
+	                sprite_index = mach3jump_spr  
+	            }  
+	            if (character == "P")  
+	                vsp = jumpspeed  
+	            else  
+	                vsp = -13  
+	        }  
 			if (floor(image_index) == (image_number - 1) && (sprite_index == spr_rollgetup || sprite_index == spr_mach3hit || sprite_index == spr_dashpadmach))
 					sprite_index = mach3_spr;
-            if (fightball == 0 && sprite_index != spr_dashpadmach && sprite_index != spr_wm_airspin && sprite_index != spr_wm_katanaboost && sprite_index != spr_wm_katanaboost_loop && sprite_index != spr_wm_katanaboost_recover)  
+            if (fightball == 0 && sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach && sprite_index != spr_wm_airspin && sprite_index != spr_wm_katanaboost && sprite_index != spr_wm_katanaboost_loop && sprite_index != spr_wm_katanaboost_recover)  
             {  
                 if (grounded && vsp >= 0)
                     sprite_index = mach3_spr  
@@ -205,7 +205,7 @@ function scr_wmp_mach3()
                 image_speed = 0.4  
             else  
                 image_speed = 0.4  
-            if (((!key_attack) && fightball == 0 && (!launched) && sprite_index != spr_dashpadmach && grounded && vsp > 0 && (character == "P" || character == "N")) || (character == "S" && (move == 0 || move != xscale) && grounded && fightball == 0))  
+            if (((!key_attack) && fightball == 0 && (!launched) && sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach && grounded && vsp > 0 && (character == "P" || character == "N")) || (character == "S" && (move == 0 || move != xscale) && grounded && fightball == 0))  
             {  
                 sprite_index = spr_move  
                 state = states.normal
@@ -214,7 +214,7 @@ function scr_wmp_mach3()
                 hsp = movespeed * xscale  
                 return;  
             }  
-            if (move == (-xscale) && grounded && vsp > 0 && (!launched) && (character == "P" || character == "N") && fightball == 0 && sprite_index != spr_dashpadmach)  
+            if (move == (-xscale) && grounded && vsp > 0 && (!launched) && (character == "P" || character == "N") && fightball == 0 && sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach)  
             {  
                 fmod_event_one_shot_3d("event:/sfx/pep/backslide", x, y)  
                 sprite_index = spr_mach3boost  
@@ -223,7 +223,7 @@ function scr_wmp_mach3()
                 xscale *= -1  
                 return;  
             }  
-            if (move == (-xscale) && (!grounded) && sprite_index != spr_dashpadmach)  
+            if (move == (-xscale) && (!grounded) && sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach)  
             {  
                 movespeed = 2  
                 state = states.jump 
@@ -243,9 +243,9 @@ function scr_wmp_mach3()
                     return;  
                 }  
             }  
-			if (sprite_index != spr_dashpadmach)
+			if (sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach)
             	scr_wm_dokatana()  
-            if (input_buffer_shoot > 0 && sprite_index != spr_dashpadmach)  
+            if (input_buffer_shoot > 0 && sprite_index != spr_dashpadmach && sprite_index != spr_lonemango_dashpad)  
             {  
                 if shotgunAnim  
                     scr_shotgunshoot()  
@@ -339,9 +339,9 @@ function scr_wmp_mach3()
             other.dashcloudid = id  
         }  
     }  
-    if (grounded && sprite_index != spr_dashpadmach)
+    if (grounded && sprite_index != spr_lonemango_dashpad)
         scr_wm_doroll()  
-    else if key_down  
+    if (key_down && !grounded)
     {  
         input_buffer_down = 0  
         state = states.tumble
@@ -355,7 +355,7 @@ function scr_wmp_mach3()
         fmod_event_instance_play(snd_crouchslide)  
         return;  
     }  
-	if (sprite_index != spr_dashpadmach) {
+	if (sprite_index != spr_dashpadmach && sprite_index != spr_lonemango_dashpad) {
 	    scr_wm_doyosh()  
 	    scr_wm_dodoublejump()  
 	    scr_wm_dobombdive()  

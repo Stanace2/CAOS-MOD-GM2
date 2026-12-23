@@ -77,9 +77,11 @@ function Instakill()
 	global.hit += 1;
 	if (!grounded && state != states.ratmountgroundpound && state != states.ratmountpunch && state != states.ratmountpunch && state != states.boxxedpepspin && state != states.freefall && (key_jump2 || input_buffer_jump > 0 || state == states.jetpackjump))
 	{
-		input_buffer_jump = 0;
-		suplexmove = false;
-		vsp = -11;
+		if (vsp > -11) {
+			input_buffer_jump = 0;
+			suplexmove = false;
+			vsp = -11;
+		}
 	}
 	if (state == states.boxxedpepspin)
 	{
@@ -107,7 +109,7 @@ function Instakill()
 			tauntstoredhsp = hsp;
 		}
 	}
-	if (state == states.handstandjump && !key_slap && ispeppino && characterID != characters.noise)
+	if (state == states.handstandjump && characterID == characters.pep && !key_slap && ispeppino && characterID != characters.noise)
 	{
 		image_index = random_range(0, image_number - 1);
 		if (grounded)

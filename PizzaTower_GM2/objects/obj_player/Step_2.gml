@@ -143,7 +143,20 @@ if characterID == characters.wm {
     // Companion creation when forcing mango to go into wetham
     if ((!instance_exists(obj_mango_companion)) && brick)  
     {  
-        if ((state == states.tumble && sprite_index != spr_wm_pounce_dive && sprite_index != spr_wm_pounce_slide) || (state == states.climbwall && string_copy(sprite_get_name(sprite_index), 1, 11) != "spr_wm_wall") || state == states.dynamite || state == states.bump || state == states.crouch || state == states.crouchjump || state == states.freefall || (state == states.mach2 && sprite_index == spr_wethamwalljump) || state == states.backtohub)  
+        if ((state == states.tumble && 
+			sprite_index != spr_wm_pounce_dive && 
+			sprite_index != spr_wm_pounce_slide) || 
+			(state == states.climbwall && 
+			string_copy(sprite_get_name(sprite_index), 1, 11) != "spr_wm_wall") || 
+			state == states.dynamite || 
+			state == states.bump || 
+			state == states.crouch || 
+			state == states.crouchjump || 
+			state == states.freefall || 
+			(state == states.mach2 && 
+			sprite_index == spr_wethamwalljump) || 
+			state == states.backtohub || 
+			(state == states.jump && sprite_index == spr_machfreefall))  
         {  
             instance_create(x, y, obj_mango_companion)  
             brick = 0  
@@ -235,6 +248,47 @@ if characterID == characters.wm {
 		can_sktsnd = false;
 		fmod_event_one_shot_3d("event:/chaos-sfx/wm/mango/mskateland", x, y);
 	}
+	if (lonemango && state != states.door && sprite_index != spr_lonemango_dashpad && sprite_index != spr_m_call && sprite_index != spr_m_lastbreath && sprite_index != spr_m_lastbreath_ceiling) {
+		lonemango = false;
+		visible = false;
+		instance_create(x, y, obj_wm_note)  
+		with (obj_wethamtornado)  
+		{  
+			if (state == states.Sjump)  
+			{  
+				sprite_index = spr_tornado_lastbreath_end  
+				image_index = 0  
+				state = wrstates.wait 
+			}  
+		}  
+		fmod_event_one_shot_3d("event:/chaos-sfx/wm/mango/call", x, y)  
+		fmod_event_one_shot_3d("event:/sfx/pep/superjumpcancel", x, y)  
+		if instance_exists(obj_wetham_R)  
+		{  
+			with (obj_wetham_R)  
+			{  
+				nores = true;
+				if (!(point_in_camera(x, (y - 30), view_camera[0])))  
+				{  
+				    y = other.y + 600  
+				    while point_in_camera(x, (y - 30), view_camera[0])  
+				        y++  
+				}  
+				state = wrstates.travel;
+			}  
+		}  
+		else  
+		{  
+			with (instance_create(x, (y + 600), obj_wetham_R))  
+			{  
+				nores = true;
+				notfade = 1  
+				while point_in_camera(x, (y - 30), view_camera[0])  
+				    y++  
+				state = wrstates.travel;
+			}  
+		} 
+	}
     // Doublejump copter sound reset
     if (sprite_index != spr_wm_djump)  
         fmod_event_instance_stop(wmcopter, 1)  
@@ -275,6 +329,11 @@ if instance_exists(obj_debugcontroller) && obj_debugcontroller.DEBUG && !obj_CHA
 	{
 	    characterID = characters.wm
 		brick = true
+	    scr_character_spr_init()
+	}
+	if keyboard_check(ord("3"))
+	{
+	    characterID = characters.st
 	    scr_character_spr_init()
 	}
 	if keyboard_check(ord("1")) && key_attack

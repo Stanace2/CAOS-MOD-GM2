@@ -112,7 +112,7 @@ function scr_spr_wm() {
     spr_rampjump = spr_player_rampjump
 	spr_grind = spr_player_grind  
     spr_mach2jump = spr_player_mach2jump  
-	spr_superspringplayer = spr_player_presentbox  
+	spr_superspringplayer = spr_wetham_superspring
     spr_catched = spr_player_catched  
     spr_slipbanan1 = spr_wetham_slip
     spr_slipbanan2 = spr_wetham_crashland
@@ -135,6 +135,7 @@ function scr_spr_wm() {
     spr_superjump = spr_m_lastbreath 
     spr_superjumpceiling = spr_m_lastbreath_ceiling
 	spr_superjumpcancel = spr_m_call
+	spr_machfreefall = spr_w_freefall
 	// Bodyslam
     spr_bodyslamfall = spr_w_groundpound
     spr_bodyslamstart = spr_w_groundpoundstart
@@ -182,7 +183,7 @@ function scr_spr_wm() {
     spr_fireassground = spr_player_fireassground  
 	// - Ball
     spr_tumbleend = spr_player_tumbleend  
-    spr_tumble = spr_player_tumble  
+    spr_tumble = spr_w_balltumble 
 	// - Doise fight
     spr_stunned = spr_player_stunned  
 	// - Clown

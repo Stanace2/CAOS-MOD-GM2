@@ -76,7 +76,9 @@ function scr_chaos_varinit() {
 	bombdivesmash = 0
 	jawsfriction = 0
 	ballvertical = 0
+	lonemango = false;
 	// Wetham's
+	slash_inst = noone;
 	ninjablock = 1 // variable used for old wetham divel, not really used in current dev build
 	tornadospeed = -16 // Used for movement for the superjump
 	slashstored = 1
@@ -103,6 +105,10 @@ function scr_chaos_varinit() {
 	wm = 1
 	// From vainilla is brick
 	brickskinbuffer = 1 // Used for the skinswitcher for these guys
+
+	// ==========Stefano's variables==========
+	jumpindex = 0;
+	land_buffer = 0;
 	
 	// ==========Caos challenge==========
 	// Boolean for caos challenge

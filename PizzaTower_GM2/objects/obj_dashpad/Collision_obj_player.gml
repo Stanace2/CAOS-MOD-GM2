@@ -37,17 +37,60 @@ with (other)
 			create_particle(x, y, particletypes.jumpdust, 0);
 			if (character == "P")
 			{
-				if (sprite_index != spr_dashpadmach)
+				if (sprite_index != spr_dashpadmach && sprite_index != spr_lonemango_dashpad)
 				{
-					if (characterID == characters.wm && instance_exists(obj_mango_companion)) {
-						with (obj_mango_companion) {
-							poof = true;
-							instance_destroy()
-						}
-		                brick = 1  
+					if (characterID == characters.wm && state == states.Sjump) {
+						sprite_index = spr_lonemango_dashpad;
+						image_index = 0;
+						instance_create(x, y, obj_wm_note)  
+				        with (obj_wethamtornado)  
+				        {  
+				            if (state == states.Sjump)  
+				            {  
+				                sprite_index = spr_tornado_lastbreath_end  
+				                image_index = 0  
+				                state = wrstates.wait 
+				            }  
+				        }  
+				        fmod_event_one_shot_3d("event:/chaos-sfx/wm/mango/call", x, y)  
+				        fmod_event_one_shot_3d("event:/sfx/pep/superjumpcancel", x, y)  
+				        if instance_exists(obj_wetham_R)  
+				        {  
+				            with (obj_wetham_R)  
+				            {  
+				                if (!(point_in_camera(x, (y - 30), view_camera[0])))  
+				                {  
+				                    y = other.y + 600  
+				                    while point_in_camera(x, (y - 30), view_camera[0])  
+				                        y++  
+				                }  
+				                image_index = 0  
+				                sprite_index = spr_w_megaslash  
+				            }  
+				        }  
+				        else  
+				        {  
+				            with (instance_create(x, (y + 600), obj_wetham_R))  
+				            {  
+				                notfade = 1  
+				                while point_in_camera(x, (y - 30), view_camera[0])  
+				                    y++  
+				                image_index = 0  
+				                sprite_index = spr_w_megaslash  
+				            }  
+				        } 
 					}
-					sprite_index = spr_dashpadmach;
-					image_index = 0;
+					else {
+						if (characterID == characters.wm && instance_exists(obj_mango_companion)) {
+							with (obj_mango_companion) {
+								poof = true;
+								instance_destroy()
+							}
+			                brick = 1  
+						}
+						sprite_index = spr_dashpadmach;
+						image_index = 0;
+					}
 				}
 			}
 			else if (character == "N")

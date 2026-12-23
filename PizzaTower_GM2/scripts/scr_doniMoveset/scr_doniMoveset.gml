@@ -435,7 +435,7 @@ function scr_doniSnapjump() //gml_Script_scr_doniSnapjump
 				create_particle(x, y + 40, particletypes.cloudeffect, 0);
         }
         if (snapjumps < 1 && movespeed < 12)
-            image_speed = 0.35
+            image_speed = 0.3
         else if (snapjumps > 1 || movespeed >= 12 || (/*sprite_index == spr_player_snapcut &&*/ vsp < 0))
         {
             if (punch_afterimage == 6)

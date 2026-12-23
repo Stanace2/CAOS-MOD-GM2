@@ -2,7 +2,8 @@ if (place_meeting(x, y - 1, obj_player))
 {
 	with (obj_player)
 	{
-		if (state != states.gotoplayer && state != states.trashjump && state != states.trashstart && state != states.mach3 && state != states.parry && sprite_index != spr_mach3boost)
+		var wm = (characterID == characters.wm && (state == states.ratmountbounce || state == states.punch))
+		if (!wm && state != states.gotoplayer && state != states.trashjump && state != states.trashstart && state != states.mach3 && state != states.parry && sprite_index != spr_mach3boost)
 		{
 			if (state != states.machcancel || sprite_index == spr_playerN_divebomb || sprite_index == spr_playerN_divebombfall || sprite_index == spr_playerN_divebombland)
 			{

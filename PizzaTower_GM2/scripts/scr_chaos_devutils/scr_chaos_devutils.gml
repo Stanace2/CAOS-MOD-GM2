@@ -1367,8 +1367,12 @@ function c_Createcommands() {
 					scr_character_spr_init();
 				break;
 				
-				// Not implemented yet
 				case "st":
+					characterID = characters.st;
+					scr_character_spr_init();
+				break;
+				
+				// Not implemented yet
 				case "cezar":
 				case "cleo":
 				case "acexby":
@@ -1443,6 +1447,19 @@ function c_Createcommands() {
 	},
 	"<global variable name>,<value>")
 	
+	SANDBOX = new c_Debugcommand("sandbox", function() {
+		if (string_starts_with(room_get_name(room),"sandbox"))
+			exit;
+		fmod_event_one_shot_3d("event:/sfx/misc/secretfound", x, y);
+		with (obj_player1)
+		{
+			targetRoom = sandbox_1;
+			targetDoor = "A";
+		}
+		instance_create(x, y, obj_fadeout);
+		create_record("Have fun!","normal");
+	})
+	
 	ds_list_add(command_list, 
 		DRAWCOLLISIONS,
 		COMBO,
@@ -1468,7 +1485,8 @@ function c_Createcommands() {
 		GIVE,
 		MILK,
 		RETRY,
-		GLOBAL
+		GLOBAL,
+		SANDBOX
 	)
 	
 	function GetDouble(_doublestr)

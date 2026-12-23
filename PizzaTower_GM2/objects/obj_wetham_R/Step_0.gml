@@ -26,6 +26,7 @@ switch state
         break  
     // Travel
     case wrstates.travel:  
+		sprite_index = spr_w_lastbreath_travel  
         distance = distance_to_point(obj_player1.x, obj_player1.y)  
         angle = point_direction(x, y, obj_player1.x, obj_player1.y)  
         var _speed = 95  
@@ -38,50 +39,55 @@ switch state
             with (obj_player1)  
             {  
                 move = key_left + key_right  
-                mangocall = 0  
-                brick = 1  
                 flash = 1  
-                if (move != 0)  
-                {  
-                    if (move != 0)  
-                        xscale = move  
-                    input_buffer_jump = 0  
-                    particle_set_scale(particletypes.highjumpcloud2, xscale, 1)  
-                    create_particle(x, y, particletypes.highjumpcloud2, 0)  
-                    movespeed = 16  
-                    hsp = movespeed * move  
-                    sprite_index = spr_mach4  
-                    image_index = 0  
-                    jumpAnim = 1  
-                    state = states.mach3
-                    vsp = 0  
-                    jumpstop = 0  
-                    if key_down  
-                    {  
-                        input_buffer_down = 0  
-                        state = states.tumble
-                        sprite_index = spr_dive  
-                        if (brick == 1)  
-                        {  
-                            with (instance_create(x, y, obj_mango_companion))  
-                                wait = 1  
-                            brick = 0  
-                        }  
-                    }  
-                }  
-                else  
-                {  
-                    fmod_event_one_shot_3d("event:/sfx/ratmount/walljump2", x, y)  
-                    image_speed = 0.9  
-                    GamepadSetVibration(0, 0.8, 0.8, 0.65)  
-                    state = states.mach2
-                    instance_create(x, y, obj_highjumpcloud2)  
-                    sprite_index = spr_wm_djump  
-                    image_index = 0  
-                    vsp = -25  
-                    if scr_meeting(x, (y - 1), obj_solid)  
-                        vsp = 25  
-                }  
+				lonemango = false;
+				if !(PLAYER_LOCK)
+					visible = true;
+				mangocall = 0  
+				if (!other.nores) { 
+				    brick = 1  
+	                if (move != 0 || obj_player1.sprite_index == spr_lonemango_dashpad)  
+	                {  
+	                    if (move != 0)  
+	                        xscale = move  
+	                    input_buffer_jump = 0  
+	                    particle_set_scale(particletypes.highjumpcloud2, xscale, 1)  
+	                    create_particle(x, y, particletypes.highjumpcloud2, 0)  
+	                    movespeed = 16  
+	                    hsp = movespeed * move  
+	                    sprite_index = spr_mach4  
+	                    image_index = 0  
+	                    jumpAnim = 1  
+	                    state = states.mach3
+	                    vsp = 0  
+	                    jumpstop = 0  
+	                    if key_down  
+	                    {  
+	                        input_buffer_down = 0  
+	                        state = states.tumble
+	                        sprite_index = spr_dive  
+	                        if (brick == 1)  
+	                        {  
+	                            with (instance_create(x, y, obj_mango_companion))  
+	                                wait = 1  
+	                            brick = 0  
+	                        }  
+	                    }  
+	                }  
+	                else  
+	                {  
+	                    fmod_event_one_shot_3d("event:/sfx/ratmount/walljump2", x, y)  
+	                    image_speed = 0.9  
+	                    GamepadSetVibration(0, 0.8, 0.8, 0.65)  
+	                    state = states.mach2
+	                    instance_create(x, y, obj_highjumpcloud2)  
+	                    sprite_index = spr_wm_djump  
+	                    image_index = 0  
+	                    vsp = -25  
+	                    if scr_meeting(x, (y - 1), obj_solid)  
+	                        vsp = 25  
+	                }  
+				}
             }  
             instance_destroy()  
         }  

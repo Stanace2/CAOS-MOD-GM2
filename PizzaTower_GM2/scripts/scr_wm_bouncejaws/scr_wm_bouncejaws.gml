@@ -15,18 +15,18 @@ function scr_wm_bouncejaws(dirchange = false) {
         else  
             ballspeed = movespeed  
         input_buffer_chaos = 0  
+		input_buffer_jump = 0
         jumpstop = 1  
         hsp = 4  
-        vsp = 4  
-        if (key_jump2 || jawsup)  
+		if ((!jawsup))  
+        	vsp = 4 
+        if (key_jump2 || jawsup || grounded)  
             vsp = -4  
         if key_down  
         {  
             vsp = 10  
             jawsup = 0  
         }  
-        if ((!jawsup))  
-            vsp = 4 
         state = states.ratmountbounce 
         image_index = 0  
         sprite_index = spr_player_mangoboostfly  

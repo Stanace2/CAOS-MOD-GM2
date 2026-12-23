@@ -46,6 +46,7 @@ function scr_chaos_restart() {
         wmlongjumpbuffer = 0
         fakeceilingrun = 0
         ceilinded = 0
+		slash_inst = noone;
         switch characterID
         {
             case characters.wm:

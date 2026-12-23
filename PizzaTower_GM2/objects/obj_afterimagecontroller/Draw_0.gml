@@ -91,7 +91,7 @@ for (var i = 0; i < ds_list_size(global.afterimage_list); i++)
 				var _bg = 0
 				var _bb = 0
 				if (variable_struct_exists(self, "playerid")) {
-					if playerid.characterID == characters.dos || playerid.characterID == characters.wm
+					if playerid.characterID == characters.st || playerid.characterID == characters.dos || playerid.characterID == characters.wm
 						_shader = shd_gm_afterimage;
 					if playerid.characterID == characters.wm {
 						if colour_get_red(b) == 37 {
@@ -102,6 +102,18 @@ for (var i = 0; i < ds_list_size(global.afterimage_list); i++)
 							_br = 59
 							_bg = 25
 							_bb = 48
+						}
+					}
+					if playerid.characterID == characters.st {
+						if colour_get_red(b) == 179 {
+							_br = 0
+							_bg = 213
+							_bb = 53
+						}
+						else {
+							_br = 255
+							_bg = 98
+							_bb = 0
 						}
 					}
 				}

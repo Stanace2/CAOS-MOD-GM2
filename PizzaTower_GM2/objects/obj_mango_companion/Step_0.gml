@@ -38,7 +38,7 @@ switch state
             y += lengthdir_y(cbspeed, direx)  
             cbspeed = Approach(cbspeed, 30, 1)  
         }  
-        if (obj_player1.state == states.bump || obj_player1.state == states.climbwall || obj_player1.state == states.freefall)  
+        if (obj_player1.state == states.Sjumpland || obj_player1.state == states.bump || obj_player1.state == states.climbwall || obj_player1.state == states.freefall)  
         {  
             xoffset = 0  
             yoffset = 0  
@@ -48,6 +48,11 @@ switch state
             xoffset = 0  
             yoffset = Approach(yoffset, -20, 50)  
         }  
+		else if (obj_player1.state == states.Sjump) 
+		{
+			xoffset = 0  
+            yoffset = Approach(yoffset, 50, 50)  
+		}
         else  
         {  
             xoffset = Approach(xoffset, 80, 10)  

@@ -53,9 +53,13 @@ function scr_mangostates(){
 	        break  
 	    // Tumble
 	    case states.tumble:  
-	        sprite_index = spr_lonemango_tumble  
-	        if (playerid.sprite_index == playerid.spr_dive && (!grounded))  
-	            sprite_index = spr_lonemango_dive  
+			if (playerid.sprite_index == playerid.spr_tumble) 
+				sprite_index = spr_m_balltumble
+			else {
+		        sprite_index = spr_lonemango_tumble  
+		        if (playerid.sprite_index == playerid.spr_dive && (!grounded))  
+		            sprite_index = spr_lonemango_dive
+			}
 	        if (relativestate == states.normal)  
 	            substate = states.normal  
 	        if (relativestate == states.climbwall)  
@@ -124,6 +128,8 @@ function scr_mangostates(){
 	        break  
 	    // Jump
 	    case states.jump:  
+			if playerid.sprite_index == playerid.spr_machfreefall
+				sprite_index = spr_mango_slip_bump 
 	        if (sprite_index == spr_lonemango_cling)  
 	            sprite_index = spr_lonemango_fall  
 	        if (sprite_index == spr_wm_idle)  
@@ -133,7 +139,7 @@ function scr_mangostates(){
 	            if (sprite_index == spr_lonemango_jump)  
 	                sprite_index = spr_lonemango_fall  
 	        }  
-	        if grounded  
+	        if grounded && playerid.sprite_index != playerid.spr_machfreefall
 	            substate = states.normal  
 	        if (relativestate == states.dynamite)  
 	            substate = states.dynamite  
@@ -146,6 +152,27 @@ function scr_mangostates(){
 	            image_index = 0  
 	        }  
 	        break  
+		case states.Sjump:
+			sprite_index = spr_mango_superspring;
+			if (playerid.state != states.Sjump)  
+	        {  
+	            substate = playerid.state  
+	            relativestate = playerid.state  
+	        }
+			break;
+		case states.Sjumpland:
+			if (sprite_index != spr_mango_springcrash) {
+				sprite_index = spr_mango_springcrash;
+				image_index = 0;
+			}
+			if (ANIMATION_END)
+				image_index = image_number - 1;
+			if (playerid.state != states.Sjumpland)  
+	        {  
+	            substate = playerid.state  
+	            relativestate = playerid.state  
+	        }
+			break;
 	    // Ladder
 	    case states.ladder:  
 	        sprite_index = spr_lonemango_ladder  

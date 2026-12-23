@@ -52,7 +52,9 @@ function scr_wm_dokatana(force_jaws = false, force_katana = false)
                 vsp = 0  
                 move = 0  
                 movespeed = clingexitspeed  
-                xscale *= -1  
+                if place_meeting(x + xscale, y, obj_destructibles)  
+                    xscale *= -1  
+				xscale *= -1
             }  
             if (allowjawsfly && (!grounded) && vsp > lj_th)  
                 jawsbuffer = 25  
@@ -143,15 +145,16 @@ function scr_wm_dokatana(force_jaws = false, force_katana = false)
                     image_alpha = 0.8  
                     sprite_index = spr_w_windspin  
                 }  
-                fmod_event_one_shot_3d("event:/chaos-sfx/wm/wetham/windwhirl", x, y)  
-                xscale *= -1  
-                if place_meeting(x, y, obj_destructibles)  
+                fmod_event_one_shot_3d("event:/chaos-sfx/wm/wetham/windwhirl", x, y)    
+                if place_meeting(x + xscale, y, obj_destructibles)  
                     xscale *= -1  
+				xscale *= -1
                 if (clingexitspeed >= 14)  
                     movespeed = clingexitspeed  
                 else  
                     movespeed = 14 
                 katanawallexit = 1  
+				vsp = 0;
             }  
             else if (move != 0)  
                 xscale = move  

@@ -5,6 +5,9 @@ function state_player_jump()
         case characters.wm:
             scr_wmp_jump()
             return;
+		case characters.st:
+            scr_st_jump()
+            return;
     }
 	
 	var maxmovespeed = 8;

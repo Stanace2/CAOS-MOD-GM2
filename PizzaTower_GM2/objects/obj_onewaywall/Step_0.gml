@@ -24,7 +24,7 @@ if (solid_inst != noone && sprite_index != spr_onewaywall_invert) {
 		var _player = instance_place(x,y,obj_player)
 		if (_player != noone && !other.spin) {
 			if (_player.xscale != other.image_xscale) {
-				if (_player.state == states.tumble || _player.state == states.handstandjump || _player.state == states.mach2 || (_player.state == states.ratmount && abs(hsp) > 9)|| _player.state == states.punch || _player.state == states.mach3) {
+				if (_player.state == states.tumble || _player.state == states.handstandjump || _player.state == states.mach2 || (_player.state == states.ratmount && abs(_player.hsp) > 9)|| _player.state == states.punch || _player.state == states.mach3) {
 					other.sprite_index = spr_onewaywall_spin;
 					other.image_index = 0;
 					other.spin = true;

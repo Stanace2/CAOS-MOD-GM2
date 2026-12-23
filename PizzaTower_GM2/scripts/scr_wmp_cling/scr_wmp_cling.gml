@@ -161,6 +161,7 @@ function scr_wmp_cling()
 		s = 1
 	fmod_event_instance_set_parameter(snd_wethamslide, "state", s, 1)
 	// Keeping this in just for nostalgia
+	// "Wall stick mechanic"
 	/*
     if (sprite_index != spr_wm_cling && string_copy(sprite_get_name(sprite_index), 1, 11) != "spr_wm_wall")  
     {  
@@ -189,7 +190,7 @@ function scr_wmp_cling()
     {  
         state = states.mach2
         xscale *= -1  
-        vsp = -14  
+        vsp = -11
         jumpAnim = 1  
         hsp = 10 * xscale  
         movespeed = 10  

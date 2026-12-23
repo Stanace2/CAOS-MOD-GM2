@@ -12,6 +12,9 @@ function state_player_normal()
         case characters.wm:
             scr_wmp_normal();
             return;
+		case characters.st:
+			scr_st_normal();
+			return;
     }
 	
 	var maxmovespeed = 8;

@@ -14,7 +14,13 @@ if (other.cutscene == false && sprite_index != spr_bigmushroom_bounce && other.s
 		}
 		if (state == states.climbwall)
 		{
-			state = states.mach2;
+			if (characterID == characters.wm && vsp > -0.5)
+				state = states.jump;
+			else {
+				state = states.mach2;
+				if (characterID == characters.wm)
+					sprite_index = spr_fall;
+			}
 		}
 	}
 	if (sprite_index != spr_bigmushroom_bounce || image_index > 5)
@@ -24,7 +30,12 @@ if (other.cutscene == false && sprite_index != spr_bigmushroom_bounce && other.s
 	sprite_index = spr_bigmushroom_bounce;
 	if (other.state == states.jump || other.state == states.normal)
 	{
-		other.sprite_index = other.spr_machfreefall;
+		if (other.characterID == characters.wm) {
+			other.sprite_index = other.spr_stompprep;
+			other.jumpAnim = true;
+		}
+		else
+			other.sprite_index = other.spr_machfreefall;
 		other.image_index = 0;
 	}
 	image_index = 0;

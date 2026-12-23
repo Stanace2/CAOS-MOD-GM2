@@ -1,3 +1,8 @@
+// Lastbreath shenanigans
+if (lonemango && state != states.Sjump) {
+	lonemango = false;
+	visible = true;
+}
 // If mango is superjumping and calling wetham, while trasitioning rooms, prevents softlock
 if (sprite_index == spr_m_call)
 {

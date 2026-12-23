@@ -1,7 +1,9 @@
 function scr_wm_lastbreath() {  
     var g_ex = (scr_meeting(x, (y + 20), obj_solid) || place_meeting(x, (y + 20), obj_slope))  
-    if (((key_shoot && !key_slap && key_up) || key_superjump) && (grounded || g_ex) && sprite_index != spr_dashpadmach && (brick || instance_exists(obj_mango_companion)))  
+    if (((key_shoot && !key_slap && key_up) || key_superjump) && (grounded || g_ex) && sprite_index != spr_lonemango_dashpad && sprite_index != spr_dashpadmach && (brick || instance_exists(obj_mango_companion)))  
     {  
+		input_buffer_chaos = 0;
+		lonemango = true;
         if instance_exists(obj_mango_companion)  
         {  
             with (obj_mango_companion)  

@@ -96,7 +96,7 @@ function scr_displaydata(_display)
 	if _Iplat != noone
 		_platext = concat("xp: ", _Iplat.x, " yp: ", _Iplat.y)
 	var _arr = [
-		concat("debug markers: ", debugmarkers[0], " + ", debugmarkers[1], " + ", debugmarkers[2], " + ", debugmarkers[3]),
+		//concat("debug markers: ", debugmarkers[0], " + ", debugmarkers[1], " + ", debugmarkers[2], " + ", debugmarkers[3]),
 		concat("x: ", x, " y: ", y),
 		concat("hsp: ", hsp),
 		concat("vsp: ", vsp),
@@ -109,15 +109,29 @@ function scr_displaydata(_display)
 		concat("in_buffer_j: ", input_buffer_jump),
 		concat("room: ", room_get_name(room)),
 		concat("sprite: ", sprite_get_name(sprite_index)),
-		concat("brick: ", brick),
-		concat("clingexit: ", clingexitspeed),
 		concat("imagespeed: ", image_speed),
 		concat("imagenumber: ", image_number),
 		concat("imageindex: ", image_index),
 		concat("sv_cheats: ", global.sv_cheats),
-		concat("obj: ", object_get_name(object_index)),
-		concat("global oneway: ", global.oneway)
+		concat("obj: ", object_get_name(object_index))//,
+		//concat("global oneway: ", global.oneway)
 	]
+	if (isgustavo) {
+		array_push(_arr, concat("brick: ", brick));
+	}
+	if (characterID == characters.wm) {
+		array_push(_arr, concat("clingexit: ", clingexitspeed));
+		array_push(_arr, concat("brick: ", brick));
+		if (instance_exists(obj_mango_companion)) {
+			array_push(_arr, concat("M_state: ", obj_mango_companion.state));
+			array_push(_arr, concat("M_substate: ", obj_mango_companion.substate));
+			array_push(_arr, concat("M_sprite: ", obj_mango_companion.sprite_index));
+		}
+	}
+	if (characterID == characters.st) {
+		array_push(_arr, concat("jumpindex: ", jumpindex));
+		array_push(_arr, concat("land_buffer: ", land_buffer));
+	}
 	var _padding = 8;
 	var _offset = 0;
 	for (var i = 0; i < array_length(_arr); i++) {

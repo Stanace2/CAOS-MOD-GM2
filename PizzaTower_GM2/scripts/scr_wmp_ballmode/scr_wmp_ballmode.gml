@@ -77,7 +77,7 @@ function scr_wmp_ballmode()
                     }  
                     with (obj_baddie)  
                     {  
-                        if (shakestun && grounded && point_in_camera(x, y, view_camera[0]) && grounded && vsp > 0 && (!invincible) && groundpound)  
+                        if (shakestun && point_in_camera(x, y, view_camera[0]) && grounded && vsp > 0 && (!invincible) && groundpound)  
                         {  
                             state = states.stun
                             if (stunned < 60)  
@@ -119,7 +119,7 @@ function scr_wmp_ballmode()
                 }  
                 with (obj_baddie)  
                 {  
-                    if (shakestun && grounded && point_in_camera(x, y, view_camera[0]) && grounded && vsp > 0 && (!invincible) && groundpound)  
+                    if (shakestun && point_in_camera(x, y, view_camera[0]) && grounded && vsp > 0 && (!invincible) && groundpound)  
                     {  
                         state = states.stun
                         if (stunned < 60)  

@@ -100,5 +100,6 @@ function scr_wmp_freefall() //gml_Script_scr_wmp_freefall
     }  
     image_speed = 0.35  
     scr_wm_dokatana()  
-    scr_wm_dobombdive()  
+	if (sprite_index != spr_rockethitwall)  
+    	scr_wm_dobombdive()  
 }
